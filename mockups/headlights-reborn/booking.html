@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Book a home visit · Headlights Reborn</title>
+<meta name="description" content="Book a home-service headlight restoration: pick your vehicle, date, time and location. Sample booking page, nothing is sent.">
+<meta name="theme-color" content="#14100d">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="reborn.css">
+<link rel="stylesheet" href="../portfolio-back.css">
+</head>
+<body>
+<a class="pf-back" href="../../index.html#mockups" aria-label="Back to Gideon's portfolio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>cgp/</b> Back to portfolio</span></a>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html"><b>Headlights Reborn</b><small>Headlight restoration</small></a>
+    <nav aria-label="Sections">
+      <a href="index.html#results">Before and after</a>
+      <a href="index.html#how">How it works</a>
+      <a href="index.html#webinar">Webinar</a>
+    </nav>
+    <a class="btn btn-line" href="booking.html" aria-current="page">Book</a>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <div class="book-head">
+    <span class="eyebrow">Home visit · ₱999 any vehicle</span>
+    <h1>Book a home visit.</h1>
+    <p>Five quick steps. You'll get a text to confirm, and you can still message us on Facebook any time.</p>
+  </div>
+
+  <div class="book">
+    <div>
+      <form id="form" novalidate>
+        <div class="progress" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+
+        <fieldset class="step show" data-step="0">
+          <legend>What are we restoring?</legend>
+          <p class="count">Step 1 of 5</p>
+          <div class="opts" role="radiogroup">
+            <label class="opt"><input type="radio" name="vehicle" value="Car / sedan"><span>Car / sedan</span></label>
+            <label class="opt"><input type="radio" name="vehicle" value="SUV / van"><span>SUV / van</span></label>
+            <label class="opt"><input type="radio" name="vehicle" value="Pickup"><span>Pickup</span></label>
+            <label class="opt"><input type="radio" name="vehicle" value="Motorcycle"><span>Motorcycle</span></label>
+          </div>
+          <p class="hint">Same price for all of them: ₱999.</p>
+        </fieldset>
+
+        <fieldset class="step" data-step="1">
+          <legend>When should we come?</legend>
+          <p class="count">Step 2 of 5</p>
+          <div class="opts dates" id="dates"></div>
+          <div class="opts times" id="times" aria-label="Time"></div>
+          <p class="hint" id="time-hint">Pick a day to see the open times.</p>
+        </fieldset>
+
+        <fieldset class="step" data-step="2">
+          <legend>Where is the car parked?</legend>
+          <p class="count">Step 3 of 5</p>
+          <div class="field">
+            <label for="city">City</label>
+            <select id="city" name="city">
+              <option value="">Choose a city</option>
+              <option>Quezon City</option><option>Manila</option><option>Valenzuela City</option><option>Marikina</option><option>Cainta, Rizal</option>
+              <option value="Other">Somewhere else in Metro Manila</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="addr">Street, barangay or landmark</label>
+            <input id="addr" name="addr" autocomplete="street-address" placeholder="e.g. 12 Sampaguita St., Brgy. Concepcion Uno">
+          </div>
+          <p class="hint" id="other-hint" hidden>We'll check the distance and text you before confirming.</p>
+        </fieldset>
+
+        <fieldset class="step" data-step="3">
+          <legend>Send a photo of the headlights</legend>
+          <p class="count">Step 4 of 5</p>
+          <label class="drop" id="drop">
+            <input type="file" id="photo" accept="image/*" aria-describedby="photo-hint">
+            <span id="drop-body"><b>Tap to add a photo</b><br><small>One clear shot of the front, in daylight if you can.</small></span>
+          </label>
+          <p class="hint" id="photo-hint">It lets us check for cracks or water inside before we come. You can skip this and send it on Messenger later.</p>
+        </fieldset>
+
+        <fieldset class="step" data-step="4">
+          <legend>Who should we text?</legend>
+          <p class="count">Step 5 of 5</p>
+          <div class="field">
+            <label for="name">Your name</label>
+            <input id="name" name="name" autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="phone">Mobile number</label>
+            <input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="09XX XXX XXXX" aria-describedby="phone-err">
+            <span class="err" id="phone-err" aria-live="polite"></span>
+          </div>
+          <div class="field">
+            <label for="fb">Facebook name <small>(optional)</small></label>
+            <input id="fb" name="fb">
+          </div>
+        </fieldset>
+
+        <div class="nav-row" id="nav-row">
+          <button type="button" class="back" id="back" hidden>← Back</button>
+          <button type="submit" class="btn btn-accent" id="next" disabled>Continue</button>
+        </div>
+      </form>
+
+      <section class="done" id="done" aria-live="polite" tabindex="-1">
+        <div>
+          <span class="eyebrow">Booked</span>
+          <h2>See you soon, <span id="d-name"></span>.</h2>
+        </div>
+        <p class="when" id="d-when"></p>
+        <p>We'll text <b id="d-phone" class="num"></b> to confirm before the visit. Need to change something? Message us on <a class="link" href="https://m.me/HeadlightsReborn" target="_blank" rel="noopener">Messenger</a>.</p>
+
+        <div class="owner">
+          <span class="eyebrow">Sample: what Headlights Reborn sees</span>
+          <h3>The booking lands on your phone and in one sheet, no scrolling through DMs.</h3>
+          <div class="owner-grid">
+            <div class="tg">
+              <div class="tg-top"><i>HR</i><div><b>Headlights Reborn Bookings</b><br>bot</div></div>
+              <div class="tg-msg" id="tg-msg"></div>
+            </div>
+            <div class="sheet">
+              <div class="sheet-bar"><i aria-hidden="true"></i>Bookings · Headlights Reborn</div>
+              <table>
+                <thead><tr><th>1</th><th>Booked</th><th>Name</th><th>Vehicle</th><th>City</th><th>Visit</th><th>Mobile</th><th>Status</th></tr></thead>
+                <tbody id="sheet-body">
+                  <tr><td>2</td><td>Nov 28</td><td>Mark D.</td><td>SUV / van</td><td>Marikina</td><td>Dec 3, 9:00 AM</td><td>0917 *** 2210</td><td><span class="st">Done</span></td></tr>
+                  <tr><td>3</td><td>Nov 30</td><td>Liza P.</td><td>Car / sedan</td><td>Valenzuela City</td><td>Dec 4, 1:00 PM</td><td>0928 *** 0341</td><td><span class="st">Confirmed</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p class="fine">Demo only: nothing was sent. In the real system the alert goes to your Telegram and the row is added to your Google Sheet when someone books.</p>
+        </div>
+        <p><a class="link" href="booking.html">Make another booking</a></p>
+      </section>
+    </div>
+
+    <aside class="summary" aria-label="Your booking">
+      <h2>Your booking</h2>
+      <dl>
+        <div><dt>Vehicle</dt><dd id="s-vehicle">—</dd></div>
+        <div><dt>Date</dt><dd id="s-date">—</dd></div>
+        <div><dt>Time</dt><dd id="s-time" class="num">—</dd></div>
+        <div><dt>Place</dt><dd id="s-city">—</dd></div>
+        <div><dt>Photo</dt><dd id="s-photo">—</dd></div>
+      </dl>
+      <div class="total"><span>Total</span><span class="num">₱999</span></div>
+      <p class="fine">Home service. Same price for any vehicle.</p>
+    </aside>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <ul>
+      <li><a href="https://www.facebook.com/HeadlightsReborn" target="_blank" rel="noopener">Facebook</a></li>
+      <li><a href="https://www.tiktok.com/@headlights_reborn" target="_blank" rel="noopener">TikTok</a></li>
+      <li><a href="https://m.me/HeadlightsReborn" target="_blank" rel="noopener">Messenger</a></li>
+    </ul>
+    <small>Sample booking page made by Gideon for Headlights Reborn. Nothing you enter here leaves your browser. Open times are made up for the demo.</small>
+  </div>
+</footer>
+
+<script src="booking.js" defer></script>
+</body>
+</html>
