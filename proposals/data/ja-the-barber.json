@@ -1,0 +1,70 @@
+{
+  "slug": "ja-the-barber",
+  "business": "JA The Barber",
+  "owner": "Ja delos Santos",
+  "place": "Magalang and Cawayan, Mexico, Pampanga",
+  "prepared": "2026-12-03",
+  "validDays": 30,
+
+  "noticed": [
+    "Your Facebook bio lists each Setmore link twice and doesn't say which days you're at which shop. That's only in two photo posts: Magalang on Tuesday, Thursday and Saturday, Mexico on Wednesday, Friday and Sunday.",
+    "Your two Setmore pages have different menus. A Classic cut is ₱300 in Magalang and ₱250 in Mexico, and the ₱600 Premium cut is only in Magalang. Customers have to open both pages to compare.",
+    "Your reels already pull people in: 52K views on the long-hair transformation, 12K and 10K on others. There's no lookbook where a new customer can point at a cut and say \"this one\".",
+    "You have 2.6K followers but 3 reviews on Facebook and 2 on Setmore. A review link sent after each cut is the cheapest way to change that.",
+    "Typhoon closures, Holy Week hours and \"walang magcancel\" reminders go out as image posts, so someone who booked on Setmore can miss them.",
+    "House calls and your Hair Volumizing Cream and Matte Paste only show up if someone scrolls far back on your page."
+  ],
+
+  "sample": {
+    "url": "https://gedon111.github.io/portfolio/mockups/ja-the-barber/",
+    "image": "images/proposals/ja-the-barber.jpg",
+    "note": "The sample uses your photos, reels, prices, schedule and reviews from Facebook and Setmore. Its booking buttons open your real Setmore pages. Tell me anything to change and I'll fix it before launch."
+  },
+
+  "plans": [
+    {
+      "name": "Shop page",
+      "price": 8000,
+      "per": "one time",
+      "includes": ["One-page website for both shops: prices, schedule, maps and the right Setmore link for each", "Lookbook of your cuts and a strip of your best reels", "House call and products sections", "One link for your Facebook bio instead of four"]
+    },
+    {
+      "name": "Shop page + booking helper",
+      "price": 12000,
+      "per": "one time",
+      "recommended": true,
+      "includes": ["Everything in Shop page", "\"Where's Ja today\" line and week strip that update themselves from your schedule", "Booking picker: shop, service and price, then straight to the right Setmore page", "Closure banner at the top for typhoons and holidays", "Review link to send clients after each cut"]
+    },
+    {
+      "name": "Care plan",
+      "price": 1000,
+      "per": "a month, optional",
+      "includes": ["Price, schedule, barber and photo updates whenever you send them", "Closure banners posted the same day you message me", "Hosting and the security certificate kept running"]
+    }
+  ],
+
+  "notIncluded": [
+    "Replacing Setmore. Your bookings, reminders and no-show policy stay on your Setmore accounts",
+    "Online payments or deposits (quoted separately if you want them later)",
+    "Photography. I use the photos and reels you already post or send me",
+    "Paid ads on Facebook or Google"
+  ],
+
+  "terms": [
+    ["Payment", "50% after you approve the preview, 50% at launch. Instalments are fine, just ask."],
+    ["Domain", "Registered in your name, about ₱650 a year, paid by you directly. You keep it if you leave."],
+    ["Hosting", "Included at no monthly cost; the site is a single fast page."],
+    ["Edits without the care plan", "₱300 to ₱500 per change, depending on size."],
+    ["Care plan", "Optional. Start or stop any month with 2 weeks' notice."],
+    ["Leaving", "You get a copy of all the files and your domain stays yours."]
+  ],
+
+  "faq": [
+    ["Do I have to stop using Setmore?", "No. The site sends people to the right Setmore page with the shop already picked. Your bookings and reminders stay where they are."],
+    ["Why is the sample free?", "So you can judge the work before you spend anything. If you don't like it, you don't owe me anything."],
+    ["What if my schedule changes?", "Send me the new days. The \"today\" line, the week strip and the booking picker all read from one list, so it's a quick change."],
+    ["Can you add Jhonloyd or another barber?", "Yes. Each barber gets their photo, starting rate and the days they're in. Included in the care plan, or ₱300 to ₱500 per change without it."]
+  ],
+
+  "nextStep": "Reply \"OK\" by text or Viber and I'll start building your site from the sample."
+}
