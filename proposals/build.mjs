@@ -25,7 +25,7 @@ function page(p) {
   const prepared = new Date(p.prepared + "T00:00:00+08:00");
   const valid = new Date(prepared.getTime() + (p.validDays ?? 30) * 864e5);
   const title = `Proposal for ${p.business}`;
-  const desc = `A website plan for ${p.business}${p.place ? ", " + p.place : ""}: what's included, the monthly price and the terms.`;
+  const desc = `A website plan for ${p.business}${p.place ? ", " + p.place : ""}: what's included, the price and the terms.`;
   const img = p.sample?.image ? `${SITE}/${p.sample.image}` : `${SITE}/images/og-image.png`;
   const sms = `sms:${CONTACT.tel}?body=${encodeURIComponent(`OK, ${p.business}`)}`;
 
@@ -33,7 +33,7 @@ function page(p) {
       <article class="plan${pl.recommended ? " rec" : ""}">
         ${pl.recommended ? '<span class="rec-tag">Recommended</span>' : ""}
         <h3>${esc(pl.name)}</h3>
-        <p class="price"><b>${peso(pl.price)}</b><span>a month</span></p>
+        <p class="price"><b>${peso(pl.price)}</b><span>${esc(pl.per ?? "a month")}</span></p>
         <ul>${pl.includes.map(i => `<li>${esc(i)}</li>`).join("")}</ul>
       </article>`).join("");
 
@@ -81,6 +81,12 @@ function page(p) {
   ${p.noticed?.length ? `<section>
     <h2>What I noticed</h2>
     <ul class="noticed">${p.noticed.map(n => `<li>${esc(n)}</li>`).join("")}</ul>
+  </section>` : ""}
+
+  ${p.why?.points?.length ? `<section>
+    <h2>${esc(p.why.title ?? "Why this matters")}</h2>
+    ${p.why.intro ? `<p>${esc(p.why.intro)}</p>` : ""}
+    <ol class="why">${p.why.points.map(([h, t]) => `<li><h3>${esc(h)}</h3><p>${esc(t)}</p></li>`).join("")}</ol>
   </section>` : ""}
 
   ${p.sample?.url ? `<section>

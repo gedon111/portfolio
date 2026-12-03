@@ -8,17 +8,31 @@
 
   "noticed": [
     "Your Facebook bio lists each Setmore link twice and doesn't say which days you're at which shop. That's only in two photo posts: Magalang on Tuesday, Thursday and Saturday, Mexico on Wednesday, Friday and Sunday.",
+    "On Google Maps your shops look like two different businesses: \"Ja The Barber (new location)\" in Magalang and \"Ja barbershop\" in Mexico. They show different phone numbers (0977 212 1589 and 0916 603 8743), both link to an old bossja.setmore.com page, and neither has a website.",
+    "Your hours don't match from place to place. Your poster says 9 AM to 7 PM, Google shows the Magalang shop closing at 8 PM, and your Mexico Setmore page opens at 8 AM.",
+    "You have 2.6K Facebook followers but only 5 Google reviews across both shops: 2 in Magalang and 3 in Mexico. The newest is 8 months old.",
+    "When I searched \"barber shop Magalang\" on Google Maps, no barber in the results had more than 3 reviews. The town is wide open: the first shop to reach 20 or 30 reviews will stand out from everyone else.",
     "Your two Setmore pages have different menus. A Classic cut is ₱300 in Magalang and ₱250 in Mexico, and the ₱600 Premium cut is only in Magalang. Customers have to open both pages to compare.",
-    "Your reels already pull people in: 52K views on the long-hair transformation, 12K and 10K on others. There's no lookbook where a new customer can point at a cut and say \"this one\".",
-    "You have 2.6K followers but 3 reviews on Facebook and 2 on Setmore. A review link sent after each cut is the cheapest way to change that.",
-    "Typhoon closures, Holy Week hours and \"walang magcancel\" reminders go out as image posts, so someone who booked on Setmore can miss them.",
+    "Your reels already pull people in: 52K views on the long-hair transformation, 12K and 10K on others. But there's no lookbook where a new customer can point at a cut and say \"this one\".",
     "House calls and your Hair Volumizing Cream and Matte Paste only show up if someone scrolls far back on your page."
   ],
+
+  "why": {
+    "title": "Why Google reviews and a website matter now",
+    "intro": "Facebook keeps your regulars coming back. New customers find a barber in other ways now, and that's where you're easy to miss.",
+    "points": [
+      ["People check Google Maps before they walk in", "Someone new in Magalang or Mexico types \"barber near me\" into Google or Maps. Google shows a map of shops, ranked by how close they are, how many good reviews they have, and how complete their listing is. Your Facebook page doesn't show up on that map. Your Google listing does."],
+      ["AI assistants now pick the shop for people", "More people now just ask ChatGPT, Gemini or Google's AI answer: \"Where's a good barber in Magalang?\" These don't give ten links like the old Google search. They name two or three shops, picked from what's already written about them online: Google reviews, websites, and the same name, hours and prices repeated in many places."],
+      ["It works like a bandwagon", "The shop people already talk about gets recommended. That brings it new customers, who leave more reviews, so it gets recommended even more. A shop with 5 reviews and mixed-up details gives the AI almost nothing to go on, so it names someone else."],
+      ["Reviews are the votes", "Each 5-star Google review is a public vote that Google, Maps and the AI tools can all read. The cheapest way to get them is to ask right after the cut, with a link or a QR code on the mirror, while the client is still happy with how they look."],
+      ["Your website is the page they quote", "Image posts are hard for search engines and AI tools to read. A website that says in plain words where you are each day, what each cut costs and how to book is something they can quote directly. The sample site already includes your shops, days, hours and prices in the format Google reads."]
+    ]
+  },
 
   "sample": {
     "url": "https://gedon111.github.io/portfolio/mockups/ja-the-barber/",
     "image": "images/proposals/ja-the-barber.jpg",
-    "note": "The sample uses your photos, reels, prices, schedule and reviews from Facebook and Setmore. Its booking buttons open your real Setmore pages. Tell me anything to change and I'll fix it before launch."
+    "note": "The sample works on phones, tablets and computers. It uses your photos, reels, prices, schedule and reviews from Facebook, Setmore and Google Maps, and its booking buttons open your real Setmore pages. Tell me anything to change and I'll fix it before launch."
   },
 
   "plans": [
@@ -26,24 +40,44 @@
       "name": "Shop page",
       "price": 8000,
       "per": "one time",
-      "includes": ["One-page website for both shops: prices, schedule, maps and the right Setmore link for each", "Lookbook of your cuts and a strip of your best reels", "House call and products sections", "One link for your Facebook bio instead of four"]
+      "includes": [
+        "One-page website for both shops: prices, schedule, maps and the right Setmore link for each",
+        "Lookbook of your cuts and a strip of your best reels",
+        "Both Google Maps listings fixed with you: one name, one phone number, the right hours, your website and the new Setmore links",
+        "One link for your Facebook bio instead of four"
+      ]
     },
     {
-      "name": "Shop page + booking helper",
+      "name": "Shop page + Google reviews",
       "price": 12000,
       "per": "one time",
       "recommended": true,
-      "includes": ["Everything in Shop page", "\"Where's Ja today\" line and week strip that update themselves from your schedule", "Booking picker: shop, service and price, then straight to the right Setmore page", "Closure banner at the top for typhoons and holidays", "Review link to send clients after each cut"]
+      "includes": [
+        "Everything in Shop page",
+        "Review QR cards for the mirrors at both shops that open Google's review box",
+        "A short review link you can send clients on Messenger after each cut",
+        "Your best cut photos, services and prices added to both Google listings",
+        "\"Where's Ja today\" line, week strip and booking picker that update themselves from your schedule",
+        "Closure banner at the top of the site for typhoons and holidays"
+      ]
     },
     {
       "name": "Care plan",
       "price": 1000,
       "per": "a month, optional",
-      "includes": ["Price, schedule, barber and photo updates whenever you send them", "Closure banners posted the same day you message me", "Hosting and the security certificate kept running"]
+      "includes": [
+        "Price, schedule, barber and photo updates whenever you send them",
+        "Closure banners on the site and Google the same day you message me",
+        "New photos on both Google listings each month, and replies drafted for new reviews",
+        "A monthly check of what Google Maps, ChatGPT and Gemini say when someone asks for a barber in Magalang or Mexico",
+        "Hosting and the security certificate kept running"
+      ]
     }
   ],
 
   "notIncluded": [
+    "A promise of first place. Nobody can guarantee where Google or an AI tool ranks a shop. This work gives them the reviews and the facts they look for.",
+    "Fake or paid reviews. Google removes them and can hide your listing.",
     "Replacing Setmore. Your bookings, reminders and no-show policy stay on your Setmore accounts",
     "Online payments or deposits (quoted separately if you want them later)",
     "Photography. I use the photos and reels you already post or send me",
@@ -54,17 +88,21 @@
     ["Payment", "50% after you approve the preview, 50% at launch. Instalments are fine, just ask."],
     ["Domain", "Registered in your name, about ₱650 a year, paid by you directly. You keep it if you leave."],
     ["Hosting", "Included at no monthly cost; the site is a single fast page."],
+    ["Google listings", "They stay in your name and on your Google account. I only get manager access, and you can remove it any time."],
     ["Edits without the care plan", "₱300 to ₱500 per change, depending on size."],
     ["Care plan", "Optional. Start or stop any month with 2 weeks' notice."],
     ["Leaving", "You get a copy of all the files and your domain stays yours."]
   ],
 
   "faq": [
+    ["Why Google if my customers are on Facebook?", "Your regulars are on Facebook. New customers, people passing through Magalang, and anyone asking an AI assistant start on Google Maps. Facebook keeps your regulars, and Google brings in the new ones."],
+    ["Do I have to verify the Google listings?", "Usually yes. Google asks the owner to confirm the shop, often with a short video of the storefront or a code by phone or email. I'll walk you through it, about 15 minutes per shop."],
+    ["How many reviews do I need?", "There's no magic number, but none of the Magalang barbers that came up when I searched had more than 3. Getting to 20 good reviews would put you well ahead. If 2 or 3 clients a week scan the QR code, that takes about two months."],
     ["Do I have to stop using Setmore?", "No. The site sends people to the right Setmore page with the shop already picked. Your bookings and reminders stay where they are."],
     ["Why is the sample free?", "So you can judge the work before you spend anything. If you don't like it, you don't owe me anything."],
-    ["What if my schedule changes?", "Send me the new days. The \"today\" line, the week strip and the booking picker all read from one list, so it's a quick change."],
+    ["What if my schedule changes?", "Send me the new days. The \"today\" line, the week strip, the booking picker and the Google hours all come from one list, so it's a quick change."],
     ["Can you add Jhonloyd or another barber?", "Yes. Each barber gets their photo, starting rate and the days they're in. Included in the care plan, or ₱300 to ₱500 per change without it."]
   ],
 
-  "nextStep": "Reply \"OK\" by text or Viber and I'll start building your site from the sample."
+  "nextStep": "Reply \"OK\" by text or Viber and I'll start with your Google listings and the site."
 }

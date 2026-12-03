@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <title>JA The Barber · Magalang and Mexico, Pampanga</title>
 <meta name="description" content="Fresh cuts at two shops in Magalang and Mexico, Pampanga. See where Ja is today, pick your cut and book on Setmore.">
@@ -20,46 +20,95 @@
 <link rel="preload" as="image" href="img/cut-textured.jpg">
 <link rel="stylesheet" href="ja.css">
 <link rel="stylesheet" href="../portfolio-back.css">
+<!-- What Google, Maps and AI assistants read: both shops, their days, hours, prices and booking links. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "HairSalon",
+      "@id": "#magalang",
+      "name": "JA The Barber · Magalang",
+      "description": "Barbershop by Ja delos Santos. Classic cut ₱300, cut and shave ₱350, premium cut ₱600. Open Tuesday, Thursday and Saturday.",
+      "image": "img/cut-textured.jpg",
+      "telephone": "+639772121589",
+      "priceRange": "₱300–₱600",
+      "address": { "@type": "PostalAddress", "streetAddress": "Marbea Street", "addressLocality": "Magalang", "addressRegion": "Pampanga", "postalCode": "2011", "addressCountry": "PH" },
+      "geo": { "@type": "GeoCoordinates", "latitude": 15.2148, "longitude": 120.666438 },
+      "hasMap": "https://maps.app.goo.gl/UFsNjEgbUwHwdvtHA",
+      "openingHoursSpecification": [{ "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday", "Thursday", "Saturday"], "opens": "09:00", "closes": "19:00" }],
+      "potentialAction": { "@type": "ReserveAction", "target": "https://magalangbranch.setmore.com/" },
+      "sameAs": ["https://www.facebook.com/jadlssnts"]
+    },
+    {
+      "@type": "HairSalon",
+      "@id": "#mexico",
+      "name": "JA The Barber · Mexico (Cawayan)",
+      "description": "Barbershop by Ja delos Santos. Classic cut ₱250, cut and shave ₱300. Open Wednesday, Friday and Sunday.",
+      "image": "img/cut-skin-fade.jpg",
+      "telephone": "+639772121589",
+      "priceRange": "₱250–₱300",
+      "address": { "@type": "PostalAddress", "addressLocality": "Cawayan, Mexico", "addressRegion": "Pampanga", "postalCode": "2021", "addressCountry": "PH" },
+      "geo": { "@type": "GeoCoordinates", "latitude": 15.1523838, "longitude": 120.6707633 },
+      "hasMap": "https://maps.app.goo.gl/1bjX8EiT16ZhbNFE9",
+      "openingHoursSpecification": [{ "@type": "OpeningHoursSpecification", "dayOfWeek": ["Wednesday", "Friday", "Sunday"], "opens": "09:00", "closes": "19:00" }],
+      "potentialAction": { "@type": "ReserveAction", "target": "https://jacawayanbranch.setmore.com/" },
+      "sameAs": ["https://www.facebook.com/jadlssnts"]
+    }
+  ]
+}
+</script>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></symbol>
   <symbol id="i-out" viewBox="0 0 24 24"><path d="M8 16 16 8m-7 0h7v7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></symbol>
-  <symbol id="i-play" viewBox="0 0 56 56"><circle cx="28" cy="28" r="26" fill="#1a1a1f" stroke="#fff" stroke-width="2"/><path d="M23 18v20l16-10z" fill="#fff"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zm6.5 0H17v14h-3.5z" fill="currentColor"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3.5" y="5" width="17" height="15" rx="1"/><path d="M3.5 10h17M8 3v4m8-4v4"/></g></symbol>
+  <symbol id="i-scissors" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="6" cy="6.5" r="3"/><circle cx="6" cy="17.5" r="3"/><path d="M8.5 8.2 20 18M8.5 15.8 20 6"/></g></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3.5 12.5V4h8.5l8.5 8.5-8 8z"/><circle cx="8" cy="8.5" r="1.4" fill="currentColor"/></g></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></g></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3.5" y="5" width="17" height="15" rx="1"/><path d="M3.5 10h17M8 3v4m8-4v4M8.5 15l2.5 2.5 4.5-4.5"/></g></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 3.5h3l1.5 4.2-2 1.4a11 11 0 0 0 5.8 5.8l1.4-2 4.2 1.5v3A2 2 0 0 1 18.4 19 15.5 15.5 0 0 1 4.5 5.6a2 2 0 0 1 2.1-2.1z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z" fill="currentColor"/></symbol>
 </svg>
 
 <a class="pf-back" href="../../index.html#mockups" aria-label="Back to Gideon's portfolio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>cgp/</b> Back to portfolio</span></a>
-<a class="skip" href="#main">Skip to content</a>
 <div class="pole" aria-hidden="true"><i></i></div>
 
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="#main" aria-label="JA The Barber, home"><b aria-hidden="true">JA</b><span>The Barber</span></a>
-    <nav aria-label="Sections">
-      <a class="roll" href="#week" aria-label="This week"><span aria-hidden="true">This week</span><span aria-hidden="true">This week</span></a>
-      <a class="roll" href="#cuts" aria-label="Cuts"><span aria-hidden="true">Cuts</span><span aria-hidden="true">Cuts</span></a>
-      <a class="roll" href="#prices" aria-label="Prices"><span aria-hidden="true">Prices</span><span aria-hidden="true">Prices</span></a>
-      <a class="roll" href="#house" aria-label="House call"><span aria-hidden="true">House call</span><span aria-hidden="true">House call</span></a>
+    <a class="logo" href="#main" aria-label="JA The Barber, back to the top"><b aria-hidden="true">JA</b><span>The Barber</span></a>
+    <nav class="nav-top" aria-label="Sections">
+      <a data-nav="week" href="#week">This week</a>
+      <a data-nav="cuts" href="#cuts">Cuts</a>
+      <a data-nav="prices" href="#prices">Prices</a>
+      <a data-nav="house" href="#house">House call</a>
+      <a data-nav="find" href="#find">Find us</a>
     </nav>
-    <a class="btn" href="#book">Book</a>
+    <a class="btn btn-sm call-top" href="tel:+639772121589"><svg aria-hidden="true"><use href="#i-phone"/></svg>Call Ja</a>
+    <a class="btn btn-sm book-top" data-nav="book" href="#book">Book a cut</a>
   </div>
 </header>
 
-<main id="main">
-  <section class="hero">
+<main id="main" tabindex="-1">
+  <section class="hero" aria-labelledby="hero-h">
     <div class="wrap">
       <div class="copy">
-        <span class="eyebrow" data-hero>Barbershop · Magalang and Mexico, Pampanga</span>
-        <h1 data-hero>Fresh cuts at two shops, booked in <span class="hl">three taps.</span></h1>
-        <p class="lead" data-hero>Ja splits the week between Magalang and Cawayan, Mexico. See where he is today, show him the cut you want, and lock your time without waiting for a reply.</p>
-        <div class="today" data-hero aria-live="polite">
-          <span class="dot" id="today-dot"></span>
+        <p class="eyebrow" data-hero>Barbershop · Magalang and Mexico, Pampanga</p>
+        <h1 id="hero-h" data-hero>Fresh cuts at two shops, booked in <span class="hl">three taps.</span></h1>
+        <p class="lead" data-hero>Ja works in Magalang and in Cawayan, Mexico on different days. See where he is today, pick your cut, and book a time.</p>
+        <div class="today" data-hero>
+          <span class="dot" id="today-dot" aria-hidden="true"></span>
           <small id="today-day">Today</small>
           <b><span class="swap" id="today-line">Ja is in Magalang until 7 PM</span></b>
         </div>
         <div class="acts" data-hero>
           <a class="btn btn-accent" href="#book" id="hero-cta"><span id="hero-cta-text">Book Magalang</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          <a class="link" href="#week">See the week</a>
+          <a class="btn" href="#week">See the week</a>
         </div>
       </div>
 
@@ -68,9 +117,9 @@
           <canvas class="ink ink-b" aria-hidden="true"></canvas>
           <canvas class="ink ink-r" aria-hidden="true"></canvas>
         </div>
-        <span class="tag tag-a">Textured crop<small>Low taper, messy top</small></span>
-        <span class="tag tag-b num">₱300</span>
-        <figcaption>Printed from a cut Ja posted. Hover to shift the inks.</figcaption>
+        <span class="tag tag-a" aria-hidden="true">Textured crop<small>Low taper, messy top</small></span>
+        <span class="tag tag-b num" aria-hidden="true">₱300</span>
+        <figcaption>Textured crop, low taper. From ₱300.</figcaption>
       </figure>
     </div>
   </section>
@@ -80,15 +129,15 @@
   <section class="block" id="week" aria-labelledby="week-h">
     <div class="wrap">
       <div class="intro" data-reveal>
-        <span class="eyebrow">Where's Ja this week</span>
+        <p class="eyebrow"><span class="step">1</span>Where's Ja this week</p>
         <h2 id="week-h">Tuesday he's in Magalang. Wednesday, Mexico.</h2>
-        <p class="lead">Both shops run 9 AM to 7 PM. Tap a day to book that shop.</p>
+        <p class="lead">Both shops are open 9 AM to 7 PM. Tap a day to book that shop.</p>
       </div>
-      <div class="week" id="week-strip" role="group" aria-label="Days of the week">
+      <div class="week" id="week-strip" role="group" aria-label="The next 7 days">
         <span class="marker" aria-hidden="true"></span>
       </div>
       <div class="week-foot">
-        <p class="week-note">Mondays change week to week, so message first. Closures for typhoons and holidays go at the top of this page.</p>
+        <p class="week-note">Mondays change week to week, so message Ja first. Closures for typhoons and holidays will show at the top of this page.</p>
         <a class="btn" href="#book" id="week-cta">Book <span class="swap" id="week-cta-text">this day</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
     </div>
@@ -97,46 +146,35 @@
   <section class="block cuts" id="cuts" aria-labelledby="cuts-h">
     <div class="wrap">
       <div class="intro" data-reveal>
-        <span class="eyebrow">Lookbook</span>
+        <p class="eyebrow"><span class="step">2</span>Pick a cut</p>
         <h2 id="cuts-h">Show this to your barber.</h2>
-        <p class="lead">Every cut here was done in Ja's chair. Pick one up to see the photo, then take it straight to booking.</p>
+        <p class="lead">Every cut here was done in Ja's chair. Tap "Book this cut" and it goes on your booking.</p>
       </div>
     </div>
     <div class="deck" id="deck"></div>
-    <p class="deck-hint" id="deck-hint">Drag a card. Tap "Book this cut" to carry it to the booking form.</p>
-  </section>
-
-  <section class="block reels" aria-labelledby="reels-h">
-    <div class="wrap">
-      <div class="intro" data-reveal>
-        <span class="eyebrow">From the chair</span>
-        <h2 id="reels-h">52,000 people watched one haircut.</h2>
-        <p class="lead">Short clips from Ja's Facebook reels. They play muted while they're on screen.</p>
-      </div>
-      <div class="strip" id="strip"></div>
-      <div class="track" aria-hidden="true"><i id="strip-bar"></i></div>
-    </div>
+    <p class="deck-hint" id="deck-hint">Point at a print to see the photo. Drag it if you like.</p>
   </section>
 
   <section class="block" id="prices" aria-labelledby="prices-h">
     <div class="wrap prices-grid">
       <div>
         <div class="intro" data-reveal>
-          <span class="eyebrow">Prices</span>
-          <h2 id="prices-h">Same barber. Each shop has its own menu.</h2>
+          <p class="eyebrow"><span class="step">3</span>Prices</p>
+          <h2 id="prices-h">Same barber. Each shop has its own prices.</h2>
         </div>
-        <div class="seg" role="group" aria-label="Shop">
+        <div class="seg" role="group" aria-label="Show prices for">
           <button type="button" data-branch-btn="magalang" aria-pressed="true">Magalang</button>
           <button type="button" data-branch-btn="mexico" aria-pressed="false">Mexico · Cawayan</button>
         </div>
-        <ul class="menu" id="menu" aria-live="polite"></ul>
+        <p class="sr" id="menu-status" aria-live="polite"></p>
+        <ul class="menu" id="menu"></ul>
       </div>
-      <aside class="rules" data-reveal>
-        <h3>Before you book</h3>
-        <p>Cancel at least 2 hours ahead. A no-show adds 50% to your next booking.</p>
-        <p>Walk-ins are welcome when there's an open chair, but a booking holds your time.</p>
+      <aside class="rules" aria-labelledby="rules-h" data-reveal>
+        <h3 id="rules-h">Before you book</h3>
+        <p>Cancel at least 2 hours ahead. If you don't show up, 50% is added to your next booking.</p>
+        <p>Walk-ins are welcome when a chair is free, but a booking keeps your time.</p>
         <div class="jr">
-          <div class="ht-wrap" data-halftone="img/barber-jhonloyd.jpg" data-pitch="4" role="img" aria-label="Jhonloyd Baul, junior barber">
+          <div class="ht-wrap" data-halftone="img/barber-jhonloyd.jpg" data-pitch="4" role="img" aria-label="Photo of Jhonloyd Baul, junior barber">
             <canvas class="ink ink-b" aria-hidden="true"></canvas>
             <canvas class="ink ink-r" aria-hidden="true"></canvas>
           </div>
@@ -149,25 +187,26 @@
   <section class="block book" id="book" aria-labelledby="book-h">
     <div class="wrap">
       <div class="intro" data-reveal>
-        <span class="eyebrow">Book</span>
-        <h2 id="book-h">Pick a shop and a service. Setmore holds the time.</h2>
+        <p class="eyebrow"><span class="step">4</span>Book</p>
+        <h2 id="book-h">Pick a shop and a service, then choose your time.</h2>
+        <p class="lead">Times are picked on Setmore, Ja's booking page. It opens in a new tab.</p>
       </div>
       <form class="booker" id="booker" onsubmit="return false">
         <div class="left">
           <fieldset>
-            <legend><span class="num">01</span>Shop</legend>
+            <legend><span class="num" aria-hidden="true">A</span>Choose a shop</legend>
             <div class="choices" id="shop-choices">
               <label class="choice"><input type="radio" name="shop" value="magalang" checked><b>Magalang</b><small>Tuesday, Thursday, Saturday</small></label>
               <label class="choice"><input type="radio" name="shop" value="mexico"><b>Mexico · Cawayan</b><small>Wednesday, Friday, Sunday</small></label>
             </div>
           </fieldset>
           <fieldset>
-            <legend><span class="num">02</span>Service</legend>
+            <legend><span class="num" aria-hidden="true">B</span>Choose a service</legend>
             <div class="choices" id="svc-choices"></div>
           </fieldset>
         </div>
-        <div class="summary">
-          <span class="eyebrow">Your booking</span>
+        <div class="summary" aria-labelledby="sum-h">
+          <p class="eyebrow" id="sum-h">Your booking</p>
           <h3><span class="swap" id="sum-title">Classic cut in Magalang</span></h3>
           <dl class="ticket">
             <div><dt>Barber</dt><dd>Ja</dd></div>
@@ -177,93 +216,159 @@
             <div><dt>Time in the chair</dt><dd><span class="swap" id="sum-dur">30 min</span></dd></div>
             <div class="tot"><dt>Price</dt><dd id="sum-price">₱300</dd></div>
           </dl>
-          <a class="btn btn-accent" id="go" href="https://magalangbranch.setmore.com/" target="_blank" rel="noopener"><span>Choose a time on Setmore</span><svg aria-hidden="true"><use href="#i-out"/></svg></a>
-          <p class="policy">Setmore shows the open times for that shop. Cancel at least 2 hours ahead, or 50% goes on your next booking.</p>
-          <p class="alt">Rather ask first? <a class="link" href="https://m.me/jadlssnts" target="_blank" rel="noopener">Message Ja on Messenger</a> or call <a class="link num" href="tel:+639772121589">0977 212 1589</a>.</p>
+          <p class="sr" id="sum-status" aria-live="polite"></p>
+          <a class="btn btn-accent btn-wide" id="go" href="https://magalangbranch.setmore.com/" target="_blank" rel="noopener"><span id="go-text">Choose a time on Setmore</span><span class="sr"> (opens in a new tab)</span><svg aria-hidden="true"><use href="#i-out"/></svg></a>
+          <p class="policy">Setmore shows the free times for that shop. Cancel at least 2 hours ahead, or 50% goes on your next booking.</p>
+          <div class="alt">
+            <p>Rather ask first?</p>
+            <a class="btn btn-sm" href="https://m.me/jadlssnts" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-chat"/></svg>Message Ja<span class="sr"> on Messenger (opens in a new tab)</span></a>
+            <a class="btn btn-sm" href="tel:+639772121589"><svg aria-hidden="true"><use href="#i-phone"/></svg>Call <span class="num">0977 212 1589</span></a>
+          </div>
         </div>
       </form>
     </div>
   </section>
 
+  <section class="block reels" id="reels" aria-labelledby="reels-h">
+    <div class="wrap">
+      <div class="intro" data-reveal>
+        <p class="eyebrow">From the chair</p>
+        <h2 id="reels-h">52,000 people watched one haircut.</h2>
+        <p class="lead">Short clips from Ja's Facebook reels. They play without sound while you're looking at them. Each one has a pause button.</p>
+      </div>
+      <div class="strip" id="strip"></div>
+    </div>
+  </section>
+
   <section class="block house" id="house" aria-labelledby="house-h">
     <div class="wrap">
-      <div class="frame" data-reveal>
+      <figure class="frame vid" data-reveal>
         <video src="vid/housecall.mp4" poster="vid/housecall.jpg" muted loop playsinline preload="none" aria-label="Ja riding out on a motorbike for a house call, then laying out clippers and scissors"></video>
-      </div>
+        <button class="vbtn" type="button" aria-label="Play the house call clip"><svg aria-hidden="true"><use href="#i-play"/></svg><span>Play</span></button>
+      </figure>
       <div>
         <div class="intro" data-reveal>
-          <span class="eyebrow">House call</span>
+          <p class="eyebrow">House call</p>
           <h2 id="house-h">Can't come to the shop? Ja rides to you.</h2>
-          <p class="lead">He packs the clippers, capes and scissors on the bike, like his house call in San Fernando. Good for kids, elderly clients and groups getting ready for an event.</p>
+          <p class="lead">He brings the clippers, capes and scissors on his motorbike. Good for kids, older clients and groups getting ready for an event.</p>
         </div>
-        <ul>
-          <li>Message the address, the number of heads and a time.</li>
-          <li>Ja confirms the fee for the distance before he leaves.</li>
+        <ol class="steps">
+          <li>Message the address, how many people, and a time.</li>
+          <li>Ja tells you the fee for the distance before he leaves.</li>
           <li>Same cuts as the shop, done at your place.</li>
-        </ul>
-        <a class="btn" href="https://m.me/jadlssnts" target="_blank" rel="noopener">Ask about a house call<svg aria-hidden="true"><use href="#i-out"/></svg></a>
+        </ol>
+        <a class="btn" href="https://m.me/jadlssnts" target="_blank" rel="noopener">Ask about a house call<span class="sr"> on Messenger (opens in a new tab)</span><svg aria-hidden="true"><use href="#i-out"/></svg></a>
       </div>
     </div>
   </section>
 
   <div class="band" aria-hidden="true"><div class="ht"></div><div class="ht m"></div></div>
 
-  <section class="block shop" aria-labelledby="shop-h">
+  <section class="block shop" id="products" aria-labelledby="shop-h">
     <div class="wrap">
-      <figure class="print peel" data-reveal tabindex="0">
-        <img class="under" src="img/product.jpg" alt="" loading="lazy">
-        <div class="ht-wrap" data-halftone="img/product.jpg" data-pitch="6" role="img" aria-label="A bottle of JA Hair Volumizing Cream beside a tin of JA Matte Paste, printed in halftone">
-          <canvas class="ink ink-b" aria-hidden="true"></canvas>
-          <canvas class="ink ink-r" aria-hidden="true"></canvas>
+      <figure class="print peel" data-reveal>
+        <img class="under" src="img/product.jpg" alt="A bottle of JA Hair Volumizing Cream beside a tin of JA Matte Paste" loading="lazy">
+        <div class="ht-wrap" data-halftone="img/product.jpg" data-pitch="6" aria-hidden="true">
+          <canvas class="ink ink-b"></canvas>
+          <canvas class="ink ink-r"></canvas>
         </div>
       </figure>
       <div>
         <div class="intro" data-reveal>
-          <span class="eyebrow">Take it home</span>
+          <p class="eyebrow">Take it home</p>
           <h2 id="shop-h">Keep the cut looking like day one.</h2>
-          <p class="lead">Ja's own styling line, on the counter at both shops. Ask him which one suits your hair.</p>
+          <p class="lead">Ja's own styling products, sold at both shops. Ask him which one suits your hair.</p>
         </div>
         <ul class="prods">
-          <li><b>Hair Volumizing Cream</b><span>Pump bottle. Easy to wash out, light hold, long-lasting scent.</span><span class="sz">200 ml</span></li>
+          <li><b>Hair Volumizing Cream</b><span>Pump bottle. Light hold, washes out easily, scent lasts all day.</span><span class="sz">200 ml</span></li>
           <li><b>Matte Paste</b><span>No shine, firm hold for textured crops and fringes.</span><span class="sz">50 g</span></li>
         </ul>
-        <span class="promo">₱50 off when you buy at the shop</span>
+        <p class="promo">₱50 off when you buy at the shop</p>
       </div>
     </div>
   </section>
 
-  <section class="block words" aria-labelledby="words-h">
+  <section class="block words" id="reviews" aria-labelledby="words-h">
     <div class="wrap">
       <div class="intro" data-reveal>
-        <span class="eyebrow">Reviews</span>
+        <p class="eyebrow">Reviews</p>
         <h2 id="words-h">What clients wrote.</h2>
       </div>
       <div class="list" id="quotes">
-        <figure class="quote"><p>"Quality haircut. Well recommended."</p><footer>Jerome C. · Facebook</footer></figure>
-        <figure class="quote"><p>"Great service and very accommodating!"</p><footer>Ezail C. · Facebook</footer></figure>
-        <figure class="quote"><p>"Always 5 stars."</p><footer>Shaenne P. · Setmore, 5.0</footer></figure>
-        <figure class="quote"><p>"All goods."</p><footer>John Vince S. · Setmore, 5.0</footer></figure>
+        <figure class="quote"><blockquote><p>"Great stylist. Very professional and skilled!"</p></blockquote><figcaption>Aris V. · Google Maps, 5 stars</figcaption></figure>
+        <figure class="quote"><blockquote><p>"Quality haircut. Well recommended."</p></blockquote><figcaption>Jerome C. · Facebook</figcaption></figure>
+        <figure class="quote"><blockquote><p>"Great service and very accommodating!"</p></blockquote><figcaption>Ezail C. · Facebook</figcaption></figure>
+        <figure class="quote"><blockquote><p>"Always 5 stars."</p></blockquote><figcaption>Shaenne P. · Setmore, 5 stars</figcaption></figure>
       </div>
-      <p class="src">Had a cut recently? <a class="link" href="https://www.facebook.com/jadlssnts/reviews" target="_blank" rel="noopener">Leave Ja a review on Facebook</a>.</p>
+      <div class="rate" data-reveal>
+        <div class="score" aria-hidden="true"><b class="num">5.0</b><span class="stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span></div>
+        <div class="rate-copy">
+          <h3>Rated 5.0 on Google Maps</h3>
+          <p>Had a cut with Ja? A review on Google helps new clients find the shop. It takes a minute.</p>
+        </div>
+        <div class="rate-btns">
+          <a class="btn btn-sm" href="https://maps.app.goo.gl/UFsNjEgbUwHwdvtHA" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-star"/></svg>Review the Magalang shop<span class="sr"> on Google Maps (opens in a new tab)</span></a>
+          <a class="btn btn-sm" href="https://maps.app.goo.gl/1bjX8EiT16ZhbNFE9" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-star"/></svg>Review the Mexico shop<span class="sr"> on Google Maps (opens in a new tab)</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block find" id="find" aria-labelledby="find-h">
+    <div class="wrap">
+      <div class="intro" data-reveal>
+        <p class="eyebrow">Find us</p>
+        <h2 id="find-h">Two shops. Same barber.</h2>
+      </div>
+      <div class="shops">
+        <article class="shopcard" id="shop-magalang" aria-labelledby="sm-h">
+          <p class="today-tag" hidden>Ja is here today</p>
+          <h3 id="sm-h">Magalang</h3>
+          <p class="addr">Marbea Street, Magalang, Pampanga</p>
+          <dl class="hours"><div><dt>Days</dt><dd>Tuesday, Thursday, Saturday</dd></div><div><dt>Hours</dt><dd>9 AM to 7 PM</dd></div></dl>
+          <div class="shop-acts">
+            <a class="btn btn-sm" href="https://maps.app.goo.gl/UFsNjEgbUwHwdvtHA" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg>Directions<span class="sr"> to the Magalang shop on Google Maps (opens in a new tab)</span></a>
+            <a class="btn btn-sm" href="https://magalangbranch.setmore.com/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-book"/></svg>Book here<span class="sr"> in Magalang on Setmore (opens in a new tab)</span></a>
+          </div>
+        </article>
+        <article class="shopcard" id="shop-mexico" aria-labelledby="sx-h">
+          <p class="today-tag" hidden>Ja is here today</p>
+          <h3 id="sx-h">Mexico · Cawayan</h3>
+          <p class="addr">Cawayan, Mexico, Pampanga</p>
+          <dl class="hours"><div><dt>Days</dt><dd>Wednesday, Friday, Sunday</dd></div><div><dt>Hours</dt><dd>9 AM to 7 PM</dd></div></dl>
+          <div class="shop-acts">
+            <a class="btn btn-sm" href="https://maps.app.goo.gl/1bjX8EiT16ZhbNFE9" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg>Directions<span class="sr"> to the Mexico shop on Google Maps (opens in a new tab)</span></a>
+            <a class="btn btn-sm" href="https://jacawayanbranch.setmore.com/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-book"/></svg>Book here<span class="sr"> in Mexico on Setmore (opens in a new tab)</span></a>
+          </div>
+        </article>
+      </div>
+      <div class="contact-row">
+        <a class="btn" href="tel:+639772121589"><svg aria-hidden="true"><use href="#i-phone"/></svg>Call <span class="num">0977 212 1589</span></a>
+        <a class="btn" href="https://m.me/jadlssnts" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-chat"/></svg>Message on Messenger<span class="sr"> (opens in a new tab)</span></a>
+        <a class="btn" href="https://www.facebook.com/jadlssnts" target="_blank" rel="noopener">Facebook page<span class="sr"> (opens in a new tab)</span><svg aria-hidden="true"><use href="#i-out"/></svg></a>
+      </div>
     </div>
   </section>
 </main>
 
 <footer class="foot">
   <div class="wrap">
-    <h2>JA The Barber</h2>
-    <div>
-      <h3>Shops</h3>
-      <p><a href="https://maps.app.goo.gl/UFsNjEgbUwHwdvtHA" target="_blank" rel="noopener">Magalang, Pampanga</a><br>Tuesday, Thursday, Saturday</p>
-      <p style="margin-top:12px"><a href="https://maps.app.goo.gl/1bjX8EiT16ZhbNFE9" target="_blank" rel="noopener">Cawayan, Mexico, Pampanga</a><br>Wednesday, Friday, Sunday</p>
-    </div>
-    <div>
-      <h3>Contact</h3>
-      <p><a href="tel:+639772121589">0977 212 1589</a><br><a href="https://m.me/jadlssnts" target="_blank" rel="noopener">Messenger</a> · <a href="https://www.facebook.com/jadlssnts" target="_blank" rel="noopener">Facebook</a></p>
-    </div>
-    <p class="fine">Sample site made by Gideon Pasok for JA The Barber. Photos, clips, prices and schedule are from JA The Barber's Facebook page and Setmore. The booking buttons open his real Setmore pages.</p>
+    <p class="foot-name">JA The Barber</p>
+    <nav aria-label="Footer">
+      <a href="#week">This week</a><a href="#cuts">Cuts</a><a href="#prices">Prices</a><a href="#book">Book</a><a href="#house">House call</a><a href="#reviews">Reviews</a><a href="#find">Find us</a><a href="#main">Back to top</a>
+    </nav>
+    <p class="fine">Sample site made by Gideon Pasok for JA The Barber. Photos, clips, prices and schedule are from JA The Barber's Facebook page, Setmore and Google Maps. The booking buttons open his real Setmore pages.</p>
   </div>
 </footer>
+
+<!-- Phone and tablet: the menu sits at the bottom where thumbs reach. Always visible, always labelled. -->
+<nav class="tabbar" aria-label="Main menu">
+  <a data-nav="week" href="#week"><svg aria-hidden="true"><use href="#i-cal"/></svg><span>This week</span></a>
+  <a data-nav="cuts" href="#cuts"><svg aria-hidden="true"><use href="#i-scissors"/></svg><span>Cuts</span></a>
+  <a data-nav="prices" href="#prices"><svg aria-hidden="true"><use href="#i-tag"/></svg><span>Prices</span></a>
+  <a data-nav="find" href="#find"><svg aria-hidden="true"><use href="#i-pin"/></svg><span>Find us</span></a>
+  <a data-nav="book" href="#book" class="tb-book"><svg aria-hidden="true"><use href="#i-book"/></svg><span>Book</span></a>
+</nav>
 
 <script type="module" src="ja.js"></script>
 </body>
