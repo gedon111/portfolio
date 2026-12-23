@@ -9,6 +9,7 @@ The data files in `data/` are public on GitHub too, so don't put anything privat
 1. Copy `data/example.json` to `data/<slug>.json` (for example `data/the-fern.json`).
 2. Edit it: business name, what you noticed, the sample page link, plans and prices, terms.
    - Mark the plan you want to sell with `"recommended": true`.
+   - Prices show "a month" by default. Set `"per": "one time"` (or any short label) on a plan to change that.
    - `prepared` is the date (YYYY-MM-DD); the page shows "valid until" `validDays` later (default 30).
    - `sample.image` (optional) is a path like `images/proposals/the-fern.jpg`, used as the link-preview image.
    - Leave out any section you don't need (`noticed`, `notIncluded`, `terms`, `faq`).
