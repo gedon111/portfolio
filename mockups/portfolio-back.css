@@ -10,3 +10,7 @@
 .pf-back:active{transform:scale(.97)}
 .pf-back:focus-visible{outline:2px solid #e0803a;outline-offset:3px}
 @media print{.pf-back{display:none}}
+
+/* No one-word last lines on any mockup. Short items balance; paragraphs just avoid the orphan. :where() keeps this weaker than each mockup's own CSS. */
+:where(h1,h2,h3,h4,li,dd,summary,legend,figcaption,small,blockquote,address){text-wrap:balance}
+:where(p){text-wrap:pretty}

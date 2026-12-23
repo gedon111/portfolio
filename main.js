@@ -1,10 +1,10 @@
 gsap.registerPlugin(ScrollTrigger);
 
-// ---------- Intro loader: holds the page 2.5s while images and fonts preload ----------
-// Full 2.5s on the first visit; a short one when coming back (e.g. from a mockup) in the same session
+// ---------- Intro loader: a short hold while fonts load; images keep loading behind the page ----------
+// 0.9s on the first visit; a short one when coming back (e.g. from a mockup) in the same session
 let seenLoader = false;
 try { seenLoader = sessionStorage.getItem("seenLoader") === "1"; sessionStorage.setItem("seenLoader", "1"); } catch (e) {}
-const LOADER_MS = seenLoader ? 500 : 2500;
+const LOADER_MS = seenLoader ? 300 : 900;
 const loaderEl = document.getElementById("loader");
 const loaderBar = loaderEl.querySelector(".loader-bar i");
 const loaderPct = document.getElementById("loader-pct");
@@ -52,7 +52,9 @@ const imagesReady = Promise.all([...document.images].map(img => {
   return (img.complete ? Promise.resolve() : new Promise(r => { img.onload = img.onerror = r; }))
     .then(() => img.decode ? img.decode().catch(() => {}) : 0);
 }));
-const loaderDone = Promise.all([new Promise(r => setTimeout(r, LOADER_MS)), imagesReady, document.fonts.ready]);
+const loaderDone = new Promise(r => setTimeout(r, LOADER_MS));
+// images change the page height as they arrive, so re-measure once they are all in
+imagesReady.then(() => ScrollTrigger.refresh());
 
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const GLYPHS = "&=+*#%$@<>/\\{}[]()?!~^;:";
@@ -132,7 +134,8 @@ const revealSite = () => {
   const target = location.hash && document.querySelector(location.hash);
   if (target) requestAnimationFrame(() => scrollTo(0, target.getBoundingClientRect().top + scrollY - 104));
 };
-document.fonts.ready.then(() => {
+// a slow font server must not hold the page hostage
+Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1500))]).then(() => {
   loaderDone.then(revealSite);
   if (reduce) return;
 
@@ -204,7 +207,7 @@ document.fonts.ready.then(() => {
   }));
 
   // Certificates: pinned; they start as a messy pile in the middle and deal out into the grid
-  const certs = gsap.utils.toArray(".cert");
+  const certs = gsap.utils.toArray("#certs .cert");
   const grid = document.querySelector(".cert-grid");
   if (innerWidth > 1000) {
     // offsetLeft ignores transforms, so re-measuring on resize never drifts
@@ -214,7 +217,7 @@ document.fonts.ready.then(() => {
     gsap.timeline({ scrollTrigger: { trigger: ".certs", start: "top 104px", end: "+=1100", pin: true, scrub: 1, invalidateOnRefresh: true } })
       .fromTo(certs, { x: i => toCenter(certs[i]), y: i => toMiddle(certs[i]) + i * -10 + 40, rotate: i => tilt[i % tilt.length], scale: 0.85 },
         { x: 0, y: 0, rotate: 0, scale: 1, stagger: 0.1, ease: "power2.inOut" })
-      .from(".cert-n, .cert-t, .ok", { opacity: 0, y: 12, stagger: 0.03 }, ">-0.2");
+      .from("#certs :is(.cert-n, .cert-t, .ok)", { opacity: 0, y: 12, stagger: 0.03 }, ">-0.2");
   } else {
     certs.forEach(el => gsap.from(el, { y: 60, opacity: 0, duration: 0.9, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 88%" } }));
   }
