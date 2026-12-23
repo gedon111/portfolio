@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>molave-mockup / Gideon Pasok</title>
+<meta name="description" content="Molave Dental Studio: a sample website for a made-up dental clinic, with open-now branch hours and a booking form.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Caveat:wght@600&family=Fraunces:opsz,wght@9..144,600&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="project.css">
+</head>
+<body class="proj">
+<canvas id="tiles" aria-hidden="true"></canvas>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M17 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.2-3.1-.1-.4-.5-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.6.2 2.8.1 3.2.8.8 1.2 1.9 1.2 3.1 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8l-5-5Zm0 0v5h5M9 13h6M9 17h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-brush" viewBox="0 0 24 24"><path d="M4 20c3 0 5-1.5 5-4a2.5 2.5 0 0 0-5 0c0 1.5-1 2.5-2 3M9.5 13.5 20 3M7.5 11.5l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header class="header show">
+  <div class="strip"><span class="caret"></span><span>building something new</span><span class="clock" id="clock">--:--:--</span></div>
+  <nav class="nav">
+    <a class="logo" href="../index.html#top">cgp/</a>
+    <a class="nl" href="../index.html#mockups"><svg class="ic"><use href="#i-back"/></svg>&nbsp;All mockups</a>
+    <a class="cta" href="../index.html#contact"><svg class="ic"><use href="#i-phone"/></svg><span>Contact</span></a>
+  </nav>
+  <div class="progress-bar" id="bar"></div>
+</header>
+
+<main class="wrap pwrap">
+  <section class="phero grid2">
+    <div class="cell phero-copy">
+      <span class="badge"><svg class="ic"><use href="#i-brush"/></svg>Sample site · made-up business</span>
+      <h1 class="slash">molave<i>/</i></h1>
+      <p class="pitch">A five-page site for a made-up dental clinic with two branches. It shows which one is open and takes booking requests.</p>
+      <ul class="tags"><li title="HTML"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/html5/html5-original.svg" alt="HTML"></li><li title="CSS"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/css3/css3-original.svg" alt="CSS"></li><li title="JavaScript"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/javascript/javascript-original.svg" alt="JavaScript"></li></ul>
+      <ul class="facts"><li><b>5</b><span>pages</span></li><li><b>1</b><span>accent colour</span></li><li><b>0</b><span>page builders</span></li></ul>
+      <div class="actions"><a class="btn-primary" href="../mockups/molave-dental/index.html"><span>Open the live sample</span><svg class="ic"><use href="#i-arrow"/></svg></a></div>
+    </div>
+    <figure class="cell phero-shot"><img src="../images/projects/mockups/molave-index.jpg" alt="Molave Dental home page: a headline on a water background beside a dentist at work"></figure>
+  </section>
+
+  <section class="how">
+    <h2 class="slash sec-head">design-system<i>/</i></h2>
+    <div class="qs grid3">
+      <div class="cell"><span class="num">01</span><h3>Water ripples</h3><p>Slow light patterns on pool teal sit behind frosted panels, so the text stays easy to read. The movement stops if your device asks for less motion.</p></div>
+      <div class="cell"><span class="num">02</span><h3>One dark ink</h3><p>Deep teal is used for text and every main button, so booking is easy to spot.</p></div>
+      <div class="cell"><span class="num">03</span><h3>Open or closed</h3><p>Each branch label follows Philippine time and says when it opens next.</p></div>
+    </div>
+    <ul class="swatches" aria-label="Palette">
+      <li style="--c:#04323a"><b>Deep teal</b><span>#04323a</span></li>
+      <li style="--c:#3cc7c2"><b>Pool teal</b><span>#3cc7c2</span></li>
+      <li style="--c:#f7fdfc"><b>Water white</b><span>#f7fdfc</span></li>
+    </ul>
+  </section>
+
+  <section class="how">
+    <h2 class="slash sec-head">the-pages<i>/</i></h2>
+    <article class="step grid2 ">
+      <figure class="cell shot-cell"><img src="../images/projects/mockups/molave-index.jpg" alt="Molave Dental home page" loading="lazy"></figure>
+      <div class="cell step-copy"><span class="num">01</span><h3>Home</h3><p>The headline, a booking button and both branches with their open or closed label.</p></div>
+    </article>
+    <article class="step grid2 flip">
+      <figure class="cell shot-cell"><img src="../images/projects/mockups/molave-services.jpg" alt="Molave Dental services page" loading="lazy"></figure>
+      <div class="cell step-copy"><span class="num">02</span><h3>Services</h3><p>General, cosmetic and jaw care, each with a button that asks for an estimate.</p></div>
+    </article>
+    <article class="step grid2 ">
+      <figure class="cell shot-cell"><img src="../images/projects/mockups/molave-braces.jpg" alt="Molave Dental braces page" loading="lazy"></figure>
+      <div class="cell step-copy"><span class="num">03</span><h3>Braces</h3><p>What happens from the first consult to retainers, plus how to look after braces.</p></div>
+    </article>
+    <article class="step grid2 flip">
+      <figure class="cell shot-cell"><img src="../images/projects/mockups/molave-branches.jpg" alt="Molave Dental branches page" loading="lazy"></figure>
+      <div class="cell step-copy"><span class="num">04</span><h3>Branches</h3><p>Hours, location and a call button for each branch.</p></div>
+    </article>
+    <article class="step grid2 ">
+      <figure class="cell shot-cell"><img src="../images/projects/mockups/molave-book.jpg" alt="Molave Dental book page" loading="lazy"></figure>
+      <div class="cell step-copy"><span class="num">05</span><h3>Book</h3><p>The form checks the mobile number and whether the branch is open that day. Demo only: it sends nothing.</p></div>
+    </article>
+    <p class="note"><svg class="ic"><use href="#i-doc"/></svg>Molave Dental Studio is not a real clinic, so its pages are kept out of Google. The photos are free stock images from Unsplash. A real client's site would be set up to be found.</p>
+  </section>
+
+  <nav class="pnext grid2">
+    <a class="cell" href="tallowgum-mockup.html"><svg class="ic"><use href="#i-back"/></svg><span>tallowgum-mockup/</span></a>
+    <a class="cell right" href="kintab-mockup.html"><span>kintab-mockup/</span><svg class="ic"><use href="#i-arrow"/></svg></a>
+  </nav>
+</main>
+
+<footer class="footer">
+  <div class="foot-bar"><a class="btn-ghost dark" href="../index.html#mockups"><svg class="ic"><use href="#i-back"/></svg><span>Back to the portfolio</span></a></div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="../tiles.js"></script>
+<script src="project.js"></script>
+</body>
+</html>

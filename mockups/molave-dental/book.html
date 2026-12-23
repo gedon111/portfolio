@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en-PH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Made-up business: kept out of search results. A real client's site would drop this line. -->
+<meta name="robots" content="noindex">
+<title>Book a visit | Molave Dental Studio (sample)</title>
+<meta name="description" content="Ask for a dental appointment: choose a branch, service and day.">
+<meta property="og:title" content="Book a visit | Molave Dental Studio (sample)">
+<meta property="og:description" content="Ask for a dental appointment: choose a branch, service and day.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://gedon111.github.io/portfolio/images/projects/mockups/molave-index.jpg">
+<meta name="theme-color" content="#0c6f78">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&display=swap">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="stylesheet" href="molave.css">
+<link rel="stylesheet" href="../portfolio-back.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="logo" href="index.html">Molave Dental Studio</a>
+  <nav aria-label="Main"><a href="index.html">Home</a><a href="services.html">Services</a><a href="braces.html">Braces</a><a href="branches.html">Branches</a></nav>
+  <a class="btn" href="book.html">Book a visit</a>
+</div></header>
+<main id="main">
+<section class="water head"><div class="fx" aria-hidden="true"></div><div class="wrap"><div class="glass rise"><h1>Book a visit.</h1><p class="lead">Choose what you need. In a real site the clinic would text you to confirm.</p></div></div></section>
+<section class="sec"><div class="wrap split"><div><h2>Or just call</h2><p><a href="tel:+639000001234">0900 000 1234</a></p><p>For pain or swelling, calling is faster than the form.</p></div>
+<form id="book" novalidate>
+<label>Branch<select name="branch" required><option value="">Choose a branch</option><option value="plaza">Plaza branch</option><option value="highway">Highway branch</option></select></label>
+<label>What for?<select name="service" required><option value="">Choose one</option><option value="braces">Braces consult</option><option value="cleaning">Cleaning and check-up</option><option value="filling">Fillings (pasta)</option><option value="extraction">Tooth removal (bunot)</option><option value="whitening">Whitening</option><option value="veneers">Veneers</option><option value="dentures">Dentures and crowns</option><option value="wisdom">Wisdom tooth removal</option><option value="tmj">Jaw pain and TMJ</option><option value="toothache">Toothache and swelling</option></select></label>
+<div class="row"><label>Day<input type="date" name="day" required></label><label>Time<select name="time" required><option value="">Choose a time</option><option>Morning</option><option>Afternoon</option><option>After 5 PM</option></select></label></div>
+<label>Your name<input name="name" autocomplete="name" required></label>
+<label>Mobile number<input name="mobile" type="tel" inputmode="tel" autocomplete="tel" placeholder="09XX XXX XXXX" required></label>
+<label>Anything we should know? (optional)<textarea name="note" rows="3"></textarea></label>
+<p class="err" role="alert" hidden></p>
+<button class="btn" type="submit">Ask for this schedule</button>
+<p class="done" role="status" tabindex="-1" hidden></p>
+</form></div></section>
+</main>
+<footer class="foot water"><div class="fx" aria-hidden="true"></div><div class="wrap">
+  <div class="glass"><p><b>Molave Dental Studio</b> is a made-up clinic. This is a sample website by Gideon Pasok; the name, people, hours and number are not real.</p>
+  <p>Photos from Unsplash.</p></div>
+</div></footer>
+<a class="pf-back" href="../../index.html#mockups" aria-label="Back to Gideon's portfolio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>cgp/</b> Back to portfolio</span></a>
+<script src="molave.js"></script>
+</body>
+</html>
