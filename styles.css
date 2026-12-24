@@ -145,9 +145,10 @@ a.badge:hover{background:var(--accent)}
 /* one lead sample, two featured, then a row of four */
 .mock.lead{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,8fr) minmax(0,5fr);gap:clamp(24px,3vw,48px);align-items:center;background:var(--surface-raised)}
 .mock.mid{grid-column:span 4}
+.mock.half{grid-column:span 6}
 .mock.small{grid-column:span 3}
 .mock:not(.lead){border-top:1px solid var(--rule)}
-.mock.mid+.mock.mid,.mock.small+.mock.small{border-left:1px solid var(--rule)}
+.mock.mid+.mock.mid,.mock.half+.mock.half,.mock.small+.mock.small{border-left:1px solid var(--rule)}
 .mock.lead h3{font-size:clamp(30px,3.2vw,46px);line-height:1.05;letter-spacing:-.02em;margin-bottom:8px}
 .mock.lead .mock-why{font-size:clamp(17px,1.4vw,20px);margin-top:18px}
 .mock-why{color:var(--muted);margin-top:12px;font-size:16px;line-height:1.55;max-width:44ch;text-wrap:pretty}
@@ -171,8 +172,8 @@ a.badge:hover{background:var(--accent)}
 .art-dahon b{font:500 clamp(36px,4.4vw,60px)/1 "Fraunces",Georgia,serif}
 .art-dahon i{color:#4f8a3c}
 .art-dahon svg{max-height:66%;width:auto;align-self:flex-end}
-@media (max-width:1000px){.mock.small{grid-column:span 6}.mock.small:nth-child(7){border-left:0}}
-@media (max-width:820px){.mock.lead{grid-template-columns:minmax(0,1fr);gap:18px}.mock.mid{grid-column:1/-1}.mock.mid+.mock.mid{border-left:0}}
+@media (max-width:1000px){.mock.small{grid-column:span 6}.mock.small:nth-child(9){border-left:0}}
+@media (max-width:820px){.mock.lead{grid-template-columns:minmax(0,1fr);gap:18px}.mock.mid,.mock.half{grid-column:1/-1}.mock.mid+.mock.mid,.mock.half+.mock.half{border-left:0}}
 @media (max-width:620px){.mock.small h3{font-size:18px}.mock.small{padding:16px;gap:12px}}
 
 /* certificates */
