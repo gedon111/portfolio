@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Ricafort Car Rental Service · Magalang, Pampanga</title>
+<meta name="description" content="Sample page: pick a car, set the days and see the rate. Ricafort Car Rental Service, Sta. Cruz, Magalang, Pampanga.">
+<link rel="icon" href="logo.webp" type="image/webp">
+<link rel="preload" as="image" href="arayat-m.webp" media="(max-width:760px)">
+<link rel="preload" as="image" href="arayat.webp" media="(min-width:761px)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@700;800;900&family=Source+Sans+3:wght@400..700&display=swap">
+<style>
+/* unflat-ui theme 14 "Cloud sky", photo route: a real sky over Mt. Arayat, extended upward with its own colour.
+   Two bases (sky + the navy of Ricafort's logo) and ONE accent, the logo's red-orange, on the quote buttons and the total. */
+:root{
+  --sky:#80b8e1; --sky-2:#a9d2ef; --haze:#dcebf5; --cloud:#f5f9fc;
+  --navy:#1f2440; --navy-2:#2c3254; --slate:#48506e; --line:#c4d4e1;
+  --accent:#c7300f; --accent-hi:#ff8a5c;
+  --r:14px; --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--cloud);color:var(--navy);font:400 17px/1.5 "Source Sans 3",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+p,h1,h2,h3,ul,dl,dd,figure{margin:0}
+ul{padding:0;list-style:none}
+h1,h2,h3{font-family:"Alegreya Sans","Source Sans 3",sans-serif;font-weight:900;line-height:1;letter-spacing:-.015em;text-wrap:balance}
+p{text-wrap:pretty}
+/* !important because every font shorthand resets it, and both fonts default to old-style figures */
+*{font-variant-numeric:lining-nums!important}
+.num,.num *{font-variant-numeric:tabular-nums lining-nums!important}
+.wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+:focus-visible{outline:3px solid var(--navy);outline-offset:3px;border-radius:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 24px;border-radius:var(--r);border:0;font:700 18px/1.1 "Source Sans 3",sans-serif;text-decoration:none;cursor:pointer;transition:background .2s,transform .15s var(--ease)}
+.btn:active{transform:scale(.97)}
+.btn.go{background:var(--accent);color:#fff}
+.btn.go:hover{background:#a9270b}
+.btn.plain{background:#fff;color:var(--navy)}
+.btn.plain:hover{background:var(--haze)}
+
+/* nav: big logo over the sky, slim solid bar once you scroll; its right side carries the running quote */
+.nav{position:fixed;inset:0 0 auto;z-index:40;height:64px}
+.nav::before{content:"";position:absolute;inset:0;background:var(--cloud);border-bottom:1px solid var(--line);transform:translateY(-101%);transition:transform .3s var(--ease)}
+.nav.stuck::before{transform:none}
+.nav .wrap{position:relative;height:100%;display:flex;align-items:center;justify-content:flex-end;gap:28px}
+.nav .logo{position:absolute;left:0;top:14px;transform-origin:0 0;transition:transform .3s var(--ease)}
+.nav .logo img{width:104px}
+.nav.stuck .logo{transform:translateY(-8px) scale(.56)}
+.nav .to{position:relative;display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none}
+.nav .to::after{content:"";position:absolute;left:0;right:0;bottom:7px;height:3px;background:currentColor;transform:scaleX(0);transform-origin:0 50%;transition:transform .25s var(--ease)}
+.nav .to:hover::after,.nav .to[aria-current]::after{transform:none}
+.nav .end{display:grid;justify-items:end;align-items:center}
+.nav .end a{grid-area:1/1;display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration:none;white-space:nowrap;transition:opacity .16s,transform .2s var(--ease),visibility .2s}
+.nav .tel{font-size:19px}
+.nav .run{padding:0 16px;border-radius:12px;background:var(--navy);color:#fff}
+.nav:not(.quoting) .run,.nav.quoting .tel{opacity:0;visibility:hidden;transform:translateY(8px)}
+
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+
+/* hero: swipe a car, slide the days, the headline follows */
+.hero{position:relative;isolation:isolate;overflow:hidden;background:var(--sky);padding-top:114px}
+.say{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,19em);gap:18px 40px;align-items:end}
+.hero h1{font-size:clamp(46px,7.4vw,104px);line-height:.94;min-height:1.88em}
+.hero h1 span{display:block}
+.hero .lead{font-size:clamp(18px,1.6vw,21px);line-height:1.4;font-weight:500;padding-bottom:.4em}
+.picker{position:relative;margin-top:clamp(56px,4.4vw,90px);--w:min(76vw,560px,max(42vh,300px))}
+.sky{position:absolute;z-index:-1;left:-2%;top:calc(-19.5vw - 48px);width:104%;pointer-events:none}
+.sky img{width:100%;max-width:none;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 24%);mask-image:linear-gradient(to bottom,transparent,#000 24%)}
+.track{display:flex;gap:14px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;padding-inline:calc(50% - var(--w)/2);padding-block:4px 0}
+.track::-webkit-scrollbar{display:none}
+.track:focus-visible{outline-offset:-4px}
+.slide{flex:0 0 var(--w);scroll-snap-align:center;cursor:pointer;transform-origin:50% 100%}
+.slide img{width:100%;aspect-ratio:6/5;object-fit:cover;border-radius:var(--r) var(--r) 0 0;background:var(--line);-webkit-user-select:none;user-select:none}
+.panel{position:relative;background:var(--navy);color:#fff;padding:14px 0 22px}
+.names{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:3px;margin:0 -3px 14px}
+.names::-webkit-scrollbar{display:none}
+.names button{flex:none;min-height:44px;padding:0 14px;border:0;border-radius:10px;background:transparent;color:#d7deeb;font:600 17px "Source Sans 3",sans-serif;cursor:pointer;transition:background .2s,color .2s}
+.names button:hover{background:var(--navy-2)}
+.names button[aria-pressed=true]{background:#fff;color:var(--navy)}
+.panel .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) auto;gap:16px 48px;align-items:center}
+.panel .sumup b{display:block;font:900 40px/1 "Alegreya Sans",sans-serif;color:var(--accent-hi)}
+.panel .sumup b.txt{font-size:30px;color:#fff}
+.panel .sumup span{display:block;margin-top:4px;color:#d7deeb}
+.panel :focus-visible{outline-color:var(--accent-hi)}
+.slider label{display:flex;justify-content:space-between;gap:12px;font-weight:600}
+.slider input{--p:7%;-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;margin:0;background:transparent;cursor:pointer}
+.slider input::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,#fff var(--p),#59638a var(--p))}
+.slider input::-moz-range-track{height:8px;border-radius:4px;background:linear-gradient(90deg,#fff var(--p),#59638a var(--p))}
+.slider input::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;margin-top:-12px;border-radius:50%;background:#fff;border:7px solid var(--accent-hi);transition:transform .15s var(--ease)}
+.slider input::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff;border:7px solid var(--accent-hi)}
+.slider input:active::-webkit-slider-thumb{transform:scale(1.12)}
+/* the marks sit where the posted rate changes: day 1, 7, 14 and 31 of a 1 to 31 scale */
+.marks{position:relative;height:20px;margin:-6px 16px 0;font-size:15px;line-height:20px;color:#d7deeb}
+.marks span{position:absolute;transform:translateX(-50%);white-space:nowrap;transition:color .2s}
+.marks span:first-child{transform:translateX(-16px)}.marks span:last-child{transform:translateX(calc(-100% + 16px))}
+.marks .on{color:#fff;font-weight:700}
+
+/* fleet */
+.fleet{padding:84px 0 40px}
+.fleet h2,.quote h2,.serve h2,.find h2{font-size:clamp(38px,5.4vw,68px)}
+.fleet .intro{margin-top:12px;max-width:50ch;color:var(--slate);font-size:18px}
+.group{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:24px 48px;padding:44px 0}
+.group h3{font-size:34px}
+.ladder{margin:12px -12px 0;display:grid;gap:2px}
+.ladder button{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:46px;padding:4px 12px;border:0;border-radius:10px;background:transparent;color:var(--slate);font:400 17px "Source Sans 3",sans-serif;text-align:left;cursor:pointer;transition:background .2s,color .2s}
+.ladder b{font-weight:700;font-size:22px;color:var(--navy)}
+.ladder button:hover{background:var(--haze)}
+.ladder button[aria-pressed=true]{background:var(--navy);color:#fff}
+.ladder button[aria-pressed=true] b{color:#fff}
+.group .note{margin-top:14px;color:var(--slate);font-size:16px}
+.cars{display:grid;grid-template-columns:1fr 1fr;gap:28px 20px}
+.car{all:unset;cursor:pointer;display:block;box-sizing:border-box}
+.car .ph{position:relative;display:block;overflow:hidden;border-radius:var(--r);background:var(--line);transition:transform .15s var(--ease)}
+.car:active .ph{transform:scale(.98)}
+.car .ph::after{content:"In your quote";position:absolute;left:10px;top:10px;padding:5px 11px;border-radius:8px;background:var(--navy);color:#fff;font-weight:600;font-size:15px;opacity:0;transform:translateY(-8px);transition:opacity .2s,transform .25s var(--ease)}
+.car[aria-pressed=true] .ph::after{opacity:1;transform:none}
+.car img{width:100%;aspect-ratio:6/5;object-fit:cover;transition:transform .5s var(--ease)}
+.car.wide{grid-column:1/-1}
+.car.wide img{aspect-ratio:16/10;object-position:50% 60%}
+.car .nm{display:flex;justify-content:space-between;align-items:baseline;gap:4px 14px;flex-wrap:wrap;margin-top:10px}
+.car b{font:800 24px/1.1 "Alegreya Sans",sans-serif}
+.car small{display:block;font-size:16px;color:var(--slate)}
+.car .live{display:block;font-weight:600;font-size:17px}
+.car .q{font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.car:focus-visible{outline:3px solid var(--navy);outline-offset:4px;border-radius:var(--r)}
+@media(hover:hover){.car:hover img{transform:scale(1.03)}}
+
+/* quote */
+.quote{padding:84px 0;background:linear-gradient(var(--cloud),var(--sky-2) 45%,var(--sky))}
+.quote .intro{margin-top:12px;font-size:18px;max-width:52ch}
+.desk{margin-top:32px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--navy);color:#fff;border-radius:22px;padding:8px}
+.pic{position:relative;border-radius:14px;overflow:hidden;min-height:100%;background:var(--navy-2)}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ask{padding:26px 28px 28px;display:grid;gap:20px;align-content:start}
+.f>label,.f>.l{display:block;font-weight:600;margin-bottom:6px;color:#d7deeb}
+.f input,.f select{width:100%;min-height:50px;padding:10px 14px;border-radius:10px;border:1px solid #6b7598;background:#fff;color:var(--navy);font:600 17px "Source Sans 3",sans-serif}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.days{display:flex;align-items:center;gap:8px}
+.days button,.chips button,.seg label span{min-height:48px;border-radius:10px;border:1px solid #6b7598;background:transparent;color:#fff;font:600 16px "Source Sans 3",sans-serif;cursor:pointer;transition:background .15s,color .15s,transform .15s var(--ease)}
+.days button{width:52px;font-size:24px}
+.days button:active,.chips button:active{transform:scale(.97)}
+.days output{flex:1;text-align:center;font:800 28px "Alegreya Sans",sans-serif}
+.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+.chips button[aria-pressed=true],.seg input:checked+span{background:#fff;color:var(--navy);border-color:#fff}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;border:0;padding:0;margin:0;min-width:0}
+.seg legend{font-weight:600;margin-bottom:6px;padding:0;color:#d7deeb}
+.seg label{position:relative}
+.seg input{position:absolute;opacity:0;inset:0}
+.seg label span{display:grid;place-items:center}
+.ask :focus-visible,.seg input:focus-visible+span,.msg :focus-visible{outline:3px solid var(--accent-hi);outline-offset:2px}
+.sum{border-top:1px solid #525c80;padding-top:18px}
+.sum .row{display:flex;justify-content:space-between;gap:14px;color:#d7deeb}
+.sum .tot{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap;margin-top:4px}
+.sum .tot span{font-weight:700;font-size:19px}
+.sum .tot b{font:900 clamp(40px,5vw,58px)/1 "Alegreya Sans",sans-serif;color:var(--accent-hi)}
+.sum .tot b.txt{font-size:30px;color:#fff}
+.sum .row span{transition:color .2s}
+.sum p{margin-top:10px;color:#d7deeb;font-size:16px}
+
+/* inquiry */
+.msg{margin-top:20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 40px;background:#fff;border-radius:22px;padding:32px}
+.msg h3{font-size:34px}
+.msg form{display:grid;gap:14px;margin-top:18px}
+.msg .f>label{color:var(--navy)}
+.msg .f input{border-color:#8d97b3}
+.msg pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:500 17px/1.5 "Source Sans 3",sans-serif;background:var(--haze);border-radius:14px;padding:20px;min-height:200px}
+.msg pre span{display:block;min-height:1.5em;margin:0 -8px;padding:0 8px;border-radius:6px}
+.msg .demo{margin-top:12px;color:var(--slate);font-size:16px}
+.msg .acts{margin-top:16px}
+.msg .btn.plain{background:var(--haze)}
+.msg .btn.plain:hover{background:var(--line)}
+
+/* services */
+.serve{padding:96px 0}
+.serve .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px 64px;align-items:center}
+.serve figure img{width:100%;border-radius:var(--r);aspect-ratio:4/5;object-fit:cover;object-position:50% 30%}
+.serve li{padding:18px 0;border-top:1px solid var(--line)}
+.serve ul{margin-top:28px}
+.serve li b{display:block;font:800 25px/1.15 "Alegreya Sans",sans-serif}
+.serve li span{color:var(--slate)}
+
+/* find us and footer */
+.yard{background:linear-gradient(var(--cloud) 50%,var(--navy) 50%)}
+.yard img{width:100%;aspect-ratio:2.3;object-fit:cover;object-position:50% 72%;border-radius:var(--r)}
+.find{background:var(--navy);color:#fff;padding:80px 0 110px}
+.find .grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px 64px;align-items:end}
+.find .big{display:inline-block;margin-top:22px;font:900 clamp(44px,8vw,92px)/1 "Alegreya Sans",sans-serif;text-decoration:none;letter-spacing:-.01em;word-spacing:.1em}
+.find .big:hover{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:10px}
+.find .ways{margin-top:10px;color:#d7deeb;font-size:18px}
+.find address{font-style:normal;font-size:19px;display:grid;gap:12px}
+.find address a{text-underline-offset:4px}
+.find :focus-visible{outline-color:#fff}
+.sample{margin-top:56px;padding-top:22px;border-top:1px solid #525c80;color:#d7deeb;font-size:16px;display:grid;gap:8px}
+.sample strong{color:#fff;font-size:19px}
+.toast{position:fixed;left:50%;bottom:84px;transform:translate(-50%,10px);background:#fff;color:var(--navy);border:2px solid var(--navy);padding:12px 18px;border-radius:12px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s var(--ease);z-index:50;width:max-content;max-width:calc(100% - 32px)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media(max-width:900px){
+  .group{grid-template-columns:1fr;padding:32px 0}
+  .desk,.msg,.serve .wrap,.find .grid{grid-template-columns:1fr}
+  .pic{aspect-ratio:6/5;min-height:0}
+  .ladder{max-width:440px}
+  .panel .in{grid-template-columns:minmax(0,1fr) auto;gap:12px 20px}
+  .slider{grid-column:1/-1;order:3}
+  .nav .to{display:none}
+}
+@media(max-width:760px){
+  .wrap{width:calc(100% - 32px)}
+  .hero{padding-top:108px}
+  .nav .logo img{width:88px}
+  .nav.stuck .logo{transform:translateY(-8px) scale(.64)}
+  .say{grid-template-columns:1fr;gap:12px}
+  .hero h1{font-size:min(12.2vw,72px)}
+  .hero .lead{padding:0;max-width:26em}
+  .picker{margin-top:38px;--w:min(70vw,440px)}
+  .sky{left:-14%;width:128%;top:calc(-39vw - 26px)}
+  .track{gap:10px}
+  .panel{padding-top:8px}
+  .panel .in{row-gap:6px}
+  .names{margin:0 -16px 8px;padding-inline:16px}
+  .yard .wrap{width:100%}
+  .yard img{border-radius:0;aspect-ratio:3/2;object-position:42% 60%}
+  .fleet,.quote,.serve{padding-block:60px}
+  .fleet{padding-bottom:20px}
+  .ask{padding:22px 14px 18px}
+  .msg{padding:24px 18px}
+  .msg .btn{width:100%}
+}
+@media(max-width:480px){
+  .cars{gap:24px 12px}
+  .car b{font-size:21px}
+  .two{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:no-preference){
+  .hero h1,.hero .lead{animation:up .5s var(--ease) both}
+  .hero .lead{animation-delay:.08s}
+  @keyframes up{from{opacity:.4;transform:translateY(14px)}}
+  /* neighbours shrink as they leave the middle; runs off the main thread, and is simply skipped where unsupported */
+  @supports(animation-timeline:view(inline)){
+    .slide img{transform-origin:50% 100%;animation:mid linear both;animation-timeline:view(inline)}
+    @keyframes mid{0%,100%{transform:scale(.8)}50%{transform:none}}
+  }
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition-duration:1ms!important}}
+/* portfolio link sits at the end of the page here, so it never covers the header controls */
+.pf-row{display:flex;justify-content:center;padding:20px 16px calc(20px + env(safe-area-inset-bottom,0px))}
+.pf-row .pf-back{position:static}
+</style>
+<link rel="stylesheet" href="../portfolio-back.css">
+</head>
+<body>
+<nav class="nav" id="nav" aria-label="Main"><div class="wrap">
+  <a class="logo" href="#top"><img src="logo.webp" width="360" height="317" alt="Ricafort Car Rental Service, back to top"></a>
+  <a class="to" href="#fleet">Cars and rates</a><a class="to" href="#quote">Quote</a><a class="to" href="#contact">Contact</a>
+  <div class="end"><a class="tel num" href="tel:+639051479855">0905 147 9855</a><a class="run num" id="run" href="#quote">Get a quote</a></div>
+</div></nav>
+
+<header class="hero" id="top">
+  <div class="wrap say">
+    <h1><span id="h-rate">₱2,000 a day,</span><span id="h-where">anywhere in Luzon</span></h1>
+    <p class="lead">Self-drive or with driver, from Magalang, Pampanga. Pick your car, then set the days.</p>
+  </div>
+  <div class="picker">
+    <div class="sky" aria-hidden="true"><picture><source media="(max-width:760px)" srcset="arayat-m.webp" width="1000" height="1220"><img id="sky" src="arayat.webp" width="2000" height="1500" alt=""></picture></div>
+    <div class="track" id="track" tabindex="0" role="region" aria-label="Photos of the cars, swipe to choose">
+      <div class="slide" data-slide="mirage"><img src="mirage-g4.webp" width="684" height="570" fetchpriority="high" draggable="false" alt="Silver Mitsubishi Mirage G4"></div>
+      <div class="slide" data-slide="vios"><img src="vios.webp" width="684" height="570" draggable="false" alt="Silver Toyota Vios"></div>
+      <div class="slide" data-slide="stargazer"><img src="stargazer.webp" width="516" height="430" loading="lazy" draggable="false" alt="Silver Hyundai Stargazer"></div>
+      <div class="slide" data-slide="xpander"><img src="xpander.webp" width="583" height="486" loading="lazy" draggable="false" alt="White Mitsubishi Xpander"></div>
+      <div class="slide" data-slide="ranger"><img src="ranger.webp" width="930" height="762" loading="lazy" draggable="false" alt="Grey Ford Ranger pickup"></div>
+      <div class="slide" data-slide="innova"><img src="innova.webp" width="520" height="445" loading="lazy" draggable="false" alt="Red Toyota Innova"></div>
+      <div class="slide" data-slide="grandia"><img src="hiace.webp" width="684" height="570" loading="lazy" draggable="false" alt="White Toyota Hiace van"></div>
+    </div>
+    <div class="panel"><div class="wrap">
+      <div class="names" id="names" role="group" aria-label="Choose a car"><button type="button" data-go="mirage" aria-pressed="true">Mirage G4</button><button type="button" data-go="vios">Vios</button><button type="button" data-go="stargazer">Stargazer</button><button type="button" data-go="xpander">Xpander</button><button type="button" data-go="ranger">Ford Ranger</button><button type="button" data-go="innova">Innova</button><button type="button" data-go="grandia">Hiace vans</button></div>
+      <div class="in">
+        <div class="sumup"><b id="h-total" class="num">₱6,000</b><span id="h-meta">for 3 days, 5 seats</span></div>
+        <div class="slider"><label for="range"><span>How long?</span><span id="h-days" class="num">3 days</span></label><input id="range" type="range" min="1" max="31" value="3"><div class="marks" id="marks" aria-hidden="true"><span style="left:0">1 day</span><span style="left:20%">1 week</span><span style="left:43.3%">2 weeks</span><span style="left:100%">1 month</span></div></div>
+        <a class="btn go" href="#quote" id="h-go">Quote this car</a>
+      </div>
+    </div></div>
+  </div>
+</header>
+
+<main>
+<section class="fleet" id="fleet">
+  <div class="wrap">
+    <h2>The longer you rent, the lower the day rate</h2>
+    <p class="intro">Tap a rate to see what each car comes to. Tap a car to quote it. All rates are per 24 hours.</p>
+
+    <div class="group">
+      <div>
+        <h3>5-seater sedans</h3>
+        <div class="ladder num" role="group" aria-label="Rental length"><button type="button" data-d="1">Daily<b>₱2,000</b></button><button type="button" data-d="7">Weekly, per day<b>₱1,700</b></button><button type="button" data-d="14">2 weeks to 1 month, per day<b>₱1,300</b></button></div>
+      </div>
+      <div class="cars">
+        <button class="car" type="button" data-pick="mirage"><span class="ph"><img src="mirage-g4.webp" width="684" height="570" loading="lazy" alt="Silver Mitsubishi Mirage G4"></span><span class="nm"><span><b>Mirage G4</b><small>Automatic</small><span class="live num" data-live="mirage"></span></span><span class="q">Quote</span></span></button>
+        <button class="car" type="button" data-pick="vios"><span class="ph"><img src="vios.webp" width="684" height="570" loading="lazy" alt="Silver Toyota Vios"></span><span class="nm"><span><b>Vios</b><small>Automatic</small><span class="live num" data-live="vios"></span></span><span class="q">Quote</span></span></button>
+      </div>
+    </div>
+
+    <div class="group">
+      <div>
+        <h3>7-seaters</h3>
+        <div class="ladder num" role="group" aria-label="Rental length"><button type="button" data-d="1">Daily<b>₱2,500</b></button><button type="button" data-d="7">Weekly, per day<b>₱2,000</b></button><button type="button" data-d="14">2 weeks to 1 month, per day<b>₱1,700</b></button></div>
+      </div>
+      <div class="cars">
+        <button class="car" type="button" data-pick="stargazer"><span class="ph"><img src="stargazer.webp" width="516" height="430" loading="lazy" alt="Silver Hyundai Stargazer"></span><span class="nm"><span><b>Stargazer</b><small>Automatic</small><span class="live num" data-live="stargazer"></span></span><span class="q">Quote</span></span></button>
+        <button class="car" type="button" data-pick="xpander"><span class="ph"><img src="xpander.webp" width="583" height="486" loading="lazy" alt="White Mitsubishi Xpander"></span><span class="nm"><span><b>Xpander</b><small>Automatic</small><span class="live num" data-live="xpander"></span></span><span class="q">Quote</span></span></button>
+      </div>
+    </div>
+
+    <div class="group">
+      <div>
+        <h3>Pickup, Innova and vans</h3>
+        <p class="note">Message for the rate. Vans come as Super Grandia (11 seats, automatic), GL Grandia (14 seats, automatic) and Commuter (15 seats, manual).</p>
+      </div>
+      <div class="cars">
+        <button class="car wide" type="button" data-pick="ranger"><span class="ph"><img src="ranger.webp" width="930" height="762" loading="lazy" alt="Grey Ford Ranger pickup"></span><span class="nm"><span><b>Ford Ranger</b><small>Automatic, 5 seats</small></span><span class="q">Ask for rate</span></span></button>
+        <button class="car" type="button" data-pick="innova"><span class="ph"><img src="innova.webp" width="520" height="445" loading="lazy" alt="Red Toyota Innova"></span><span class="nm"><span><b>Innova</b><small>Automatic</small></span><span class="q">Ask</span></span></button>
+        <button class="car" type="button" data-pick="grandia"><span class="ph"><img src="hiace.webp" width="684" height="570" loading="lazy" alt="White Toyota Hiace van"></span><span class="nm"><span><b>Hiace vans</b><small>11 to 15 seats</small></span><span class="q">Ask</span></span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="quote" id="quote">
+  <div class="wrap">
+    <h2>Magkano po?</h2>
+    <p class="intro">Pick the car and the number of days. The total updates right away.</p>
+
+    <div class="desk">
+      <div class="pic"><img id="pic" src="mirage-g4.webp" alt="Silver Mitsubishi Mirage G4"></div>
+      <div class="ask">
+        <div class="f"><label for="car">Car</label><select id="car"></select></div>
+        <div class="f"><span class="l" id="dl">Days</span>
+          <div class="days" role="group" aria-labelledby="dl"><button type="button" id="less" aria-label="One day less">−</button><output id="days" class="num" aria-live="polite">3 days</output><button type="button" id="more" aria-label="One day more">+</button></div>
+          <div class="chips" role="group" aria-label="Common lengths"><button type="button" data-d="1">1 day</button><button type="button" data-d="7">1 week</button><button type="button" data-d="14">2 weeks</button><button type="button" data-d="30">30 days</button></div>
+        </div>
+        <fieldset class="seg"><legend>Who drives?</legend><label><input type="radio" name="mode" value="self" checked><span>Self-drive</span></label><label><input type="radio" name="mode" value="driver"><span>With driver</span></label></fieldset>
+        <div class="sum" aria-live="polite">
+          <div class="row num"><span id="tier"></span><span id="calc"></span></div>
+          <div class="tot"><span id="totl">Estimated total</span><b id="total" class="num"></b></div>
+          <p id="hint"></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="msg">
+      <div>
+        <h3>Send it as an inquiry</h3>
+        <form id="form" autocomplete="off">
+          <div class="f"><label for="who">Your name</label><input id="who" type="text" maxlength="60"></div>
+          <div class="two">
+            <div class="f"><label for="when">Pick-up date</label><input id="when" type="date"></div>
+            <div class="f"><label for="where">Saan ang punta?</label><input id="where" type="text" maxlength="60" placeholder="Baguio, NAIA, Subic"></div>
+          </div>
+        </form>
+        <p class="demo">Demo only. This form sends nothing and saves nothing. Copy the message, then paste it in Messenger if you want to ask for real.</p>
+      </div>
+      <div>
+        <pre id="out" aria-label="Your message"></pre>
+        <div class="acts"><button class="btn go" type="button" id="copy">Copy message</button><a class="btn plain" href="https://m.me/61550706132567" target="_blank" rel="noopener">Open Messenger</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="serve">
+  <div class="wrap">
+    <figure><img src="vans-road.webp" width="684" height="910" loading="lazy" alt="Three white Hiace vans parked along a tree-lined road"></figure>
+    <div>
+      <h2>One sedan, or three vans for the barkada</h2>
+      <ul>
+        <li><b>Self-drive or with driver</b><span>Kayo ang mag-drive, or ask for a driver when you book.</span></li>
+        <li><b>Airport pick-up and drop-off</b><span>Tell us the airport and the time when you message.</span></li>
+        <li><b>Barkada outing, personal or business</b><span>From a 5-seater to a 15-seater van.</span></li>
+        <li><b>Daily, weekly, monthly or yearly</b><span>For more than a month, message for the rate.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="yard"><div class="wrap"><img id="yard" src="fleet-lineup.webp" width="1408" height="720" loading="lazy" alt="Ricafort's red Mirage G4, silver Vios and white Hiace van parked in their yard in Magalang"></div></div>
+
+<footer class="find" id="contact">
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <h2>Call or text</h2>
+        <a class="big num" href="tel:+639051479855">0905 147 9855</a>
+        <p class="ways">Also on WhatsApp and Viber. Always open.</p>
+      </div>
+      <address>
+        <span>518 Bornal Street, Sta. Cruz<br>Magalang, Pampanga 2011</span>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=518+Bornal+Street+Sta+Cruz+Magalang+Pampanga" target="_blank" rel="noopener">Search on Google Maps</a>
+        <a href="mailto:markcrisricafort@gmail.com">markcrisricafort@gmail.com</a>
+        <a href="https://www.facebook.com/profile.php?id=61550706132567" target="_blank" rel="noopener">Ricafort Car Rental Service on Facebook</a>
+      </address>
+    </div>
+    <div class="sample">
+      <strong>Sample only. This is not Ricafort's official website.</strong>
+      <span>A free design preview by Gid, a student web developer. Sedan and 7-seater rates are from Ricafort's Facebook post of 4 February 2026 and may have changed. Final price and availability come from Ricafort.</span>
+      <span>Car photos and logo: Ricafort Car Rental Service on Facebook, plates blurred. Mt. Arayat photo: <a href="https://commons.wikimedia.org/wiki/File:JfCambaHiway0001PostArayat,Pampangafvf_11.JPG" target="_blank" rel="noopener">Judgefloro, Wikimedia Commons</a>, public domain.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="pf-row"><a class="pf-back" href="../../index.html#mockups" aria-label="Back to Gideon's portfolio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>cgp/</b> Back to portfolio</span></a></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* Per-day rates as posted by Ricafort, 4 Feb 2026: [1-6 days, 7-13 days, 14-31 days].
+   The post says "/day", "/weekly" and "/2weeks to 1month"; the exact day cut-offs are assumed. */
+const SEDAN = [2000, 1700, 1300], SEVEN = [2500, 2000, 1700];
+const CARS = {
+  mirage:    { n: "Mitsubishi Mirage G4", s: "5 seats", r: SEDAN, p: "mirage-g4.webp", a: "Silver Mitsubishi Mirage G4" },
+  vios:      { n: "Toyota Vios", s: "5 seats", r: SEDAN, p: "vios.webp", a: "Silver Toyota Vios" },
+  stargazer: { n: "Hyundai Stargazer", s: "7 seats", r: SEVEN, p: "stargazer.webp", a: "Silver Hyundai Stargazer" },
+  xpander:   { n: "Mitsubishi Xpander", s: "7 seats", r: SEVEN, p: "xpander.webp", a: "White Mitsubishi Xpander" },
+  ranger:    { n: "Ford Ranger", s: "5 seats", p: "ranger.webp", a: "Grey Ford Ranger pickup" },
+  innova:    { n: "Toyota Innova", s: "", p: "innova.webp", a: "Red Toyota Innova" },
+  super:     { n: "Super Grandia", s: "11 seats", p: "vans-road.webp", a: "White Toyota Hiace vans" },
+  grandia:   { n: "GL Grandia", s: "14 seats", p: "hiace.webp", a: "White Toyota Hiace van" },
+  commuter:  { n: "Commuter", s: "15 seats, manual", p: "hiace.webp", a: "White Toyota Hiace van" },
+};
+const TIER = ["Daily rate", "Weekly rate", "2 weeks to 1 month rate"], MAX = 31;
+const $ = id => document.getElementById(id);
+const peso = n => "₱" + n.toLocaleString("en-PH");
+const plural = d => d + (d === 1 ? " day" : " days");
+const st = { car: "mirage", days: 3, mode: "self" };
+let fx = null; // set when Motion loads
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
+const put = (el, t, dir) => { if (el.textContent === t) return; el.textContent = t; if (fx && dir !== undefined) fx.title(el, dir); };
+const SLIDE = { super: "grandia", commuter: "grandia" }; // the three vans share one photo slide
+
+const tierOf = d => d >= 14 ? 2 : d >= 7 ? 1 : 0;
+function quote(car, days) {
+  const r = CARS[car].r;
+  if (!r) return null;
+  const t = tierOf(days);
+  return { t, rate: r[t], total: r[t] * days };
+}
+
+$("car").innerHTML = Object.entries(CARS).map(([k, c]) => `<option value="${k}">${c.n}${c.s ? ` (${c.s})` : ""}</option>`).join("");
+
+let shown = 0, lastRate = 2000;
+function show() {
+  const c = CARS[st.car], q = quote(st.car, st.days), drv = st.mode === "driver", tot = $("total");
+  $("car").value = st.car;
+  $("days").textContent = plural(st.days);
+  $("less").disabled = st.days === 1; $("more").disabled = st.days === MAX;
+  document.querySelectorAll(".chips button").forEach(b => b.setAttribute("aria-pressed", +b.dataset.d === st.days));
+  document.querySelectorAll(".ladder button").forEach(b => b.setAttribute("aria-pressed", tierOf(+b.dataset.d) === tierOf(st.days)));
+  const slide = SLIDE[st.car] || st.car;
+  document.querySelectorAll("[data-pick]").forEach(b => b.setAttribute("aria-pressed", b.dataset.pick === slide));
+  document.querySelectorAll("[data-live]").forEach(e => { e.textContent = `${peso(quote(e.dataset.live, st.days).total)} for ${plural(st.days)}`; });
+  hero(c, q, slide);
+  if ($("pic").getAttribute("src") !== c.p) { $("pic").src = c.p; $("pic").alt = c.a; if (fx) fx.swap($("pic")); }
+  tot.classList.toggle("txt", !q);
+  if (q) {
+    $("tier").textContent = TIER[q.t];
+    $("calc").textContent = `${peso(q.rate)} × ${plural(st.days)}`;
+    $("totl").textContent = drv ? "Total before driver" : "Estimated total";
+    if (fx && shown) fx.count(shown, q.total); else { fx?.stop(); tot.textContent = $("h-total").textContent = peso(q.total); }
+    shown = q.total;
+    $("hint").textContent = drv ? "The driver's fee is not posted publicly. Ask for it in your message." : (q.t ? `That is ${peso(c.r[0] - q.rate)} less per day than the daily rate. ` : "") + "Estimate only. Ricafort confirms the final price and the date.";
+  } else {
+    if (fx) fx.stop();
+    $("tier").textContent = c.n; $("calc").textContent = plural(st.days);
+    $("totl").textContent = "Rate"; tot.textContent = "Message for rate"; $("h-total").textContent = "Ask for rate"; shown = 0;
+    $("hint").textContent = "No public rate for this one yet, so your message will ask for it.";
+  }
+  write();
+}
+/* everything in the header that follows the chosen car and days */
+let namesAt = "";
+function hero(c, q, slide) {
+  const rate = q ? q.rate : 0, dir = rate && lastRate ? Math.sign(lastRate - rate) || 1 : 1;
+  put($("h-rate"), q ? peso(rate) + " a day," : "Message us", dir);
+  put($("h-where"), q ? "anywhere in Luzon" : "for the rate", dir);
+  lastRate = rate;
+  $("h-total").classList.toggle("txt", !q);
+  $("h-meta").textContent = (q ? "for " + plural(st.days) : c.n) + (c.s ? ", " + c.s : "");
+  $("h-days").textContent = plural(st.days);
+  const r = $("range"), p = (st.days - 1) / (MAX - 1);
+  r.value = st.days;
+  r.style.setProperty("--p", `calc(16px + ${p} * (100% - 32px))`);
+  r.setAttribute("aria-valuetext", plural(st.days) + (q ? `, ${peso(q.rate)} a day, ${peso(q.total)} total` : ""));
+  [...$("marks").children].forEach((m, i) => m.classList.toggle("on", i === tierOf(st.days)));
+  $("run").textContent = q ? `${peso(q.total)}, ${plural(st.days)}` : "Ask for rate";
+  if (namesAt !== slide) {
+    namesAt = slide;
+    const box = $("names");
+    [...box.children].forEach(b => { const on = b.dataset.go === slide; b.setAttribute("aria-pressed", on);
+      if (on) box.scrollTo({ left: b.offsetLeft - box.offsetLeft - (box.clientWidth - b.offsetWidth) / 2, behavior: calm.matches ? "auto" : "smooth" }); });
+  }
+}
+let lines = [], message = "";
+function write() {
+  const c = CARS[st.car], q = quote(st.car, st.days), d = $("when").value;
+  const date = d ? new Date(d + "T00:00").toLocaleDateString("en-PH", { month: "long", day: "numeric", year: "numeric" }) : "(date)";
+  const L = ["Hi po, magpapa-quote po sana.", "",
+    "Name: " + ($("who").value.trim() || "(your name)"),
+    "Car: " + c.n,
+    "Pick-up: " + date + ", " + plural(st.days),
+    "Going to: " + ($("where").value.trim() || "(destination)"),
+    st.mode === "driver" ? "With driver" : "Self-drive"];
+  L.push(q ? `Estimate: ${peso(q.total)} (${peso(q.rate)} per day)${st.mode === "driver" ? ", magkano po pag may driver?" : ""}` : "Magkano po ang rate?");
+  message = L.join("\n");
+  $("out").replaceChildren(...L.map(t => Object.assign(document.createElement("span"), { textContent: t })));
+  if (fx) L.forEach((t, i) => { if (lines.length && t !== lines[i]) fx.mark($("out").children[i]); });
+  lines = L;
+}
+const setDays = d => { st.days = Math.min(MAX, Math.max(1, d)); show(); };
+const track = $("track"), slides = [...track.children];
+const midOf = s => s.offsetLeft - track.offsetLeft + s.offsetWidth / 2 - track.clientWidth / 2;
+let steering = 0; // while we scroll the track ourselves, its scroll events must not pick cars on the way
+function steer(smooth) {
+  const s = slides.find(s => s.dataset.slide === (SLIDE[st.car] || st.car));
+  if (Math.abs(track.scrollLeft - midOf(s)) < 2) return;
+  clearTimeout(steering); steering = setTimeout(() => steering = 0, 900);
+  track.scrollTo({ left: midOf(s), behavior: smooth && !calm.matches ? "smooth" : "instant" });
+}
+function pick(car, smooth) { st.car = car; show(); steer(smooth); }
+let tick = 0;
+track.addEventListener("scroll", () => {
+  if (tick || steering) return;
+  tick = requestAnimationFrame(() => {
+    tick = 0; if (steering) return;
+    const at = track.scrollLeft;
+    const near = slides.reduce((a, b) => Math.abs(midOf(b) - at) < Math.abs(midOf(a) - at) ? b : a).dataset.slide;
+    if (near !== (SLIDE[st.car] || st.car)) { st.car = near; show(); }
+  });
+}, { passive: true });
+const letGo = () => { clearTimeout(steering); steering = 0; };
+track.addEventListener("scrollend", letGo);
+["touchstart", "wheel", "keydown"].forEach(e => track.addEventListener(e, letGo, { passive: true }));
+addEventListener("resize", () => steer(false));
+slides.forEach(s => s.addEventListener("click", () => pick(s.dataset.slide, true)));
+$("names").addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (b) pick(b.dataset.go, true); });
+$("range").addEventListener("input", e => setDays(+e.target.value));
+document.querySelectorAll(".ladder button").forEach(b => b.addEventListener("click", () => setDays(+b.dataset.d)));
+$("car").addEventListener("change", e => pick(e.target.value, false));
+$("less").addEventListener("click", () => setDays(st.days - 1));
+$("more").addEventListener("click", () => setDays(st.days + 1));
+document.querySelectorAll(".chips button").forEach(b => b.addEventListener("click", () => setDays(+b.dataset.d)));
+document.querySelectorAll("[name=mode]").forEach(r => r.addEventListener("change", () => { st.mode = r.value; show(); }));
+document.querySelectorAll("[data-pick]").forEach(b => b.addEventListener("click", () => { pick(b.dataset.pick, false); $("quote").scrollIntoView(); }));
+$("form").addEventListener("input", write);
+$("form").addEventListener("submit", e => e.preventDefault());
+const toast = t => { const el = $("toast"); el.textContent = t; el.classList.add("on"); clearTimeout(toast.h); toast.h = setTimeout(() => el.classList.remove("on"), 2800); };
+$("copy").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(message); toast("Copied. Nothing was sent."); $("copy").textContent = "Copied"; fx?.pulse($("copy")); setTimeout(() => $("copy").textContent = "Copy message", 2000); }
+  catch { const s = getSelection(); s.selectAllChildren($("out")); toast("Selected. Press and hold to copy."); }
+});
+
+/* nav: slim after the first scroll, running quote while the hero and calculator are off screen, current section underlined */
+const nav = $("nav"), stick = () => nav.classList.toggle("stuck", scrollY > 24);
+addEventListener("scroll", stick, { passive: true }); stick();
+if ("IntersectionObserver" in window) {
+  const seen = new Set();
+  const io = new IntersectionObserver(es => { es.forEach(e => seen[e.isIntersecting ? "add" : "delete"](e.target)); nav.classList.toggle("quoting", !seen.size); }, { rootMargin: "-64px 0px 0px" });
+  [document.querySelector(".panel"), document.querySelector(".hero h1"), document.querySelector(".desk"), $("contact")].forEach(e => io.observe(e));
+  const links = [...document.querySelectorAll(".nav .to")];
+  const io2 = new IntersectionObserver(es => es.forEach(e => links.forEach(a => { if (a.hash === "#" + e.target.id) e.isIntersecting ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"); })), { rootMargin: "-45% 0px -54%" });
+  links.forEach(a => io2.observe(document.querySelector(a.hash)));
+}
+show(); steer(false);
+</script>
+<script type="module">
+/* Motion (motion.dev) is a bonus layer, fetched after the page has loaded. Nothing is hidden in advance,
+   so if anything stalls the page is complete and every control still works. */
+if (!calm.matches) try {
+  if (document.readyState !== "complete") await new Promise(r => addEventListener("load", r, { once: true }));
+  const { animate } = await import("https://cdn.jsdelivr.net/npm/motion@14.14.0/+esm");
+  const ease = [.22, 1, .36, 1], out = [$("total"), $("h-total")];
+  let run;
+  const say = v => out.forEach(e => e.textContent = peso(Math.round(v)));
+  fx = {
+    stop() { run?.stop(); run = null; },
+    count(a, b) { this.stop(); if (a === b) return say(b); run = animate(a, b, { duration: .28, ease, onUpdate: say, onComplete: () => say(b) }); },
+    swap(el) { animate(el, { opacity: [.35, 1], scale: [1.04, 1] }, { duration: .28, ease }); },
+    title(el, dir) { animate(el, { opacity: [0, 1], y: [14 * dir, 0] }, { duration: .2, ease }); },
+    mark(el) { animate(el, { backgroundColor: ["#a9d2ef", "#a9d2ef00"] }, { duration: .8, ease: "easeOut" }); },
+    pulse(el) { animate(el, { scale: [1, 1.04, 1] }, { duration: .35, ease }); },
+  };
+} catch {}
+</script>
+</body>
+</html>
