@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en-PH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Made-up business: kept out of search results. A real client's site would drop this line. -->
+<meta name="robots" content="noindex">
+<title>Car rental in Pampanga, priced in one sentence | Talahib Car Rental (sample)</title>
+<meta name="description" content="Sample website for a made-up car rental: pick a vehicle, a place and the days, and see the full price.">
+<meta property="og:title" content="Car rental in Pampanga, priced in one sentence | Talahib Car Rental (sample)">
+<meta property="og:description" content="Sample website for a made-up car rental: pick a vehicle, a place and the days, and see the full price.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#2d1c11">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&display=swap">
+<link rel="preconnect" href="https://thumb.wikimedia.org">
+<link rel="stylesheet" href="talahib.css">
+<link rel="stylesheet" href="../portfolio-back.css">
+</head>
+<body>
+<a class="skip" href="#trip">Skip to content</a>
+<p class="sample"><b>Sample website.</b> Talahib is a made-up car rental. The cars, prices and number are not real.</p>
+<header class="top wrap">
+  <a class="logo" href="#trip">Talahib Car Rental</a>
+  <nav aria-label="Main"><a href="#cars">Cars</a><a href="#prices">Prices</a><a href="#bring">What to bring</a><a href="#contact">Contact</a></nav>
+</header>
+
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute"><filter id="streak" x="0" y="0" width="1" height="1"><feGaussianBlur stdDeviation="46 0" edgeMode="duplicate"/></filter></svg>
+<main>
+<section id="trip" aria-labelledby="t">
+  <h1 class="vh" id="t">Price your car rental from Pampanga in one sentence</h1>
+  <div class="fold">
+  <div class="say wrap"><span class="u">I need <span id="art">a</span></span>
+    <span class="blank"><label class="vh" for="car">Vehicle</label><select id="car"><option value="sedan">sedan</option><option value="mpv">MPV</option><option value="van" selected>van</option></select></span>
+    <span class="u" id="prep">to</span>
+    <span class="blank"><label class="vh" for="place">Destination</label><select id="place"><option value="pampanga">Pampanga</option><option value="subic">Subic</option><option value="manila">Manila</option><option value="tagaytay">Tagaytay</option><option value="baler">Baler</option><option value="baguio" selected>Baguio</option><option value="launion">La Union</option><option value="vigan">Vigan</option></select></span>
+    <span class="u">for</span> <span class="keep"><span class="blank"><label class="vh" for="days">Number of days</label><select id="days"><option value="1">1 day</option><option value="2">2 days</option><option value="3" selected>3 days</option><option value="4">4 days</option><option value="5">5 days</option><option value="6">6 days</option><option value="7">7 days</option><option value="8">8 days</option><option value="9">9 days</option><option value="10">10 days</option><option value="11">11 days</option><option value="12">12 days</option><option value="13">13 days</option><option value="14">14 days</option><option value="15">15 days</option><option value="16">16 days</option><option value="17">17 days</option><option value="18">18 days</option><option value="19">19 days</option><option value="20">20 days</option><option value="21">21 days</option><option value="22">22 days</option><option value="23">23 days</option><option value="24">24 days</option><option value="25">25 days</option><option value="26">26 days</option><option value="27">27 days</option><option value="28">28 days</option><option value="29">29 days</option><option value="30">30 days</option></select></span>,</span>
+    <span class="keep"><span class="blank"><label class="vh" for="mode">Self-drive or with a driver</label><select id="mode"><option value="driver" selected>with a driver</option><option value="self">self-drive</option></select></span>.</span>
+    <span class="keep">That’s <output id="price" for="car place days mode">₱17,250</output>.</span></div>
+
+  <div class="pano" id="pano"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Baguio_City_%28day%29.jpg/1920px-Baguio_City_%28day%29.jpg" srcset="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Baguio_City_%28day%29.jpg/960px-Baguio_City_%28day%29.jpg 960w, https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Baguio_City_%28day%29.jpg/1280px-Baguio_City_%28day%29.jpg 1280w, https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Baguio_City_%28day%29.jpg/1920px-Baguio_City_%28day%29.jpg 1920w, https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Baguio_City_%28day%29.jpg/3840px-Baguio_City_%28day%29.jpg 3840w" sizes="max(100vw, 1864px)" width="3913" height="840" style="--y:50%;--z:1.05" alt="Baguio City buildings in low golden light, with houses covering the hills behind" fetchpriority="high"></div>
+  <p class="where wrap"><b id="where">Baguio, seen from SM Baguio</b><span id="by">Photo: Haveblue, CC BY-SA 3.0</span><button type="button" id="pause">Pause</button></p>
+  </div>
+
+  <div class="sum wrap">
+    <div class="act">
+      <button type="button" class="btn" id="copy"><span id="label">Copy trip summary</span><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4 12.5 9.5 18 20 6.5"/></svg></button>
+      <p class="said" id="said" role="status"></p>
+      <textarea id="manual" rows="10" readonly hidden aria-label="Trip summary to copy"></textarea>
+    </div>
+    <div>
+    <dl class="lines" id="lines">
+      <div><dt>Van, 3 days × ₱3,950</dt><dd class="num">₱11,850</dd></div>
+      <div><dt>Distance to Baguio, charged once</dt><dd class="num">₱1,650</dd></div>
+      <div><dt>Driver, 3 days × ₱1,250</dt><dd class="num">₱3,750</dd></div>
+      <div class="total"><dt>Total</dt><dd class="num">₱17,250</dd></div>
+    </dl>
+      <p class="dep" id="deposit">Plus a ₱2,000 deposit, returned after the trip. Fuel, tolls and parking are yours to pay.</p>
+    </div>
+  </div>
+</section>
+
+<section class="cars" id="cars">
+  <h2 class="wrap">Three sizes. Count heads, then bags.</h2>
+  <article>
+    <div class="shot" data-faces="right" style="--car:polygon(24% 52%,20.5% 44%,23% 42.5%,28% 41%,33% 34%,39% 28%,46% 25.3%,56% 24.3%,66% 25%,74% 28%,80% 34%,83% 39%,86% 41%,91% 45%,93.5% 51%,93.5% 66%,91.5% 72%,90% 77%,86% 77.5%,83.5% 74%,63% 82%,60.5% 90%,57% 94%,53% 92%,50.5% 86%,38% 84.5%,30% 82%,20% 77%,19.5% 62%,20% 53%);--up:-13%;--up-m:0%"><div><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/2018_Toyota_Vios_1.3_J_20221008.jpg/1920px-2018_Toyota_Vios_1.3_J_20221008.jpg" srcset="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/2018_Toyota_Vios_1.3_J_20221008.jpg/960px-2018_Toyota_Vios_1.3_J_20221008.jpg 960w, https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/2018_Toyota_Vios_1.3_J_20221008.jpg/1280px-2018_Toyota_Vios_1.3_J_20221008.jpg 1280w, https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/2018_Toyota_Vios_1.3_J_20221008.jpg/1920px-2018_Toyota_Vios_1.3_J_20221008.jpg 1920w" sizes="100vw" width="2160" height="1080" loading="lazy" alt="A silver sedan on a wet city road, seen from behind and to the side"><i class="mask" style="left:24%;top:52%;width:7.8%;height:12%"></i><i class="mask" style="left:8.8%;top:46.5%;width:3.2%;height:5%"></i></div></div>
+    <div class="spec wrap"><h3>Sedan</h3><span>4 passengers</span><span>2 large bags</span><span class="rate num">₱1,850 a day</span><button type="button" class="link" data-set="car:sedan">Price a trip in this</button></div>
+  </article>
+  <article>
+    <div class="shot" data-faces="right" style="--car:polygon(4% 41%,8% 33%,10.5% 26%,20% 24%,42% 24.3%,55% 27.3%,66% 33%,75% 38.5%,85% 41%,92% 45%,95.5% 49%,95.5% 63%,90% 67%,86% 69%,83% 73.5%,78% 75%,73% 73%,70% 68%,60% 66%,27% 65%,24% 69.5%,19% 71.5%,14% 69%,12% 63.5%,5% 59.5%,3.8% 50%);--up:-21.5%;--up-m:-15%"><div><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Mitsubishi_Xpander_1.5_GLS_%28Expander%29_2022_%282%29.jpg/1920px-Mitsubishi_Xpander_1.5_GLS_%28Expander%29_2022_%282%29.jpg" srcset="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Mitsubishi_Xpander_1.5_GLS_%28Expander%29_2022_%282%29.jpg/960px-Mitsubishi_Xpander_1.5_GLS_%28Expander%29_2022_%282%29.jpg 960w, https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Mitsubishi_Xpander_1.5_GLS_%28Expander%29_2022_%282%29.jpg/1280px-Mitsubishi_Xpander_1.5_GLS_%28Expander%29_2022_%282%29.jpg 1280w, https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Mitsubishi_Xpander_1.5_GLS_%28Expander%29_2022_%282%29.jpg/1920px-Mitsubishi_Xpander_1.5_GLS_%28Expander%29_2022_%282%29.jpg 1920w, https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Mitsubishi_Xpander_1.5_GLS_%28Expander%29_2022_%282%29.jpg/3840px-Mitsubishi_Xpander_1.5_GLS_%28Expander%29_2022_%282%29.jpg 3840w" sizes="100vw" width="4128" height="3096" loading="lazy" alt="A dark grey seven-seat MPV parked beside a wall of bougainvillea"></div></div>
+    <div class="spec wrap"><h3>MPV</h3><span>6 passengers</span><span>3 large bags</span><span class="rate num">₱2,750 a day</span><button type="button" class="link" data-set="car:mpv">Price a trip in this</button></div>
+  </article>
+  <article>
+    <div class="shot" data-faces="left" style="--car:polygon(31.5% 51.5%,35% 45%,39% 41%,60% 37.5%,72% 36%,82% 37%,88% 40%,90.5% 47%,91.7% 60%,91.7% 77%,88% 80%,76% 83.5%,66% 83%,63% 86.5%,58% 86.5%,54.5% 81%,54% 77.5%,40% 74%,37.5% 75.5%,35% 74.5%,33% 70%,30.3% 67.5%,30% 57%);--up:-35.5%;--up-m:-31%"><div><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/01275jfQuirino_Claro_Amihan_Project_21_Anonas_Kamias_Streets_Barangays_Quezon_Cityfvf.jpg/1920px-01275jfQuirino_Claro_Amihan_Project_21_Anonas_Kamias_Streets_Barangays_Quezon_Cityfvf.jpg" srcset="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/01275jfQuirino_Claro_Amihan_Project_21_Anonas_Kamias_Streets_Barangays_Quezon_Cityfvf.jpg/960px-01275jfQuirino_Claro_Amihan_Project_21_Anonas_Kamias_Streets_Barangays_Quezon_Cityfvf.jpg 960w, https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/01275jfQuirino_Claro_Amihan_Project_21_Anonas_Kamias_Streets_Barangays_Quezon_Cityfvf.jpg/1280px-01275jfQuirino_Claro_Amihan_Project_21_Anonas_Kamias_Streets_Barangays_Quezon_Cityfvf.jpg 1280w, https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/01275jfQuirino_Claro_Amihan_Project_21_Anonas_Kamias_Streets_Barangays_Quezon_Cityfvf.jpg/1920px-01275jfQuirino_Claro_Amihan_Project_21_Anonas_Kamias_Streets_Barangays_Quezon_Cityfvf.jpg 1920w, https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/01275jfQuirino_Claro_Amihan_Project_21_Anonas_Kamias_Streets_Barangays_Quezon_Cityfvf.jpg/3840px-01275jfQuirino_Claro_Amihan_Project_21_Anonas_Kamias_Streets_Barangays_Quezon_Cityfvf.jpg 3840w" sizes="100vw" width="4608" height="3456" loading="lazy" alt="A silver passenger van on a city street with a jeepney ahead of it"><i class="mask" style="left:82.2%;top:64%;width:5.6%;height:6%"></i><i class="mask" style="left:12.5%;top:63.5%;width:8%;height:7.5%"></i><i class="mask" style="left:2%;top:56.5%;width:4.5%;height:5%"></i><i class="mask" style="left:30.5%;top:39.5%;width:9%;height:5%"></i></div></div>
+    <div class="spec wrap"><h3>Van</h3><span>12 passengers</span><span>6 large bags</span><span class="rate num">₱3,950 a day</span><button type="button" class="link" data-set="car:van">Price a trip in this</button></div>
+  </article>
+</section>
+
+<section class="prices wrap" id="prices">
+  <h2>One day, self-drive</h2>
+  <p>Sample prices. The distance is charged once per trip, so each extra day adds only the day rate. A driver adds ₱1,250 a day.</p>
+  <table>
+    <caption class="vh">Sample one-day self-drive prices by destination and vehicle</caption>
+    <thead><tr><th scope="col">Destination</th><th scope="col" class="fee">Distance</th><th scope="col">Sedan</th><th scope="col">MPV</th><th scope="col">Van</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><button type="button" class="link" data-set="place:pampanga">Around Pampanga</button></th><td class="fee">Included</td><td data-l="Sedan"><button type="button" class="cell" data-set="car:sedan place:pampanga days:1 mode:self" aria-label="₱1,850, Sedan, Around Pampanga, one day self-drive. Price this trip">₱1,850</button></td><td data-l="MPV"><button type="button" class="cell" data-set="car:mpv place:pampanga days:1 mode:self" aria-label="₱2,750, MPV, Around Pampanga, one day self-drive. Price this trip">₱2,750</button></td><td data-l="Van"><button type="button" class="cell" data-set="car:van place:pampanga days:1 mode:self" aria-label="₱3,950, Van, Around Pampanga, one day self-drive. Price this trip">₱3,950</button></td></tr>
+      <tr><th scope="row"><button type="button" class="link" data-set="place:subic">Subic</button></th><td class="fee">₱650</td><td data-l="Sedan"><button type="button" class="cell" data-set="car:sedan place:subic days:1 mode:self" aria-label="₱2,500, Sedan, Subic, one day self-drive. Price this trip">₱2,500</button></td><td data-l="MPV"><button type="button" class="cell" data-set="car:mpv place:subic days:1 mode:self" aria-label="₱3,400, MPV, Subic, one day self-drive. Price this trip">₱3,400</button></td><td data-l="Van"><button type="button" class="cell" data-set="car:van place:subic days:1 mode:self" aria-label="₱4,600, Van, Subic, one day self-drive. Price this trip">₱4,600</button></td></tr>
+      <tr><th scope="row"><button type="button" class="link" data-set="place:manila">Manila</button></th><td class="fee">₱750</td><td data-l="Sedan"><button type="button" class="cell" data-set="car:sedan place:manila days:1 mode:self" aria-label="₱2,600, Sedan, Manila, one day self-drive. Price this trip">₱2,600</button></td><td data-l="MPV"><button type="button" class="cell" data-set="car:mpv place:manila days:1 mode:self" aria-label="₱3,500, MPV, Manila, one day self-drive. Price this trip">₱3,500</button></td><td data-l="Van"><button type="button" class="cell" data-set="car:van place:manila days:1 mode:self" aria-label="₱4,700, Van, Manila, one day self-drive. Price this trip">₱4,700</button></td></tr>
+      <tr><th scope="row"><button type="button" class="link" data-set="place:tagaytay">Tagaytay</button></th><td class="fee">₱1,350</td><td data-l="Sedan"><button type="button" class="cell" data-set="car:sedan place:tagaytay days:1 mode:self" aria-label="₱3,200, Sedan, Tagaytay, one day self-drive. Price this trip">₱3,200</button></td><td data-l="MPV"><button type="button" class="cell" data-set="car:mpv place:tagaytay days:1 mode:self" aria-label="₱4,100, MPV, Tagaytay, one day self-drive. Price this trip">₱4,100</button></td><td data-l="Van"><button type="button" class="cell" data-set="car:van place:tagaytay days:1 mode:self" aria-label="₱5,300, Van, Tagaytay, one day self-drive. Price this trip">₱5,300</button></td></tr>
+      <tr><th scope="row"><button type="button" class="link" data-set="place:baler">Baler</button></th><td class="fee">₱1,550</td><td data-l="Sedan"><button type="button" class="cell" data-set="car:sedan place:baler days:1 mode:self" aria-label="₱3,400, Sedan, Baler, one day self-drive. Price this trip">₱3,400</button></td><td data-l="MPV"><button type="button" class="cell" data-set="car:mpv place:baler days:1 mode:self" aria-label="₱4,300, MPV, Baler, one day self-drive. Price this trip">₱4,300</button></td><td data-l="Van"><button type="button" class="cell" data-set="car:van place:baler days:1 mode:self" aria-label="₱5,500, Van, Baler, one day self-drive. Price this trip">₱5,500</button></td></tr>
+      <tr><th scope="row"><button type="button" class="link" data-set="place:baguio">Baguio</button></th><td class="fee">₱1,650</td><td data-l="Sedan"><button type="button" class="cell" data-set="car:sedan place:baguio days:1 mode:self" aria-label="₱3,500, Sedan, Baguio, one day self-drive. Price this trip">₱3,500</button></td><td data-l="MPV"><button type="button" class="cell" data-set="car:mpv place:baguio days:1 mode:self" aria-label="₱4,400, MPV, Baguio, one day self-drive. Price this trip">₱4,400</button></td><td data-l="Van"><button type="button" class="cell" data-set="car:van place:baguio days:1 mode:self" aria-label="₱5,600, Van, Baguio, one day self-drive. Price this trip">₱5,600</button></td></tr>
+      <tr><th scope="row"><button type="button" class="link" data-set="place:launion">La Union</button></th><td class="fee">₱1,750</td><td data-l="Sedan"><button type="button" class="cell" data-set="car:sedan place:launion days:1 mode:self" aria-label="₱3,600, Sedan, La Union, one day self-drive. Price this trip">₱3,600</button></td><td data-l="MPV"><button type="button" class="cell" data-set="car:mpv place:launion days:1 mode:self" aria-label="₱4,500, MPV, La Union, one day self-drive. Price this trip">₱4,500</button></td><td data-l="Van"><button type="button" class="cell" data-set="car:van place:launion days:1 mode:self" aria-label="₱5,700, Van, La Union, one day self-drive. Price this trip">₱5,700</button></td></tr>
+      <tr><th scope="row"><button type="button" class="link" data-set="place:vigan">Vigan</button></th><td class="fee">₱2,950</td><td data-l="Sedan"><button type="button" class="cell" data-set="car:sedan place:vigan days:1 mode:self" aria-label="₱4,800, Sedan, Vigan, one day self-drive. Price this trip">₱4,800</button></td><td data-l="MPV"><button type="button" class="cell" data-set="car:mpv place:vigan days:1 mode:self" aria-label="₱5,700, MPV, Vigan, one day self-drive. Price this trip">₱5,700</button></td><td data-l="Van"><button type="button" class="cell" data-set="car:van place:vigan days:1 mode:self" aria-label="₱6,900, Van, Vigan, one day self-drive. Price this trip">₱6,900</button></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="need wrap" id="bring">
+  <h2>Bring these to pick-up</h2>
+  <div>
+    <ul class="items">
+      <li><span class="fill">Driver’s licence</span><small>Self-drive only. The original card, valid until the day you return the car.</small></li>
+      <li><span class="fill">One valid ID</span><small>Any government ID with your photo. The name must match the booking.</small></li>
+      <li><span class="fill">Deposit</span><small>₱5,000 for self-drive or ₱2,000 with a driver. You get it back once the car is returned and checked.</small></li>
+    </ul>
+    <p class="extra">The car leaves with a full tank and comes back with one. On overnight trips with a driver, you also cover the driver’s meals and room.</p>
+  </div>
+</section>
+</main>
+
+<footer class="end" id="contact"><div class="wrap">
+  <h2>Copy your trip, then text it to us.</h2>
+  <p class="phone num">0900 000 0000</p>
+  <p>Pick-up and return in Pampanga, 6&nbsp;AM to 9&nbsp;PM daily. This number is a placeholder. <a class="link" href="#trip">Back to your trip</a></p>
+  <div class="fine">
+    <p>A sample website by Gideon Pasok for a made-up business. The photos show real places and vehicles that have no link to it.</p>
+    <details><summary>Photo credits</summary><ul>
+      <li><a href="https://commons.wikimedia.org/wiki/File:JfMountArayat0867MexicoPampangafvf_01.JPG">JfMountArayat0867MexicoPampangafvf 01</a> by Judgefloro, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Subic_Bay_Landscape.jpg">Subic Bay Landscape</a> by Vernongstamm, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Manila_Bay_-_The_natural_harbor_2019.jpg">Manila Bay - The natural harbor 2019</a> by Diolinacuracho, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Panorama_of_Lake_Taal_%26_Volcano%2C_Philippines.jpg">Panorama of Lake Taal &amp; Volcano, Philippines</a> by Ray in Manila, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Diguisit_Beachfront_Panoramic%2C_Baler_Aurora_Philippines.jpg">Diguisit Beachfront Panoramic, Baler Aurora Philippines</a> by blackwingresearchgroup, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Baguio_City_(day).jpg">Baguio City (day)</a> by Haveblue, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Surf%E2%80%99s_up.jpg">Surf’s up</a> by Psalm91st, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Allan_Jay_Quesada_-_Vigan_Calle_Crisologo_DSC_1917.jpg">Allan Jay Quesada - Vigan Calle Crisologo DSC 1917</a> by Allan Jay Quesada, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:2018_Toyota_Vios_1.3_J_20221008.jpg">2018 Toyota Vios 1.3 J 20221008</a> by Ethan Llamas, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Mitsubishi_Xpander_1.5_GLS_(Expander)_2022_(2).jpg">Mitsubishi Xpander 1.5 GLS (Expander) 2022 (2)</a> by Captainmorlypogi1959, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:01275jfQuirino_Claro_Amihan_Project_21_Anonas_Kamias_Streets_Barangays_Quezon_Cityfvf.jpg">Street in Quezon City</a> by Judgefloro, public domain</li>
+    </ul><p>From Wikimedia Commons. Photos are cropped, the cars are cut out from their backgrounds, and number plates and a shop sign are blurred.</p></details>
+  </div>
+</div></footer>
+<a class="pf-back" href="../../index.html#mockups" aria-label="Back to Gideon's portfolio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>cgp/</b> Back to portfolio</span></a>
+<script src="talahib.js"></script>
+</body>
+</html>

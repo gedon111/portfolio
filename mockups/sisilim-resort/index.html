@@ -10,49 +10,64 @@
 <meta property="og:title" content="Private pool resort in Pampanga | Sisilim Garden Resort (sample)">
 <meta property="og:description" content="Sample website for a made-up private resort: check open dates, see rates and ask to book.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#1f1530">
+<meta name="theme-color" content="#12301c">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Instrument+Sans:wght@400..700&display=swap">
 <link rel="preconnect" href="https://images.unsplash.com">
 <link rel="stylesheet" href="sisilim.css">
 <link rel="stylesheet" href="../portfolio-back.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<!-- Film-grain filter for the dusk gradient (anti-flat "Grainy gradients"). -->
-<svg width="0" height="0" class="defs" aria-hidden="true" focusable="false"><filter id="grain" color-interpolation-filters="sRGB" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency=".9713" numOctaves="3"/><feDisplacementMap in="SourceGraphic" scale="120" xChannelSelector="R"/><feBlend in2="SourceGraphic"/></filter></svg>
-
 <p class="sample"><b>Sample website.</b> Sisilim is a made-up resort. The dates, prices, address and number are not real.</p>
+
+<!-- The two radios drive the photo, rate, hours and colours in CSS (:has), so the switch works without JavaScript. -->
 <section class="hero">
-  <img src="https://images.unsplash.com/photo-1440558953273-969c107f78a4?auto=format&amp;fit=crop&amp;q=70&amp;w=2000&amp;h=1300" srcset="https://images.unsplash.com/photo-1440558953273-969c107f78a4?auto=format&amp;fit=crop&amp;q=70&amp;w=800&amp;h=520 800w, https://images.unsplash.com/photo-1440558953273-969c107f78a4?auto=format&amp;fit=crop&amp;q=70&amp;w=1400&amp;h=910 1400w, https://images.unsplash.com/photo-1440558953273-969c107f78a4?auto=format&amp;fit=crop&amp;q=70&amp;w=2000&amp;h=1300 2000w" sizes="100vw" width="2000" height="1300" alt="A lit swimming pool at dusk with palm trees behind it" fetchpriority="high">
-  <header class="top wrap">
+  <picture class="shot day"><source media="(max-width:759px)" srcset="https://images.unsplash.com/photo-1582610116397-edb318620f90?auto=format&amp;fit=crop&amp;crop=focalpoint&amp;fp-x=0.5&amp;fp-y=0.5&amp;q=70&amp;w=480&amp;h=912 480w, https://images.unsplash.com/photo-1582610116397-edb318620f90?auto=format&amp;fit=crop&amp;crop=focalpoint&amp;fp-x=0.5&amp;fp-y=0.5&amp;q=70&amp;w=800&amp;h=1520 800w, https://images.unsplash.com/photo-1582610116397-edb318620f90?auto=format&amp;fit=crop&amp;crop=focalpoint&amp;fp-x=0.5&amp;fp-y=0.5&amp;q=70&amp;w=1100&amp;h=2090 1100w" sizes="100vw"><img src="https://images.unsplash.com/photo-1582610116397-edb318620f90?auto=format&amp;fit=crop&amp;q=70&amp;w=1600&amp;h=1000" srcset="https://images.unsplash.com/photo-1582610116397-edb318620f90?auto=format&amp;fit=crop&amp;q=70&amp;w=1000&amp;h=625 1000w, https://images.unsplash.com/photo-1582610116397-edb318620f90?auto=format&amp;fit=crop&amp;q=70&amp;w=1600&amp;h=1000 1600w, https://images.unsplash.com/photo-1582610116397-edb318620f90?auto=format&amp;fit=crop&amp;q=70&amp;w=2400&amp;h=1500 2400w" sizes="100vw" width="1600" height="1000" alt="A green pool in daylight beside a low garden house, with palms and a shade umbrella" fetchpriority="high"></picture>
+  <picture class="shot night"><source media="(max-width:759px)" srcset="https://images.unsplash.com/photo-1764419737670-5e63f20c5493?auto=format&amp;fit=crop&amp;crop=focalpoint&amp;fp-x=0.6&amp;fp-y=0.62&amp;q=70&amp;w=480&amp;h=912 480w, https://images.unsplash.com/photo-1764419737670-5e63f20c5493?auto=format&amp;fit=crop&amp;crop=focalpoint&amp;fp-x=0.6&amp;fp-y=0.62&amp;q=70&amp;w=800&amp;h=1520 800w, https://images.unsplash.com/photo-1764419737670-5e63f20c5493?auto=format&amp;fit=crop&amp;crop=focalpoint&amp;fp-x=0.6&amp;fp-y=0.62&amp;q=70&amp;w=1100&amp;h=2090 1100w" sizes="100vw"><img src="https://images.unsplash.com/photo-1764419737670-5e63f20c5493?auto=format&amp;fit=crop&amp;crop=focalpoint&amp;fp-x=0.5&amp;fp-y=0.57&amp;q=70&amp;w=1600&amp;h=1000" srcset="https://images.unsplash.com/photo-1764419737670-5e63f20c5493?auto=format&amp;fit=crop&amp;crop=focalpoint&amp;fp-x=0.5&amp;fp-y=0.57&amp;q=70&amp;w=1000&amp;h=625 1000w, https://images.unsplash.com/photo-1764419737670-5e63f20c5493?auto=format&amp;fit=crop&amp;crop=focalpoint&amp;fp-x=0.5&amp;fp-y=0.57&amp;q=70&amp;w=1600&amp;h=1000 1600w, https://images.unsplash.com/photo-1764419737670-5e63f20c5493?auto=format&amp;fit=crop&amp;crop=focalpoint&amp;fp-x=0.5&amp;fp-y=0.57&amp;q=70&amp;w=2400&amp;h=1500 2400w" sizes="100vw" width="1600" height="1000" alt="A pool lit from inside at night, in front of a low house with warm lights on" fetchpriority="low"></picture>
+  <header class="top">
     <a class="logo" href="#main">Sisilim Garden Resort</a>
     <nav aria-label="Main"><a href="#dates">Dates</a><a href="#rates">Rates</a><a href="#place">Place</a><a href="#faq">FAQ</a><a href="#find">Location</a></nav>
   </header>
-  <div class="wrap hero-copy" id="main">
-    <h1>One group, one pool, your date.</h1>
-    <p class="lead">A private resort in Pampanga for birthdays, reunions and team outings. See if your date is open before you message us.</p>
-    <a class="btn" href="#dates">Check your date</a>
+  <div class="hero-copy" id="main">
+    <h1>The whole pool is yours</h1>
+    <div class="choose" role="radiogroup" aria-label="Show day swim or overnight stay">for a <label><input type="radio" name="time" id="t-day" value="day" checked><span>day swim</span></label> or an <label><input type="radio" name="time" id="t-night" value="night"><span>overnight stay</span></label></div>
+    <div class="deal">
+      <p class="if-day"><b>From ₱6,000</b> 8 AM to 5 PM, one group of up to 30</p>
+      <p class="if-night"><b>From ₱8,000</b> 7 PM to 6 AM, one group of up to 30</p>
+      <a class="btn" href="#dates" id="hero-go">Check your date</a>
+    </div>
   </div>
-  <div class="wrap next"><p id="next-label">Next open weekends</p><ul id="next" aria-labelledby="next-label"></ul></div>
+  <button type="button" class="still" id="still" aria-pressed="false" aria-label="Pause the water" hidden><i aria-hidden="true"></i></button>
 </section>
 
 <main>
-<section class="dusk" id="dates">
-  <div class="fx" aria-hidden="true"></div>
-  <div class="wrap">
-    <h2>Available po ba?</h2>
-    <p class="sub">Tap a date to see if the day swim, the overnight stay, or both are still open.</p>
-    <div class="book">
-      <div class="panel cal">
-        <div class="cal-top"><button type="button" class="sq" id="prev" aria-label="Previous month">&#8249;</button><h3 id="month" aria-live="polite"></h3><button type="button" class="sq" id="nextm" aria-label="Next month">&#8250;</button></div>
-        <div class="dow" aria-hidden="true"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
-        <div class="grid" id="grid" role="group" aria-labelledby="month"></div>
-        <ul class="legend"><li><i class="pip on"></i>Open</li><li><i class="pip"></i>Booked</li><li class="how">Left mark is day, right mark is overnight</li></ul>
-      </div>
-      <form class="panel" id="ask" novalidate>
+<section class="walk" id="place" aria-labelledby="walk-h">
+  <div class="walk-top"><h2 id="walk-h">Walk through the place</h2><div class="arrows" id="arrows" hidden><button type="button" class="sq" id="wprev" aria-label="Previous photo">&#8249;</button><button type="button" class="sq" id="wnext" aria-label="Next photo">&#8250;</button></div></div>
+  <div class="strip" id="strip" tabindex="0" role="region" aria-label="Photos of the place, scrolls sideways">
+    <figure class="wide"><span class="frame"><img src="https://images.unsplash.com/photo-1750762286053-28632f48e717?auto=format&amp;fit=crop&amp;q=70&amp;w=1100&amp;h=825" srcset="https://images.unsplash.com/photo-1750762286053-28632f48e717?auto=format&amp;fit=crop&amp;q=70&amp;w=700&amp;h=525 700w, https://images.unsplash.com/photo-1750762286053-28632f48e717?auto=format&amp;fit=crop&amp;q=70&amp;w=1100&amp;h=825 1100w, https://images.unsplash.com/photo-1750762286053-28632f48e717?auto=format&amp;fit=crop&amp;q=70&amp;w=1700&amp;h=1275 1700w" sizes="(min-width:760px) 105svh, 86vw" width="1100" height="825" alt="Stone steps across a lawn, with palms, fruit trees and yellow flowers" loading="lazy"></span><figcaption><b>Garden</b> Room for tables, a cake and a program on the grass.</figcaption></figure>
+    <figure class="slim"><span class="frame"><img src="https://images.unsplash.com/photo-1626571115951-15371ba9354b?auto=format&amp;fit=crop&amp;q=70&amp;w=700&amp;h=1050" srcset="https://images.unsplash.com/photo-1626571115951-15371ba9354b?auto=format&amp;fit=crop&amp;q=70&amp;w=450&amp;h=675 450w, https://images.unsplash.com/photo-1626571115951-15371ba9354b?auto=format&amp;fit=crop&amp;q=70&amp;w=700&amp;h=1050 700w, https://images.unsplash.com/photo-1626571115951-15371ba9354b?auto=format&amp;fit=crop&amp;q=70&amp;w=1000&amp;h=1500 1000w" sizes="(min-width:760px) 47svh, 64vw" width="700" height="1050" alt="Pale green pool water under wide banana-like leaves, with steps at the far end" loading="lazy"></span><figcaption><b>Two pools</b> The adult pool is 3 to 5 feet. The kiddie pool is 2 feet.</figcaption></figure>
+    <figure class="wide"><span class="frame"><img src="https://images.unsplash.com/photo-1688131264776-38512ed0ad4e?auto=format&amp;fit=crop&amp;q=70&amp;w=1100&amp;h=733" srcset="https://images.unsplash.com/photo-1688131264776-38512ed0ad4e?auto=format&amp;fit=crop&amp;q=70&amp;w=700&amp;h=467 700w, https://images.unsplash.com/photo-1688131264776-38512ed0ad4e?auto=format&amp;fit=crop&amp;q=70&amp;w=1100&amp;h=733 1100w, https://images.unsplash.com/photo-1688131264776-38512ed0ad4e?auto=format&amp;fit=crop&amp;q=70&amp;w=1700&amp;h=1133 1700w" sizes="(min-width:760px) 105svh, 86vw" width="1100" height="733" alt="A long wooden table with chairs beside bamboo and garden plants" loading="lazy"></span><figcaption><b>Long tables</b> Tables and chairs for 30, and a covered area if it rains.</figcaption></figure>
+    <figure class="slim"><span class="frame"><img src="https://images.unsplash.com/photo-1632158930341-46604b637a0f?auto=format&amp;fit=crop&amp;q=70&amp;w=700&amp;h=1050" srcset="https://images.unsplash.com/photo-1632158930341-46604b637a0f?auto=format&amp;fit=crop&amp;q=70&amp;w=450&amp;h=675 450w, https://images.unsplash.com/photo-1632158930341-46604b637a0f?auto=format&amp;fit=crop&amp;q=70&amp;w=700&amp;h=1050 700w, https://images.unsplash.com/photo-1632158930341-46604b637a0f?auto=format&amp;fit=crop&amp;q=70&amp;w=1000&amp;h=1500 1000w" sizes="(min-width:760px) 47svh, 64vw" width="700" height="1050" alt="A hand seasoning meat and sausages on a grill over burning charcoal" loading="lazy"></span><figcaption><b>Grill and kitchen</b> Bring your own food and uling. Pots and a gas stove are here.</figcaption></figure>
+    <figure class="wide"><span class="frame"><img src="https://images.unsplash.com/photo-1776500587913-6e55907a738e?auto=format&amp;fit=crop&amp;q=70&amp;w=1100&amp;h=733" srcset="https://images.unsplash.com/photo-1776500587913-6e55907a738e?auto=format&amp;fit=crop&amp;q=70&amp;w=700&amp;h=467 700w, https://images.unsplash.com/photo-1776500587913-6e55907a738e?auto=format&amp;fit=crop&amp;q=70&amp;w=1100&amp;h=733 1100w, https://images.unsplash.com/photo-1776500587913-6e55907a738e?auto=format&amp;fit=crop&amp;q=70&amp;w=1700&amp;h=1133 1700w" sizes="(min-width:760px) 105svh, 86vw" width="1100" height="733" alt="Two beds with white sheets in a bright room that opens to a garden" loading="lazy"></span><figcaption><b>Two air-conditioned rooms</b> Eight can sleep in beds. Bring extra mats for the kids.</figcaption></figure>
+  </div>
+</section>
+
+<section class="dates" id="dates"><div class="wrap">
+  <h2>Available po ba?</h2>
+  <p class="sub">Tap a date to see if the day swim, the overnight stay, or both are still open.</p>
+  <noscript><p class="sub"><b>The calendar needs JavaScript.</b> You can call or text 0900 000 0000 (made-up number) to ask about a date.</p></noscript>
+  <div class="book">
+    <div class="cal">
+      <div class="next"><p id="next-label">Next open weekends</p><ul id="next" aria-labelledby="next-label"></ul></div>
+      <div class="cal-top"><button type="button" class="sq" id="prev" aria-label="Previous month">&#8249;</button><h3 id="month" aria-live="polite"></h3><button type="button" class="sq" id="nextm" aria-label="Next month">&#8250;</button></div>
+      <div class="dow" aria-hidden="true"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+      <div class="grid" id="grid" role="group" aria-labelledby="month"></div>
+      <ul class="legend"><li><i class="pip on dd">D</i>Day swim open</li><li><i class="pip on nn">N</i>Overnight open</li><li><i class="pip"></i>Booked</li></ul>
+    </div>
+      <form id="ask" novalidate>
         <div class="picked" id="picked" role="status"></div>
         <fieldset class="stays"><legend>Which stay?</legend>
           <label class="stay"><input type="radio" name="stay" value="day"><span><b>Day swim</b><small>8 AM to 5 PM</small></span><em data-price="day"></em></label>
@@ -68,55 +83,39 @@
           <label>Mobile number<input name="mobile" type="tel" inputmode="tel" autocomplete="tel" placeholder="09XX XXX XXXX" required></label>
         </div>
         <label>Anything else? (optional)<textarea name="note" rows="2"></textarea></label>
+        <p class="live-total">Sample total <output id="live" aria-live="off">Pick a date</output></p>
         <p class="err" id="err" role="alert" hidden></p>
         <button class="btn" type="submit">See my booking request</button>
       </form>
-      <div class="panel done" id="done" tabindex="-1" hidden>
+      <div class="done" id="done" tabindex="-1" hidden>
         <h3>Your booking request</h3>
         <dl id="sum"></dl>
         <p class="note">This is a sample site, so nothing was sent. On a real one, the owner gets this and replies to confirm.</p>
         <div class="acts"><button type="button" class="btn" id="copy">Copy for Messenger</button><button type="button" class="btn line" id="edit">Change something</button></div>
         <p id="copied" role="status"></p>
       </div>
-    </div>
   </div>
-</section>
+</div></section>
 
-<section class="sec" id="rates"><div class="wrap">
+<section class="rates" id="rates"><div class="wrap">
   <h2>HM po?</h2>
   <p class="sub">Sample prices for the whole place, good for 30 guests. Extra guests are ₱150 each, up to 50.</p>
-  <div class="stays-big">
-    <article>
-      <img src="https://images.unsplash.com/photo-1603076534270-364861eac82d?auto=format&amp;fit=crop&amp;q=70&amp;w=1000&amp;h=1000" srcset="https://images.unsplash.com/photo-1603076534270-364861eac82d?auto=format&amp;fit=crop&amp;q=70&amp;w=500&amp;h=500 500w, https://images.unsplash.com/photo-1603076534270-364861eac82d?auto=format&amp;fit=crop&amp;q=70&amp;w=1000&amp;h=1000 1000w, https://images.unsplash.com/photo-1603076534270-364861eac82d?auto=format&amp;fit=crop&amp;q=70&amp;w=1500&amp;h=1500 1500w" sizes="(min-width:800px) 50vw, 100vw" width="1000" height="1000" alt="A bright blue pool with garden cottages and shade umbrellas behind it" loading="lazy">
-      <div class="cap"><h3>Day swim</h3><p>8 AM to 5 PM</p>
-      <dl class="price"><div><dt>Monday to Thursday</dt><dd>₱6,000</dd></div><div><dt>Friday to Sunday, holidays</dt><dd>₱8,000</dd></div></dl>
-      <button type="button" class="btn line" data-stay="day">Pick a day swim date</button></div>
-    </article>
-    <article>
-      <img src="https://images.unsplash.com/photo-1775667447327-16d590d63180?auto=format&amp;fit=crop&amp;q=70&amp;w=1000&amp;h=1000" srcset="https://images.unsplash.com/photo-1775667447327-16d590d63180?auto=format&amp;fit=crop&amp;q=70&amp;w=500&amp;h=500 500w, https://images.unsplash.com/photo-1775667447327-16d590d63180?auto=format&amp;fit=crop&amp;q=70&amp;w=1000&amp;h=1000 1000w, https://images.unsplash.com/photo-1775667447327-16d590d63180?auto=format&amp;fit=crop&amp;q=70&amp;w=1500&amp;h=1500 1500w" sizes="(min-width:800px) 50vw, 100vw" width="1000" height="1000" alt="A pool lit from inside at night, with palm trees around it" loading="lazy">
-      <div class="cap"><h3>Overnight</h3><p>7 PM to 6 AM</p>
-      <dl class="price"><div><dt>Monday to Thursday</dt><dd>₱8,000</dd></div><div><dt>Friday to Sunday, holidays</dt><dd>₱10,000</dd></div></dl>
-      <button type="button" class="btn line" data-stay="night">Pick an overnight date</button></div>
-    </article>
-  </div>
-  <p class="both">Staying for <b>day and night</b>? It is ₱13,000 from Monday to Thursday, and ₱16,000 from Friday to Sunday and on holidays. <button type="button" class="link" data-stay="both">Pick a date for both</button></p>
+  <table>
+    <thead><tr><th scope="col">Stay</th><th scope="col">Monday to Thursday</th><th scope="col">Friday to Sunday, holidays</th><th scope="col"><span class="vh">Pick a date</span></th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Day swim<small>8 AM to 5 PM</small></th><td data-l="Mon to Thu">₱6,000</td><td data-l="Fri to Sun, holidays">₱8,000</td><td class="go"><button type="button" class="line" data-stay="day">Pick a day swim date</button></td></tr>
+      <tr><th scope="row">Overnight<small>7 PM to 6 AM</small></th><td data-l="Mon to Thu">₱8,000</td><td data-l="Fri to Sun, holidays">₱10,000</td><td class="go"><button type="button" class="line" data-stay="night">Pick an overnight date</button></td></tr>
+      <tr><th scope="row">Day and night<small>8 AM to 6 AM the next day</small></th><td data-l="Mon to Thu">₱13,000</td><td data-l="Fri to Sun, holidays">₱16,000</td><td class="go"><button type="button" class="line" data-stay="both">Pick a date for both</button></td></tr>
+    </tbody>
+  </table>
+  <p class="incl"><b>Every rate includes</b> both pools, the garden, the grill and kitchen, tables and chairs for 30, videoke until 10 PM, parking for 10 cars, and a caretaker on site.</p>
 </div></section>
 
-<section class="sec place" id="place"><div class="wrap">
-  <h2>What your group gets</h2>
-  <div class="mosaic">
-    <figure class="a"><img src="https://images.unsplash.com/photo-1773797175918-280600f94452?auto=format&amp;fit=crop&amp;q=70&amp;w=1200&amp;h=900" srcset="https://images.unsplash.com/photo-1773797175918-280600f94452?auto=format&amp;fit=crop&amp;q=70&amp;w=600&amp;h=450 600w, https://images.unsplash.com/photo-1773797175918-280600f94452?auto=format&amp;fit=crop&amp;q=70&amp;w=1200&amp;h=900 1200w, https://images.unsplash.com/photo-1773797175918-280600f94452?auto=format&amp;fit=crop&amp;q=70&amp;w=1800&amp;h=1350 1800w" sizes="(min-width:800px) 58vw, 100vw" width="1200" height="900" alt="Rows of warm string lights over a garden, with two people at a table" loading="lazy"><figcaption><b>Garden for the party</b> Room for tables, a cake and a program under the lights.</figcaption></figure>
-    <figure class="b"><img src="https://images.unsplash.com/photo-1576354302919-96748cb8299e?auto=format&amp;fit=crop&amp;q=70&amp;w=800&amp;h=800" srcset="https://images.unsplash.com/photo-1576354302919-96748cb8299e?auto=format&amp;fit=crop&amp;q=70&amp;w=400&amp;h=400 400w, https://images.unsplash.com/photo-1576354302919-96748cb8299e?auto=format&amp;fit=crop&amp;q=70&amp;w=800&amp;h=800 800w, https://images.unsplash.com/photo-1576354302919-96748cb8299e?auto=format&amp;fit=crop&amp;q=70&amp;w=1200&amp;h=1200 1200w" sizes="(min-width:800px) 36vw, 100vw" width="800" height="800" alt="Two neatly made single beds in a plain white room" loading="lazy"><figcaption><b>Two air-conditioned rooms</b> Eight can sleep in beds. Bring extra mats for the kids.</figcaption></figure>
-    <figure class="c"><img src="https://images.unsplash.com/photo-1797646773454-3c1f2e448858?auto=format&amp;fit=crop&amp;q=70&amp;w=800&amp;h=800" srcset="https://images.unsplash.com/photo-1797646773454-3c1f2e448858?auto=format&amp;fit=crop&amp;q=70&amp;w=400&amp;h=400 400w, https://images.unsplash.com/photo-1797646773454-3c1f2e448858?auto=format&amp;fit=crop&amp;q=70&amp;w=800&amp;h=800 800w, https://images.unsplash.com/photo-1797646773454-3c1f2e448858?auto=format&amp;fit=crop&amp;q=70&amp;w=1200&amp;h=1200 1200w" sizes="(min-width:800px) 36vw, 100vw" width="800" height="800" alt="Pork skewers cooking over charcoal" loading="lazy"><figcaption><b>Grill and kitchen</b> Bring your own food and uling. Pots and a gas stove are here.</figcaption></figure>
-    <div class="also"><h3>Also included</h3><ul><li>Adult pool, 3 to 5 feet</li><li>Kiddie pool, 2 feet</li><li>Videoke until 10 PM</li><li>Parking for 10 cars</li><li>Tables and chairs for 30</li><li>Caretaker on site</li></ul></div>
-  </div>
-</div></section>
-
-<section class="sec" id="faq"><div class="wrap split">
+<section class="ask-first" id="faq"><div class="wrap split">
   <h2>What people ask us first</h2>
   <div class="faq">
     <details open><summary>HM po for 20 pax?</summary><p>The rate is for the whole place, so 20 guests pay the same as 30. A day swim starts at ₱6,000 and an overnight stay at ₱8,000. These are sample prices.</p></details>
-    <details><summary>Available po ba this Saturday?</summary><p id="sat">Check the calendar above for this Saturday.</p></details>
+    <details><summary>Available po ba this Saturday?</summary><p id="sat">Check the calendar on this page for this Saturday.</p></details>
     <details><summary>Magkano po ang down?</summary><p>Half, to hold the date. Please wait for our reply before you send anything, because someone may have asked for the same day.</p></details>
     <details><summary>Pwede po bang magdala ng food and drinks?</summary><p>Yes, and there is no corkage fee. Please use the grill area for cooking, and no glass near the pool.</p></details>
     <details><summary>May ibang guests po ba?</summary><p>No. We take one group at a time, so the pool and garden are yours.</p></details>
@@ -132,9 +131,10 @@
     <div><h3>Call or text</h3><p><a href="tel:+639000000000">0900 000 0000</a></p><p>Every day, 8 AM to 8 PM</p></div>
     <div><h3>Coming to look?</h3><p>Visits are free from 9 AM to 4 PM on days without guests. Text us first.</p></div>
   </div>
-  <p class="wrap fine">A sample website by Gideon Pasok for a made-up business. Photos from Unsplash by Raining Huang, Trisha Marie Uvas, Ahmet Yüksek, David Trinks, Gabriel Alenius and Jason Leung.</p>
+  <p class="wrap fine">A sample website by Gideon Pasok for a made-up business. Photos from Unsplash by Dinuka Lankaloka, Matthew Dlr, Zoshua Colah, Ardi Evans, Irish83, Marek Mucha and Tran Vinh. They show other places.</p>
 </footer>
 <a class="pf-back" href="../../index.html#mockups" aria-label="Back to Gideon's portfolio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>cgp/</b> Back to portfolio</span></a>
 <script src="sisilim.js"></script>
+<script src="water.js"></script>
 </body>
 </html>

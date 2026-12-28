@@ -154,7 +154,6 @@ a.badge:hover{background:var(--accent)}
 .mock-why{color:var(--muted);margin-top:12px;font-size:16px;line-height:1.55;max-width:44ch;text-wrap:pretty}
 .mock.small h3{font-size:20px}
 .mock.small .go{display:none}
-.mock-alt{padding-top:clamp(20px,2.4vw,32px);max-width:none}
 .mock h3{font:600 26px/1.2 var(--grotesk)}
 .mock-tag{font:500 14px/1.4 var(--mono);color:var(--muted)}
 .mock:hover .go{background:var(--accent)}

@@ -1,103 +1,98 @@
 <!doctype html>
-<html lang="en" class="no-js">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Dahon Coffee House · Baguio</title>
-<meta name="description" content="Concept mockup: Dahon Coffee House, a fictional neighbourhood cafe in Baguio.">
+<title>Dahon Coffee House, Baguio City</title>
+<meta name="description" content="Sample website for Dahon Coffee House, a made-up neighbourhood cafe in Baguio City. See the menu, prices and hours.">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=JetBrains+Mono:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap">
-<link rel="stylesheet" href="dahon.css">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Karla:wght@400..700&amp;family=Young+Serif&amp;display=swap">
 <link rel="stylesheet" href="../portfolio-back.css">
+<link rel="stylesheet" href="dahon.css">
+<script>document.documentElement.classList.add("js")</script>
 </head>
-<body>
-<a class="pf-back" href="../../index.html#mockups" aria-label="Back to Gideon's portfolio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>cgp/</b> Back to portfolio</span></a>
+<body class="home">
 <a class="skip" href="#main">Skip to content</a>
-<div class="ribbon">Made-up business, sample by Gideon · <a href="../../projects/dahon-mockup.html">See the case study</a></div>
+<a class="pf-back" href="../../index.html#mockups" aria-label="Back to Gideon's portfolio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>cgp/</b> Back to portfolio</span></a>
+<div class="ribbon">Made-up business, sample website by Gideon. <a href="../../projects/dahon-mockup.html">See the case study</a></div>
 <header class="top">
-  <div class="wrap">
-    <a class="logo" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 26C6 12 16 5 28 4c0 13-8 22-22 22Z" fill="#4f8a3c"/><path d="M6 26 22 10" stroke="#f3ecda" stroke-width="1.6" stroke-linecap="round"/></svg>Dahon<small>Coffee House</small></a>
-    <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span></button>
-    <ul class="menu" id="menu">
+  <a class="logo" href="index.html">Dahon <span>Coffee House</span></a>
+  <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span></button>
+  <nav aria-label="Main">
+    <ul class="nav" id="nav">
       <li><a href="index.html" aria-current="page">Home</a></li>
       <li><a href="menu.html">Menu</a></li>
       <li><a href="story.html">Our story</a></li>
       <li><a href="visit.html">Visit</a></li>
       <li><a href="delivery.html">Delivery</a></li>
-      <li class="m-cta"><a href="visit.html#reserve-sec">Reserve a table</a></li>
+      <li><a href="visit.html#reserve-sec">Reserve</a></li>
     </ul>
-    <a class="btn btn-leaf" href="visit.html#reserve-sec">Reserve</a>
-  </div>
+  </nav>
 </header>
 
 <main id="main">
-  <section class="hero">
-    <div class="wrap">
+  <section class="table">
+    <div class="stage"><picture>
+      <source media="(max-width:960px)" srcset="https://images.unsplash.com/photo-1587982704600-e5f79d652fe5?auto=format&amp;rect=400,330,1700,1360&amp;w=480&amp;q=74 480w, https://images.unsplash.com/photo-1587982704600-e5f79d652fe5?auto=format&amp;rect=400,330,1700,1360&amp;w=800&amp;q=74 800w, https://images.unsplash.com/photo-1587982704600-e5f79d652fe5?auto=format&amp;rect=400,330,1700,1360&amp;w=1200&amp;q=74 1200w" sizes="100vw" width="1700" height="1360">
+      <img class="table-photo" src="https://images.unsplash.com/photo-1587982704600-e5f79d652fe5?auto=format&amp;fit=max&amp;w=1600&amp;q=78" srcset="https://images.unsplash.com/photo-1587982704600-e5f79d652fe5?auto=format&amp;fit=max&amp;w=1200&amp;q=78 1200w, https://images.unsplash.com/photo-1587982704600-e5f79d652fe5?auto=format&amp;fit=max&amp;w=1600&amp;q=78 1600w, https://images.unsplash.com/photo-1587982704600-e5f79d652fe5?auto=format&amp;fit=max&amp;w=2200&amp;q=78 2200w, https://images.unsplash.com/photo-1587982704600-e5f79d652fe5?auto=format&amp;fit=max&amp;w=3000&amp;q=78 3000w" sizes="100vw" width="3000" height="2000" fetchpriority="high" crossorigin="anonymous" onerror="this.onerror=null;this.removeAttribute('crossorigin');this.src=this.src" alt="A latte on a pale stone cafe table seen from above, with a wooden chair pulled up beside it">
+    </picture></div>
+    <h1>Pull up a chair.</h1>
+    <div class="printed">
+      <ul class="lines">
+        <li><span>Barako americano</span><span>₱110</span></li>
+        <li><span>Iced pandan latte</span><span>₱165</span></li>
+        <li><span>Ube spanish latte</span><span>₱175</span></li>
+        <li><span>Sagada pour-over</span><span>₱180</span></li>
+        <li><span>Tablea tsokolate</span><span>₱150</span></li>
+        <li><span>Ensaymada</span><span>₱95</span></li>
+        <li><span>Longganisa toast</span><span>₱220</span></li>
+      </ul>
+      <a class="btn" href="menu.html">See the full menu</a>
+    </div>
+    <p class="seat"><strong id="open-now">Open Tuesday to Sunday from 7 AM</strong><a href="visit.html">Upper Session Rd., Baguio</a></p>
+  </section>
+
+  <section class="sheet" aria-label="What we make">
+    <figure class="f-a"><img src="https://images.unsplash.com/photo-1749280447307-31a68eb38673?auto=format&amp;fit=crop&amp;w=1000&amp;h=1000&amp;q=72&amp;crop=focalpoint&amp;fp-y=.62&amp;fp-z=1.15" srcset="https://images.unsplash.com/photo-1749280447307-31a68eb38673?auto=format&amp;fit=crop&amp;w=480&amp;h=480&amp;q=72&amp;crop=focalpoint&amp;fp-y=.62&amp;fp-z=1.15 480w, https://images.unsplash.com/photo-1749280447307-31a68eb38673?auto=format&amp;fit=crop&amp;w=800&amp;h=800&amp;q=72&amp;crop=focalpoint&amp;fp-y=.62&amp;fp-z=1.15 800w, https://images.unsplash.com/photo-1749280447307-31a68eb38673?auto=format&amp;fit=crop&amp;w=1200&amp;h=1200&amp;q=72&amp;crop=focalpoint&amp;fp-y=.62&amp;fp-z=1.15 1200w" sizes="(max-width:760px) 100vw, 50vw" width="1000" height="1000" alt="Iced green latte over milk in a clear glass on a small round table" loading="lazy"></figure>
+    <div class="t-a">
+      <h2>Green from the leaf, sweet like buko pandan.</h2>
+      <p>Our iced pandan latte is house pandan syrup, a double shot and fresh milk over ice. Milk comes from a dairy co-op in La Trinidad, and oat milk is free.</p>
+      <p class="price">Iced pandan latte, 16 oz <b>₱165</b></p>
+    </div>
+    <figure class="f-b"><img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&amp;fit=crop&amp;w=600&amp;h=600&amp;q=72" srcset="https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&amp;fit=crop&amp;w=480&amp;h=480&amp;q=72 480w, https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&amp;fit=crop&amp;w=800&amp;h=800&amp;q=72 800w" sizes="(max-width:760px) 50vw, 25vw" width="600" height="600" alt="Dark roasted coffee beans filling the frame" loading="lazy"></figure>
+    <figure class="f-c"><img src="https://images.unsplash.com/photo-1582768772255-7fb8066357ce?auto=format&amp;fit=crop&amp;w=600&amp;h=600&amp;q=72&amp;crop=focalpoint&amp;fp-y=.6" srcset="https://images.unsplash.com/photo-1582768772255-7fb8066357ce?auto=format&amp;fit=crop&amp;w=480&amp;h=480&amp;q=72&amp;crop=focalpoint&amp;fp-y=.6 480w, https://images.unsplash.com/photo-1582768772255-7fb8066357ce?auto=format&amp;fit=crop&amp;w=800&amp;h=800&amp;q=72&amp;crop=focalpoint&amp;fp-y=.6 800w" sizes="(max-width:760px) 50vw, 25vw" width="600" height="600" alt="Black coffee poured from a glass server into a speckled cup" loading="lazy"></figure>
+    <div class="t-b">
+      <h2>Mondays we close and roast.</h2>
+      <p>Benguet arabica, in small batches, in the roaster at the back. Everything you drink from Tuesday was roasted that week.</p>
+      <p><a href="story.html">Where the beans come from</a></p>
+    </div>
+    <figure class="f-d"><img src="https://images.unsplash.com/photo-1515592302748-6c5ea17e2f0e?auto=format&amp;fit=crop&amp;w=900&amp;h=900&amp;q=72&amp;crop=focalpoint&amp;fp-y=.45" srcset="https://images.unsplash.com/photo-1515592302748-6c5ea17e2f0e?auto=format&amp;fit=crop&amp;w=480&amp;h=480&amp;q=72&amp;crop=focalpoint&amp;fp-y=.45 480w, https://images.unsplash.com/photo-1515592302748-6c5ea17e2f0e?auto=format&amp;fit=crop&amp;w=800&amp;h=800&amp;q=72&amp;crop=focalpoint&amp;fp-y=.45 800w, https://images.unsplash.com/photo-1515592302748-6c5ea17e2f0e?auto=format&amp;fit=crop&amp;w=1200&amp;h=1200&amp;q=72&amp;crop=focalpoint&amp;fp-y=.45 1200w" sizes="(max-width:760px) 100vw, 42vw" width="900" height="900" alt="Three lattes on a dark wooden cafe table seen from above, beside a green chair" loading="lazy"></figure>
+    <figure class="f-e"><img src="https://images.unsplash.com/photo-1652703747774-ad1dee765bb3?auto=format&amp;fit=crop&amp;w=700&amp;h=700&amp;q=72&amp;crop=focalpoint&amp;fp-x=.52&amp;fp-y=.55" srcset="https://images.unsplash.com/photo-1652703747774-ad1dee765bb3?auto=format&amp;fit=crop&amp;w=480&amp;h=480&amp;q=72&amp;crop=focalpoint&amp;fp-x=.52&amp;fp-y=.55 480w, https://images.unsplash.com/photo-1652703747774-ad1dee765bb3?auto=format&amp;fit=crop&amp;w=800&amp;h=800&amp;q=72&amp;crop=focalpoint&amp;fp-x=.52&amp;fp-y=.55 800w" sizes="(max-width:760px) 34vw, 25vw" width="700" height="700" alt="A cup of black coffee on a worn green wooden table, seen from above" loading="lazy"></figure>
+  </section>
+
+  <section class="pine">
+    <div class="wrap week">
       <div>
-        <span class="eyebrow">Neighbourhood cafe · Baguio City</span>
-        <h1>Slow coffee, <em>pandan</em> and good company.</h1>
-        <p class="lead">Benguet beans roasted every Monday, pastries from our own oven, and a long table where nobody rushes you out. <span class="hl">Tara, kape tayo.</span></p>
-        <div class="acts">
-          <a class="btn btn-leaf" href="menu.html">See the menu <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
-          <a class="btn btn-ink" href="visit.html">Find us</a>
-        </div>
-        <p class="open-now"><i></i><span id="open-now">Open daily except Mondays, 7 AM to 9 PM</span></p>
-      </div>
-      <div class="cup-wrap">
-        <figure class="photo hero-photo sheet tilt">
-          <img src="https://images.unsplash.com/photo-1520903920243-00d872a2d1c9?auto=format&fit=crop&w=900&h=1080&q=75" width="900" height="1080" alt="Someone in a coat and scarf holding a cup of latte" fetchpriority="high">
-          <figcaption class="hand">first cup of the morning</figcaption>
-        </figure>
-        <div class="note sheet torn tilt-r"><span class="pin" aria-hidden="true"></span><span class="hand">Today only!</span>Ube cheese pandesal, fresh at 3 PM. Two per table, please.</div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" style="padding-top:clamp(24px,4vw,48px)">
-    <div class="wrap">
-      <div class="sec-head rv"><div><span class="kicker">Signature drinks</span><h2>Three we're known for.</h2></div><p>Made with Benguet arabica and milk from a dairy co-op in La Trinidad. Oat milk is free.</p></div>
-      <div class="drinks" data-stagger>
-        <article class="drink sheet torn">
-          <img src="https://images.unsplash.com/photo-1749280447307-31a68eb38673?auto=format&fit=crop&w=720&h=540&q=75" width="720" height="540" loading="lazy" alt="Iced green latte with a black straw on a small round table">
-          <h3>Iced pandan latte</h3><p>House pandan syrup, double shot, fresh milk over ice. Sweet like buko pandan, not like candy.</p>
-          <span class="price"><span>16 oz</span><span>₱165</span></span>
-        </article>
-        <article class="drink sheet torn">
-          <img src="https://images.unsplash.com/photo-1745725247846-12a3e3109bbf?auto=format&fit=crop&w=720&h=540&q=75" width="720" height="540" loading="lazy" alt="Iced purple ube latte next to a plant">
-          <h3>Ube spanish latte</h3><p>Real ube halaya stirred into condensed milk, then espresso. Purple, rich and a little nostalgic.</p>
-          <span class="price"><span>16 oz, iced</span><span>₱175</span></span>
-        </article>
-        <article class="drink sheet torn">
-          <img src="https://images.unsplash.com/photo-1695459003559-a84af05f043e?auto=format&fit=crop&w=720&h=540&q=75" width="720" height="540" loading="lazy" alt="Cup of thick hot chocolate with cinnamon on a wooden table">
-          <h3>Tablea tsokolate</h3><p>Pure cacao tablea from Davao, whisked with a batidor until it foams. Thick enough to dip ensaymada in.</p>
-          <span class="price"><span>10 oz, hot</span><span>₱150</span></span>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" style="padding-top:0">
-    <div class="wrap specials">
-      <div class="board sheet torn tilt rv">
-        <span class="hand">This week on the board</span>
-        <ul>
-          <li>Calamansi honey cold brew <b>₱150</b></li>
-          <li>Ensaymada with queso de bola <b>₱95</b></li>
-          <li>Strawberry taho cream (Baguio berries!) <b>₱140</b></li>
-          <li>Tuyo pasta, house chilli oil <b>₱260</b></li>
+        <h2>On this week</h2>
+        <ul class="lines">
+          <li><span>Calamansi honey cold brew</span><span>₱150</span></li>
+          <li><span>Ensaymada, queso de bola</span><span>₱95</span></li>
+          <li><span>Strawberry taho cream</span><span>₱140</span></li>
+          <li><span>Tuyo pasta, house chilli oil</span><span>₱260</span></li>
         </ul>
-        <span class="stamp" aria-hidden="true">Limited</span>
+        <p>Ube cheese pandesal comes out at 3 PM. Two per table, please.</p>
       </div>
-      <div class="rv">
-        <span class="kicker">Hours</span>
-        <h2 style="font:500 clamp(32px,3.8vw,48px)/1.05 var(--serif);letter-spacing:-.02em">Come early for the <span class="hl">pandesal</span>.</h2>
-        <ul class="hours">
-          <li>Tuesday to Friday <span>7 AM to 9 PM</span></li>
-          <li>Saturday and Sunday <span>7 AM to 10 PM</span></li>
-          <li>Monday <span>Closed, we're roasting</span></li>
-        </ul>
-        <div class="acts"><a class="btn btn-ink" href="visit.html">Directions</a></div>
+      <div>
+        <h2>Come in from the cold</h2>
+        <dl class="hours">
+          <div><dt>Tuesday to Friday</dt><dd>7 AM to 9 PM</dd></div>
+          <div><dt>Saturday and Sunday</dt><dd>7 AM to 10 PM</dd></div>
+          <div><dt>Monday</dt><dd>Closed for roasting</dd></div>
+        </dl>
+        <a class="btn" href="visit.html">Get directions</a>
       </div>
     </div>
   </section>
@@ -105,13 +100,16 @@
 
 <footer class="foot">
   <div class="wrap">
-    <div><a class="logo" href="index.html">Dahon</a><p>A small cafe with a long table, a roaster in the back, and a cat named Kape.</p></div>
-    <div><h4>Cafe</h4><ul><li><a href="menu.html">Menu</a></li><li><a href="story.html">Our story</a></li><li><a href="visit.html">Visit</a></li><li><a href="delivery.html">Delivery</a></li></ul></div>
-    <div><h4>Find us</h4><ul><li>2F Pine Row Bldg. (fictional)</li><li>Upper Session Rd., Baguio</li><li>0918 000 0000</li></ul></div>
-    <div><h4>Follow</h4><ul><li><a href="#" aria-disabled="true">Instagram</a></li><li><a href="#" aria-disabled="true">Facebook</a></li><li><a href="#" aria-disabled="true">TikTok</a></li></ul></div>
-    <div class="legal"><span>Dahon Coffee House is a fictional business. Concept mockup by Gideon. Photos from <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a>, map from Google Maps.</span><a href="../../index.html#mockups">← Back to the portfolio</a></div>
+    <p class="foot-name">Dahon</p>
+    <p>A small cafe with a long table, a roaster in the back, and a cat named Kape.</p>
+    <p>2F Pine Row Bldg. (fictional)<br>Upper Session Rd., Baguio City<br>0918 000 0000</p>
+    <ul>
+      <li><a href="menu.html">Menu</a></li><li><a href="story.html">Our story</a></li><li><a href="visit.html">Visit</a></li><li><a href="delivery.html">Delivery</a></li>
+    </ul>
+    <p class="legal">Dahon Coffee House is a made-up business and this is a sample website by Gideon. Photos are from <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a> and the maps are Google Maps. <a href="../../index.html#mockups">Back to the portfolio</a></p>
   </div>
 </footer>
 <script src="dahon.js"></script>
+<script src="air.js"></script>
 </body>
 </html>

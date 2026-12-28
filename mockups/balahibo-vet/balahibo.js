@@ -76,11 +76,14 @@
   const cost = k => peso(SERVICES[k][2](size())) + (k === 'board' ? ' a night' : '');
   const start = k => { f.service.value = k; if (!done.hidden || step > 2) show(1, false); $('book').scrollIntoView(); };
 
+  const VET = ['check', 'shots', 'worms', 'teeth', 'fix']; // listed in the vet care section; grooming and boarding have their own
   for (const [k, [name, about, price]] of Object.entries(SERVICES)) {
-    const li = make('li'), b = make('button');
-    b.type = 'button'; b.append(make('b', name), make('span', peso(price('small')), 'p'), make('small', about));
-    b.setAttribute('aria-label', `${name}, from ${peso(price('small'))}. ${about} Ask for this service.`);
-    b.addEventListener('click', () => start(k)); li.append(b); $('menu').append(li);
+    if (VET.includes(k)) {
+      const li = make('li'), b = make('button');
+      b.type = 'button'; b.append(make('b', name), make('span', peso(price('small')), 'p'), make('small', about));
+      b.setAttribute('aria-label', `${name}, from ${peso(price('small'))}. ${about} Ask for this service.`);
+      b.addEventListener('click', () => start(k)); li.append(b); $('menu').append(li);
+    }
     const l = make('label', '', 'opt'), i = make('input');
     i.type = 'radio'; i.name = 'service'; i.value = k; l.append(i, make('span', name), make('em')); $('svc').append(l);
   }
@@ -117,15 +120,19 @@
     }));
   }
 
+  const moved = (el, dir) => dispatchEvent(new CustomEvent('formstep', { detail: { el, dir } })); // motion.js slides the new step in
   function show(n, focus = true) {
+    const dir = done.hidden && n >= step ? 1 : -1, first = n === step && done.hidden;
     step = n;
     form.hidden = false; done.hidden = true; $('err').hidden = true;
     form.querySelectorAll('.step').forEach(s => { s.hidden = Number(s.dataset.step) !== n; });
     $('count').textContent = `Step ${n} of 4`;
+    form.dataset.at = n;
     $('back').hidden = n === 1;
     $('go').textContent = n === 4 ? 'See my request' : 'Next';
     if (n === 2) form.querySelectorAll('#svc .opt').forEach(l => { l.querySelector('em').textContent = cost(l.querySelector('input').value); });
     if (n === 3) { drawDays(); drawTimes(); }
+    if (!first) moved(form.querySelector(`[data-step="${n}"]`), dir);
     if (focus) {
       form.querySelector(`[data-step="${n}"] legend`).focus({ preventScroll: true });
       if (form.getBoundingClientRect().top < 0) form.parentElement.scrollIntoView();
@@ -161,7 +168,7 @@
     $('sum').replaceChildren(...rows.map(r => line(r[0], r[1])));
     text = 'Appointment request\n' + rows.map(r => r.join(': ')).join('\n');
     $('copied').textContent = '';
-    form.hidden = true; done.hidden = false; done.focus({ preventScroll: true });
+    form.hidden = true; done.hidden = false; moved(done, 1); done.focus({ preventScroll: true });
     if (done.getBoundingClientRect().top < 0) done.parentElement.scrollIntoView();
   });
   $('edit').addEventListener('click', () => show(1));

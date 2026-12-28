@@ -1,34 +1,107 @@
-// Tallowgum Electrical sample: menu, gallery and the demo quote form. Nothing here is sent anywhere.
+// Tallowgum Electrical sample: menu, motion, gallery and the demo quote form. Nothing here is sent anywhere.
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
 const menu = $(".menu"), nav = $(".top nav");
 menu.addEventListener("click", () => menu.setAttribute("aria-expanded", nav.classList.toggle("open")));
 
-// Hero photo leans toward the cursor. Mouse only, and off when the visitor asks for less motion.
-const hero = $(".hero"), shot = $(".hero .ph");
-if (hero && matchMedia("(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)").matches) {
-  const lean = (x, y) => {
-    shot.style.setProperty("--ry", x * 9 + "deg"); shot.style.setProperty("--rx", y * -7 + "deg");
-    shot.style.setProperty("--mx", x * -2.4 + "%"); shot.style.setProperty("--my", y * -2.4 + "%");
-  };
-  hero.addEventListener("pointermove", e => {
-    const r = hero.getBoundingClientRect();
-    lean((e.clientX - r.left) / r.width - .5, (e.clientY - r.top) / r.height - .5);
+const calm = matchMedia("(prefers-reduced-motion:reduce)");
+
+// Slow photo movement: stops off screen, waits for a slow photo, and has a pause button
+$$("[data-loop]").forEach(box => {
+  const im = $("img", box);
+  new IntersectionObserver(([e]) => box.classList.toggle("away", !e.isIntersecting)).observe(box);
+  if (box.matches(".shot") && !im.complete) {
+    const d = $(".dark", box); d.style.animationPlayState = "paused";
+    const go = () => d.style.animationPlayState = "";
+    im.addEventListener("load", go); im.addEventListener("error", go);
+  }
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "pause"; b.setAttribute("aria-label", "Pause moving photos");
+  b.addEventListener("click", () => {
+    const off = document.body.classList.toggle("paused");
+    $$(".pause").forEach(o => o.setAttribute("aria-label", off ? "Play moving photos" : "Pause moving photos"));
   });
-  hero.addEventListener("pointerleave", () => lean(0, 0));
+  box.append(b);
+});
+
+// Job photos start dim and power on when the row reaches the reader. Service photos also get a wall switch.
+const set = (ph, on, flick) => { ph.classList.toggle("off", !on); ph.classList.toggle("lit", on && flick); };
+const reach = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  reach.unobserve(e.target);
+  if (e.target.dataset.used) return;
+  set(e.target, true, true);
+  const s = $(".switch", e.target); if (s) s.setAttribute("aria-pressed", true);
+}), { rootMargin: "-22% 0px -30%" });
+$$(".svc .ph, .jobs .ph").forEach((ph, i) => {
+  const svc = ph.closest(".svc");
+  const wait = !calm.matches && !(svc && i === 0);
+  if (wait) { set(ph, false); reach.observe(ph); }
+  if (!svc) return;
+  const s = document.createElement("button");
+  s.type = "button"; s.className = "switch"; s.append(document.createElement("b"));
+  s.setAttribute("aria-label", "Light switch for the " + $("h2", svc).textContent.toLowerCase() + " photo");
+  s.setAttribute("aria-pressed", !wait);
+  s.addEventListener("click", () => {
+    const on = s.getAttribute("aria-pressed") !== "true";
+    ph.dataset.used = 1; s.setAttribute("aria-pressed", on); set(ph, on, true);
+  });
+  ph.append(s);
+});
+
+// The four job steps are joined by a cable that grows as you scroll
+const steps = $(".run ol");
+if (steps && !calm.matches) {
+  const li = $$("li", steps);
+  steps.classList.add("live");
+  let due = false;
+  const draw = () => {
+    due = false;
+    const r = steps.getBoundingClientRect(), h = innerHeight;
+    if (r.top > h * 1.2 || r.bottom < -h) return;
+    // starts when the list is 78% down the screen and is finished before its end reaches the middle
+    const p = Math.max(0, Math.min(1, (h * .78 - r.top) / Math.max(r.height * .9, h * .42))) * (li.length - 1);
+    li.forEach((l, i) => {
+      l.style.setProperty("--w", Math.max(0, Math.min(1, p - i)).toFixed(3));
+      l.classList.toggle("on", r.top < h * .78 && p >= i - .02);
+    });
+  };
+  const ask = () => { if (!due) { due = true; requestAnimationFrame(draw); } };
+  addEventListener("scroll", ask, { passive: true }); addEventListener("resize", ask); draw();
 }
+
+// The yellow footer slides in once
+const foot = $(".foot");
+if (!calm.matches && foot.getBoundingClientRect().top > innerHeight) {
+  foot.classList.add("wait");
+  const o = new IntersectionObserver(([e]) => {
+    if (e.isIntersecting) { foot.classList.replace("wait", "in"); o.disconnect(); }
+  }, { rootMargin: "0px 0px -18%" });
+  o.observe(foot);
+}
+
+$$(".wall li").forEach((l, i) => l.style.setProperty("--n", i % 9));
 
 // Gallery: filters, and a larger view of each photo
 $$(".filters button").forEach(b => b.addEventListener("click", () => {
   $$(".filters button").forEach(o => o.setAttribute("aria-pressed", o === b));
-  $$(".shots li").forEach(f => f.hidden = b.dataset.k !== "all" && f.dataset.k !== b.dataset.k);
+  const show = () => {
+    $$(".wall li").forEach(f => f.hidden = b.dataset.k !== "all" && f.dataset.k !== b.dataset.k);
+    $(".wall").classList.toggle("some", b.dataset.k !== "all");
+  };
+  if (!calm.matches && document.startViewTransition) {
+    // every tile that stays glides to its new place; the header keeps its name so tiles pass under it
+    $(".top").style.viewTransitionName = "top";
+    $$(".wall li").forEach((f, i) => { f.style.viewTransitionName = "tile" + i; f.style.animation = "none"; });
+    document.startViewTransition(show).finished.catch(() => {});
+  } else show();
 }));
 const big = $("dialog");
 if (big) {
-  $$(".shots button").forEach(b => b.addEventListener("click", () => {
+  $$(".wall [data-full]").forEach(b => b.addEventListener("click", () => {
     const im = $("img", big);
     im.src = b.dataset.full; im.alt = $("img", b).alt;
-    $("p", big).textContent = b.parentElement.querySelector("p").textContent;
+    $("p", big).textContent = im.alt;
     big.showModal();
   }));
   $("button", big).addEventListener("click", () => big.close());

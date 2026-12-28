@@ -1,108 +1,126 @@
 <!doctype html>
-<html lang="en" class="no-js">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Menu · Dahon Coffee House</title>
-<meta name="description" content="Concept mockup: the menu of Dahon Coffee House, a fictional cafe in Baguio.">
+<title>Menu and prices | Dahon Coffee House</title>
+<meta name="description" content="The menu of Dahon Coffee House, a made-up cafe in Baguio City: coffee, tablea, ensaymada and plates, with prices in pesos.">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=JetBrains+Mono:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap">
-<link rel="stylesheet" href="dahon.css">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Karla:wght@400..700&amp;family=Young+Serif&amp;display=swap">
 <link rel="stylesheet" href="../portfolio-back.css">
+<link rel="stylesheet" href="dahon.css">
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
-<a class="pf-back" href="../../index.html#mockups" aria-label="Back to Gideon's portfolio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>cgp/</b> Back to portfolio</span></a>
 <a class="skip" href="#main">Skip to content</a>
-<div class="ribbon">Made-up business, sample by Gideon · <a href="../../projects/dahon-mockup.html">See the case study</a></div>
+<a class="pf-back" href="../../index.html#mockups" aria-label="Back to Gideon's portfolio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>cgp/</b> Back to portfolio</span></a>
+<div class="ribbon">Made-up business, sample website by Gideon. <a href="../../projects/dahon-mockup.html">See the case study</a></div>
 <header class="top">
-  <div class="wrap">
-    <a class="logo" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 26C6 12 16 5 28 4c0 13-8 22-22 22Z" fill="#4f8a3c"/><path d="M6 26 22 10" stroke="#f3ecda" stroke-width="1.6" stroke-linecap="round"/></svg>Dahon<small>Coffee House</small></a>
-    <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span></button>
-    <ul class="menu" id="menu">
+  <a class="logo" href="index.html">Dahon <span>Coffee House</span></a>
+  <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span></button>
+  <nav aria-label="Main">
+    <ul class="nav" id="nav">
       <li><a href="index.html">Home</a></li>
       <li><a href="menu.html" aria-current="page">Menu</a></li>
       <li><a href="story.html">Our story</a></li>
       <li><a href="visit.html">Visit</a></li>
       <li><a href="delivery.html">Delivery</a></li>
-      <li class="m-cta"><a href="visit.html#reserve-sec">Reserve a table</a></li>
+      <li><a href="visit.html#reserve-sec">Reserve</a></li>
     </ul>
-    <a class="btn btn-leaf" href="visit.html#reserve-sec">Reserve</a>
-  </div>
+  </nav>
 </header>
 
 <main id="main">
-  <section class="phead">
-    <div class="wrap">
-      <span class="eyebrow">Menu · prices in pesos, VAT included</span>
-      <h1>Everything we pour and <em>bake</em>.</h1>
-      <p class="lead">Highlighted items are what the regulars order. Oat milk and an extra shot are on the house on weekdays before 9.</p>
+  <section class="menu-head wrap">
+    <h1>The whole menu</h1>
+    <p>Prices are in pesos, VAT included. On weekdays before 9 AM, oat milk and an extra shot are on the house.</p>
+    <div class="tabs" role="group" aria-label="Filter the menu">
+      <button type="button" data-f="all" aria-pressed="true">Everything</button>
+      <button type="button" data-f="coffee" aria-pressed="false">Coffee</button>
+      <button type="button" data-f="nocoffee" aria-pressed="false">Not coffee</button>
+      <button type="button" data-f="bakes" aria-pressed="false">From the oven</button>
+      <button type="button" data-f="plates" aria-pressed="false">Plates</button>
     </div>
   </section>
 
-  <section class="sec" style="padding-top:clamp(16px,3vw,32px)">
-    <div class="wrap">
-      <div class="tabs" role="group" aria-label="Filter the menu">
-        <button type="button" data-f="all" aria-pressed="true">Everything</button>
-        <button type="button" data-f="coffee" aria-pressed="false">Coffee</button>
-        <button type="button" data-f="nocoffee" aria-pressed="false">Not coffee</button>
-        <button type="button" data-f="bakes" aria-pressed="false">From the oven</button>
-        <button type="button" data-f="plates" aria-pressed="false">Plates</button>
+  <div class="groups">
+    <section class="group " data-cat="coffee">
+      <div class="list">
+        <h2>Espresso bar</h2>
+        <ul>
+          <li><div class="nm"><h3>Barako americano</h3><span>₱110</span></div><p>Batangas barako and Benguet arabica, bold and a little smoky.</p></li>
+          <li><div class="nm"><h3>Flat white</h3><span>₱140</span></div><p>Double ristretto and thin, silky milk. 8 oz.</p></li>
+          <li><div class="nm"><h3>Iced pandan latte</h3><span>₱165</span></div><p>House pandan syrup, fresh milk, double shot.</p></li>
+          <li><div class="nm"><h3>Ube spanish latte</h3><span>₱175</span></div><p>Ube halaya and condensed milk, hot or iced.</p></li>
+          <li><div class="nm"><h3>Muscovado cortado</h3><span>₱135</span></div><p>Negros muscovado, equal parts espresso and milk.</p></li>
+        </ul>
       </div>
-      <div class="menu-card sheet torn rv">
-        <h2>Dahon</h2>
-        <p class="sub">Coffee house · est. 2022 · Baguio</p>
-        <div class="cols">
-          <div>
-            <div class="group" data-cat="coffee">
-              <h3>Espresso bar</h3>
-              <div class="item"><div class="row"><span class="nm">Barako americano</span><span class="pr">₱110</span></div><p>Batangas barako and Benguet arabica, bold and a little smoky.</p></div>
-              <div class="item"><div class="row"><span class="nm">Flat white</span><span class="pr">₱140</span></div><p>Double ristretto, thin silky milk. 8 oz.</p></div>
-              <div class="item"><div class="row"><span class="nm"><span class="hl">Iced pandan latte</span><span class="tag">bestseller</span></span><span class="pr">₱165</span></div><p>House pandan syrup, fresh milk, double shot.</p></div>
-              <div class="item"><div class="row"><span class="nm">Ube spanish latte</span><span class="pr">₱175</span></div><p>Ube halaya and condensed milk, hot or iced.</p></div>
-              <div class="item"><div class="row"><span class="nm">Muscovado cortado</span><span class="pr">₱135</span></div><p>Negros muscovado, equal parts espresso and milk.</p></div>
-            </div>
-            <div class="group" data-cat="coffee">
-              <h3>Slow bar</h3>
-              <div class="item"><div class="row"><span class="nm">Pour-over, Sagada single origin</span><span class="pr">₱180</span></div><p>Notes of dalandan, brown sugar and black tea.</p></div>
-              <div class="item"><div class="row"><span class="nm"><span class="hl">Calamansi honey cold brew</span></span><span class="pr">₱150</span></div><p>18-hour cold brew, wild honey, a squeeze of calamansi.</p></div>
-            </div>
-          </div>
-          <div>
-            <div class="group" data-cat="nocoffee">
-              <h3>Not coffee</h3>
-              <div class="item"><div class="row"><span class="nm"><span class="hl">Tablea tsokolate</span></span><span class="pr">₱150</span></div><p>Davao cacao tablea, whisked thick with a batidor.</p></div>
-              <div class="item"><div class="row"><span class="nm">Strawberry taho cream</span><span class="pr">₱140</span></div><p>Silken tofu, arnibal, La Trinidad strawberries. Seasonal.</p></div>
-              <div class="item"><div class="row"><span class="nm">Salabat</span><span class="pr">₱95</span></div><p>Fresh ginger tea with muscovado. Good for the cold Baguio mornings.</p></div>
-            </div>
-            <div class="group" data-cat="bakes">
-              <h3>From the oven</h3>
-              <div class="item"><div class="row"><span class="nm"><span class="hl">Ensaymada, queso de bola</span><span class="tag">bestseller</span></span><span class="pr">₱95</span></div><p>Brioche-soft, butter and sugar, grated Edam on top.</p></div>
-              <div class="item"><div class="row"><span class="nm">Ube cheese pandesal</span><span class="pr">₱45</span></div><p>Out at 3 PM daily. Two per table.</p></div>
-              <div class="item"><div class="row"><span class="nm">Pandan crinkles (3 pcs)</span><span class="pr">₱80</span></div><p>Chewy, coconut-scented, powdered sugar.</p></div>
-            </div>
-            <div class="group" data-cat="plates">
-              <h3>Plates</h3>
-              <div class="item"><div class="row"><span class="nm">Tuyo pasta</span><span class="pr">₱260</span></div><p>Flaked dried herring, garlic, house chilli oil.</p></div>
-              <div class="item"><div class="row"><span class="nm">Longganisa toast</span><span class="pr">₱220</span></div><p>Sourdough, Vigan longganisa, soft egg, atchara.</p></div>
-            </div>
-          </div>
-        </div>
-        <p class="legend"><span><span class="hl">Highlighted</span> = regulars' picks</span><span>Oat milk +₱0 · Extra shot +₱30 · Iced +₱10</span></p>
+      <figure><div class="ph" data-air="leaves"><img src="https://images.unsplash.com/photo-1745725247846-12a3e3109bbf?auto=format&amp;fit=crop&amp;w=1000&amp;h=1250&amp;q=72&amp;crop=focalpoint&amp;fp-y=.65" srcset="https://images.unsplash.com/photo-1745725247846-12a3e3109bbf?auto=format&amp;fit=crop&amp;w=480&amp;h=600&amp;q=72&amp;crop=focalpoint&amp;fp-y=.65 480w, https://images.unsplash.com/photo-1745725247846-12a3e3109bbf?auto=format&amp;fit=crop&amp;w=800&amp;h=1000&amp;q=72&amp;crop=focalpoint&amp;fp-y=.65 800w, https://images.unsplash.com/photo-1745725247846-12a3e3109bbf?auto=format&amp;fit=crop&amp;w=1200&amp;h=1500&amp;q=72&amp;crop=focalpoint&amp;fp-y=.65 1200w" sizes="(max-width:860px) 100vw, 50vw" width="1000" height="1250" alt="Purple iced ube drink in a glass on a wooden bench beside a potted plant" loading="lazy"></div><figcaption>Ube spanish latte, iced</figcaption></figure>
+    </section>
+    <section class="group " data-cat="coffee">
+      <div class="list">
+        <h2>Slow bar</h2>
+        <ul>
+          <li><div class="nm"><h3>Pour-over, Sagada single origin</h3><span>₱180</span></div><p>Notes of dalandan, brown sugar and black tea.</p></li>
+          <li><div class="nm"><h3>Calamansi honey cold brew</h3><span>₱150</span></div><p>18-hour cold brew, wild honey, a squeeze of calamansi.</p></li>
+        </ul>
       </div>
-    </div>
-  </section>
+      <figure><div class="ph"><img src="https://images.unsplash.com/photo-1759259639356-7c6e74eed1ec?auto=format&amp;fit=crop&amp;w=1000&amp;h=1000&amp;q=72&amp;crop=focalpoint&amp;fp-y=.55" srcset="https://images.unsplash.com/photo-1759259639356-7c6e74eed1ec?auto=format&amp;fit=crop&amp;w=480&amp;h=480&amp;q=72&amp;crop=focalpoint&amp;fp-y=.55 480w, https://images.unsplash.com/photo-1759259639356-7c6e74eed1ec?auto=format&amp;fit=crop&amp;w=800&amp;h=800&amp;q=72&amp;crop=focalpoint&amp;fp-y=.55 800w, https://images.unsplash.com/photo-1759259639356-7c6e74eed1ec?auto=format&amp;fit=crop&amp;w=1200&amp;h=1200&amp;q=72&amp;crop=focalpoint&amp;fp-y=.55 1200w" sizes="(max-width:860px) 100vw, 50vw" width="1000" height="1000" alt="Hot water poured from a gooseneck kettle into a white ceramic coffee dripper" loading="lazy"></div><figcaption>Pour-over</figcaption></figure>
+    </section>
+    <section class="group " data-cat="nocoffee">
+      <div class="list">
+        <h2>Not coffee</h2>
+        <ul>
+          <li><div class="nm"><h3>Tablea tsokolate</h3><span>₱150</span></div><p>Davao cacao tablea, whisked thick with a batidor. 10 oz.</p></li>
+          <li><div class="nm"><h3>Strawberry taho cream</h3><span>₱140</span></div><p>Silken tofu, arnibal, La Trinidad strawberries. Seasonal.</p></li>
+          <li><div class="nm"><h3>Salabat</h3><span>₱95</span></div><p>Fresh ginger tea with muscovado, for cold Baguio mornings.</p></li>
+        </ul>
+      </div>
+      <div class="pair">
+      <figure><div class="ph"><img src="https://images.unsplash.com/photo-1517578239113-b03992dcdd25?auto=format&amp;fit=crop&amp;w=1200&amp;h=900&amp;q=72" srcset="https://images.unsplash.com/photo-1517578239113-b03992dcdd25?auto=format&amp;fit=crop&amp;w=480&amp;h=360&amp;q=72 480w, https://images.unsplash.com/photo-1517578239113-b03992dcdd25?auto=format&amp;fit=crop&amp;w=800&amp;h=600&amp;q=72 800w, https://images.unsplash.com/photo-1517578239113-b03992dcdd25?auto=format&amp;fit=crop&amp;w=1200&amp;h=900&amp;q=72 1200w" sizes="(max-width:860px) 100vw, 50vw" width="1200" height="900" alt="Thick hot chocolate running down the side of a cup on a dark wooden table" loading="lazy"></div><figcaption>Tablea tsokolate</figcaption></figure>
+      <figure class="small"><div class="ph"><img src="https://images.unsplash.com/photo-1610450622827-195cb7308af8?auto=format&amp;fit=crop&amp;w=800&amp;h=800&amp;q=72" srcset="https://images.unsplash.com/photo-1610450622827-195cb7308af8?auto=format&amp;fit=crop&amp;w=480&amp;h=480&amp;q=72 480w, https://images.unsplash.com/photo-1610450622827-195cb7308af8?auto=format&amp;fit=crop&amp;w=800&amp;h=800&amp;q=72 800w" sizes="(max-width:860px) 100vw, 50vw" width="800" height="800" alt="Glass mug of ginger tea on a board with fresh ginger root and cinnamon sticks" loading="lazy"></div><figcaption>Salabat</figcaption></figure>
+      </div>
+    </section>
+    <section class="group " data-cat="bakes">
+      <div class="list">
+        <h2>From the oven</h2>
+        <ul>
+          <li><div class="nm"><h3>Ensaymada, queso de bola</h3><span>₱95</span></div><p>Brioche-soft, butter and sugar, grated Edam on top.</p></li>
+          <li><div class="nm"><h3>Ube cheese pandesal</h3><span>₱45</span></div><p>Out at 3 PM daily. Two per table.</p></li>
+          <li><div class="nm"><h3>Pandan crinkles, 3 pcs</h3><span>₱80</span></div><p>Chewy and coconut-scented, in powdered sugar.</p></li>
+        </ul>
+      </div>
+      <figure><div class="ph"><img src="https://images.unsplash.com/photo-1688084436286-8f0ca14e9390?auto=format&amp;fit=crop&amp;w=1300&amp;h=900&amp;q=72" srcset="https://images.unsplash.com/photo-1688084436286-8f0ca14e9390?auto=format&amp;fit=crop&amp;w=480&amp;h=332&amp;q=72 480w, https://images.unsplash.com/photo-1688084436286-8f0ca14e9390?auto=format&amp;fit=crop&amp;w=800&amp;h=554&amp;q=72 800w, https://images.unsplash.com/photo-1688084436286-8f0ca14e9390?auto=format&amp;fit=crop&amp;w=1200&amp;h=831&amp;q=72 1200w, https://images.unsplash.com/photo-1688084436286-8f0ca14e9390?auto=format&amp;fit=crop&amp;w=1800&amp;h=1246&amp;q=72 1800w" sizes="(max-width:860px) 100vw, 50vw" width="1300" height="900" alt="Round sugar-dusted bun with toasted grated cheese on a strip of banana leaf" loading="lazy"></div><figcaption>Ensaymada</figcaption></figure>
+    </section>
+    <section class="group plain" data-cat="plates">
+      <div class="list">
+        <h2>Plates</h2>
+        <ul>
+          <li><div class="nm"><h3>Tuyo pasta</h3><span>₱260</span></div><p>Flaked dried herring, garlic, house chilli oil.</p></li>
+          <li><div class="nm"><h3>Longganisa toast</h3><span>₱220</span></div><p>Sourdough, Vigan longganisa, soft egg, atchara.</p></li>
+        </ul>
+      </div>
+
+    </section>
+    <p class="extras wrap"><span>Oat milk is free.</span> <span>Extra shot +₱30.</span> <span>Iced +₱10.</span></p>
+  </div>
 </main>
 
 <footer class="foot">
   <div class="wrap">
-    <div><a class="logo" href="index.html">Dahon</a><p>A small cafe with a long table, a roaster in the back, and a cat named Kape.</p></div>
-    <div><h4>Cafe</h4><ul><li><a href="menu.html">Menu</a></li><li><a href="story.html">Our story</a></li><li><a href="visit.html">Visit</a></li><li><a href="delivery.html">Delivery</a></li></ul></div>
-    <div><h4>Find us</h4><ul><li>2F Pine Row Bldg. (fictional)</li><li>Upper Session Rd., Baguio</li><li>0918 000 0000</li></ul></div>
-    <div><h4>Follow</h4><ul><li><a href="#" aria-disabled="true">Instagram</a></li><li><a href="#" aria-disabled="true">Facebook</a></li><li><a href="#" aria-disabled="true">TikTok</a></li></ul></div>
-    <div class="legal"><span>Dahon Coffee House is a fictional business. Concept mockup by Gideon. Photos from <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a>, map from Google Maps.</span><a href="../../index.html#mockups">← Back to the portfolio</a></div>
+    <p class="foot-name">Dahon</p>
+    <p>A small cafe with a long table, a roaster in the back, and a cat named Kape.</p>
+    <p>2F Pine Row Bldg. (fictional)<br>Upper Session Rd., Baguio City<br>0918 000 0000</p>
+    <ul>
+      <li><a href="menu.html">Menu</a></li><li><a href="story.html">Our story</a></li><li><a href="visit.html">Visit</a></li><li><a href="delivery.html">Delivery</a></li>
+    </ul>
+    <p class="legal">Dahon Coffee House is a made-up business and this is a sample website by Gideon. Photos are from <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a> and the maps are Google Maps. <a href="../../index.html#mockups">Back to the portfolio</a></p>
   </div>
 </footer>
 <script src="dahon.js"></script>
+<script src="air.js"></script>
 </body>
 </html>
