@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Ricafort Car Rental Service · Magalang, Pampanga</title>
-<meta name="description" content="Sample page: sedans at ₱1,200 a day and 7-seaters at ₱1,500 a day within Pampanga, or see the rates for anywhere in Luzon. Ricafort Car Rental Service, Sta. Cruz, Magalang, Pampanga.">
+<meta name="description" content="Sample page: within Pampanga, sedans at ₱1,200 a day (₱1,000 from 1 week) and 7-seaters at ₱1,500 a day (₱1,300 from 2 weeks). Or see the rates for anywhere in Luzon. Ricafort Car Rental Service, Sta. Cruz, Magalang, Pampanga.">
 <link rel="icon" href="logo.webp" type="image/webp">
 <link rel="preload" as="image" href="arayat-m.webp" media="(max-width:760px)">
 <link rel="preload" as="image" href="arayat.webp" media="(min-width:761px)">
@@ -93,7 +93,7 @@ p{text-wrap:pretty}
 .slider input::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;margin-top:-12px;border-radius:50%;background:#fff;border:7px solid var(--accent-hi);transition:transform .15s var(--ease)}
 .slider input::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff;border:7px solid var(--accent-hi)}
 .slider input:active::-webkit-slider-thumb{transform:scale(1.12)}
-/* the marks sit where the posted Luzon rate changes: day 1, 7, 14 and 31 of a 1 to 31 scale */
+/* the marks sit at day 1, 7, 14 and 31 of a 1 to 31 scale; the bold one is where the chosen car's current rate starts */
 .marks{position:relative;height:20px;margin:-6px 16px 0;font-size:15px;line-height:20px;color:#d7deeb}
 .marks span{position:absolute;transform:translateX(-50%);white-space:nowrap;transition:color .2s}
 .marks span:first-child{transform:translateX(-16px)}.marks span:last-child{transform:translateX(calc(-100% + 16px))}
@@ -110,8 +110,21 @@ p{text-wrap:pretty}
 .tops{display:flex;align-items:center;gap:20px;margin-bottom:14px}
 .tops .zone{flex:0 0 350px}
 .tops .names{flex:1;min-width:0;margin-bottom:0}
-.flat{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px;color:var(--slate)}
-.flat b{font-size:22px;color:var(--navy)}
+
+/* color switch: each dot swaps in a real photo of that car */
+.slide{position:relative}
+.cell{min-width:0}
+.tints{position:absolute;z-index:1;left:10px;top:14px;display:flex;align-items:center;padding:0 4px;border-radius:12px;background:var(--cloud);color:var(--navy);transition:opacity .2s}
+.tints:empty{display:none}
+.tints button{flex:none;display:grid;place-items:center;width:38px;height:42px;padding:0;border:0;background:none;cursor:pointer}
+.tints i{width:22px;height:22px;border-radius:50%;background:var(--c);box-shadow:0 0 0 1px var(--slate);transition:box-shadow .15s}
+.tints button[aria-pressed=true] i{box-shadow:0 0 0 2px var(--cloud),0 0 0 4px var(--navy)}
+.tints b{padding:0 10px 0 4px;font:700 16px/1 "Source Sans 3",sans-serif}
+.tints.bare{position:static;margin:4px 0 0 -8px;padding:0;background:none}
+.tints.bare button{flex:0 1 40px;min-width:0}
+.tints.bare b{display:none}
+.slide .tints{opacity:0;visibility:hidden}
+.slide.on .tints{opacity:1;visibility:visible}
 
 /* fleet */
 .fleet{padding:84px 0 40px}
@@ -126,7 +139,7 @@ p{text-wrap:pretty}
 .ladder button[aria-pressed=true]{background:var(--navy);color:#fff}
 .ladder button[aria-pressed=true] b{color:#fff}
 .group .note{margin-top:14px;color:var(--slate);font-size:16px}
-.cars{display:grid;grid-template-columns:1fr 1fr;gap:28px 20px}
+.cars{display:grid;grid-template-columns:1fr 1fr;gap:28px 20px;align-items:start}
 .car{all:unset;cursor:pointer;display:block;box-sizing:border-box}
 .car .ph{position:relative;display:block;overflow:hidden;border-radius:var(--r);background:var(--line);transition:transform .15s var(--ease)}
 .car:active .ph{transform:scale(.98)}
@@ -217,7 +230,7 @@ p{text-wrap:pretty}
   .group{grid-template-columns:1fr;padding:32px 0}
   .desk,.msg,.serve .wrap,.find .grid{grid-template-columns:1fr}
   .pic{aspect-ratio:6/5;min-height:0}
-  .ladder,.flat{max-width:440px}
+  .ladder{max-width:440px}
   .tops{display:block;margin-bottom:12px}
   .tops .names{margin-top:8px}
   .panel .in{grid-template-columns:minmax(0,1fr) auto;gap:12px 20px}
@@ -285,19 +298,19 @@ p{text-wrap:pretty}
     <div class="sky" aria-hidden="true"><picture><source media="(max-width:760px)" srcset="arayat-m.webp" width="1000" height="1220"><img id="sky" src="arayat.webp" width="2000" height="1500" alt=""></picture></div>
     <div class="track" id="track" tabindex="0" role="region" aria-label="Photos of the cars, swipe to choose">
       <div class="slide" data-slide="mirage"><img src="mirage-g4.webp" width="684" height="570" fetchpriority="high" draggable="false" alt="Silver Mitsubishi Mirage G4"></div>
-      <div class="slide" data-slide="vios"><img src="vios.webp" width="684" height="570" draggable="false" alt="Silver Toyota Vios"></div>
+      <div class="slide" data-slide="vios"><img src="vios-red.webp" width="800" height="667" draggable="false" data-look="vios" alt="Red Toyota Vios"><span class="tints" data-tints="vios" role="group" aria-label="Vios color"></span></div>
       <div class="slide" data-slide="stargazer"><img src="stargazer.webp" width="516" height="430" loading="lazy" draggable="false" alt="Silver Hyundai Stargazer"></div>
-      <div class="slide" data-slide="xpander"><img src="xpander.webp" width="583" height="486" loading="lazy" draggable="false" alt="White Mitsubishi Xpander"></div>
+      <div class="slide" data-slide="xpander"><img src="xpander.webp" width="604" height="503" loading="lazy" draggable="false" alt="White Mitsubishi Xpander"></div>
       <div class="slide" data-slide="ranger"><img src="ranger.webp" width="930" height="762" loading="lazy" draggable="false" alt="Grey Ford Ranger pickup"></div>
       <div class="slide" data-slide="innova"><img src="innova.webp" width="520" height="445" loading="lazy" draggable="false" alt="Red Toyota Innova"></div>
-      <div class="slide" data-slide="grandia"><img src="hiace.webp" width="684" height="570" loading="lazy" draggable="false" alt="White Toyota Hiace van"></div>
+      <div class="slide" data-slide="grandia"><img src="hiace.webp" width="604" height="562" loading="lazy" draggable="false" data-look="hiace" alt="White Toyota Hiace van"><span class="tints" data-tints="hiace" role="group" aria-label="Van color"></span></div>
     </div>
     <div class="panel"><div class="wrap">
       <div class="tops"><div class="zone" role="group" aria-label="Where will you drive?"><button type="button" data-zone="pampanga" aria-pressed="true">Within Pampanga</button><button type="button" data-zone="luzon" aria-pressed="false">Anywhere in Luzon</button></div>
       <div class="names" id="names" role="group" aria-label="Choose a car"><button type="button" data-go="mirage" aria-pressed="true">Mirage G4</button><button type="button" data-go="vios">Vios</button><button type="button" data-go="stargazer">Stargazer</button><button type="button" data-go="xpander">Xpander</button><button type="button" data-go="ranger">Ford Ranger</button><button type="button" data-go="innova">Innova</button><button type="button" data-go="grandia">Hiace vans</button></div></div>
       <div class="in">
         <div class="sumup"><b id="h-total" class="num">₱3,600</b><span id="h-meta">for 3 days, 5 seats</span></div>
-        <div class="slider"><label for="range"><span>How long?</span><span id="h-days" class="num">3 days</span></label><input id="range" type="range" min="1" max="31" value="3"><div class="marks" id="marks" aria-hidden="true"><span style="left:0">1 day</span><span style="left:20%">1 week</span><span style="left:43.3%">2 weeks</span><span style="left:100%">1 month</span></div></div>
+        <div class="slider"><label for="range"><span>How long?</span><span id="h-days" class="num">3 days</span></label><input id="range" type="range" min="1" max="31" value="3"><div class="marks" id="marks" aria-hidden="true"><span data-d="1" style="left:0">1 day</span><span data-d="7" style="left:20%">1 week</span><span data-d="14" style="left:43.3%">2 weeks</span><span style="left:100%">1 month</span></div></div>
         <a class="btn go" href="#quote" id="h-go">Quote this car</a>
       </div>
     </div></div>
@@ -307,31 +320,31 @@ p{text-wrap:pretty}
 <main>
 <section class="fleet" id="fleet">
   <div class="wrap">
-    <h2 id="f-h">One flat day rate within Pampanga</h2>
-    <p class="intro" id="f-p">The same rate for any number of days. Tap a car to quote it. All rates are per 24 hours.</p>
+    <h2>The longer you rent, the lower the day rate</h2>
+    <p class="intro">Tap a rate to see what each car comes to. Tap a car to quote it. All rates are per 24 hours.</p>
     <div class="zone light" role="group" aria-label="Where will you drive?"><button type="button" data-zone="pampanga" aria-pressed="true">Within Pampanga</button><button type="button" data-zone="luzon" aria-pressed="false">Anywhere in Luzon</button></div>
 
     <div class="group">
       <div>
         <h3>5-seater sedans</h3>
-        <p class="flat num" data-for="pampanga">Per day, any number of days<b>₱1,200</b></p>
-        <div class="ladder num" data-for="luzon" hidden role="group" aria-label="Rental length"><button type="button" data-d="1">Daily<b>₱2,000</b></button><button type="button" data-d="7">Weekly, per day<b>₱1,700</b></button><button type="button" data-d="14">2 weeks to 1 month, per day<b>₱1,300</b></button></div>
+        <div class="ladder num" data-for="pampanga" data-k="sedan" role="group" aria-label="Rental length"><button type="button" data-d="1">Daily<b>₱1,200</b></button><button type="button" data-d="7">1 week to 1 month, per day<b>₱1,000</b></button></div>
+        <div class="ladder num" data-for="luzon" data-k="sedan" hidden role="group" aria-label="Rental length"><button type="button" data-d="1">Daily<b>₱2,000</b></button><button type="button" data-d="7">Weekly, per day<b>₱1,700</b></button><button type="button" data-d="14">2 weeks to 1 month, per day<b>₱1,300</b></button></div>
       </div>
       <div class="cars">
         <button class="car" type="button" data-pick="mirage"><span class="ph"><img src="mirage-g4.webp" width="684" height="570" loading="lazy" alt="Silver Mitsubishi Mirage G4"></span><span class="nm"><span><b>Mirage G4</b><small>Automatic</small><span class="live num" data-live="mirage"></span></span><span class="q">Quote</span></span></button>
-        <button class="car" type="button" data-pick="vios"><span class="ph"><img src="vios.webp" width="684" height="570" loading="lazy" alt="Silver Toyota Vios"></span><span class="nm"><span><b>Vios</b><small>Automatic</small><span class="live num" data-live="vios"></span></span><span class="q">Quote</span></span></button>
+        <div class="cell"><button class="car" type="button" data-pick="vios"><span class="ph"><img src="vios-red.webp" width="800" height="667" loading="lazy" data-look="vios" alt="Red Toyota Vios"></span><span class="nm"><span><b>Vios</b><small>Automatic</small><span class="live num" data-live="vios"></span></span><span class="q">Quote</span></span></button><span class="tints bare" data-tints="vios" role="group" aria-label="Vios color"></span></div>
       </div>
     </div>
 
     <div class="group">
       <div>
         <h3>7-seaters</h3>
-        <p class="flat num" data-for="pampanga">Per day, any number of days<b>₱1,500</b></p>
-        <div class="ladder num" data-for="luzon" hidden role="group" aria-label="Rental length"><button type="button" data-d="1">Daily<b>₱2,500</b></button><button type="button" data-d="7">Weekly, per day<b>₱2,000</b></button><button type="button" data-d="14">2 weeks to 1 month, per day<b>₱1,700</b></button></div>
+        <div class="ladder num" data-for="pampanga" data-k="seven" role="group" aria-label="Rental length"><button type="button" data-d="1">Daily<b>₱1,500</b></button><button type="button" data-d="14">2 weeks to 1 month, per day<b>₱1,300</b></button></div>
+        <div class="ladder num" data-for="luzon" data-k="seven" hidden role="group" aria-label="Rental length"><button type="button" data-d="1">Daily<b>₱2,500</b></button><button type="button" data-d="7">Weekly, per day<b>₱2,000</b></button><button type="button" data-d="14">2 weeks to 1 month, per day<b>₱1,700</b></button></div>
       </div>
       <div class="cars">
         <button class="car" type="button" data-pick="stargazer"><span class="ph"><img src="stargazer.webp" width="516" height="430" loading="lazy" alt="Silver Hyundai Stargazer"></span><span class="nm"><span><b>Stargazer</b><small>Automatic</small><span class="live num" data-live="stargazer"></span></span><span class="q">Quote</span></span></button>
-        <button class="car" type="button" data-pick="xpander"><span class="ph"><img src="xpander.webp" width="583" height="486" loading="lazy" alt="White Mitsubishi Xpander"></span><span class="nm"><span><b>Xpander</b><small>Automatic</small><span class="live num" data-live="xpander"></span></span><span class="q">Quote</span></span></button>
+        <button class="car" type="button" data-pick="xpander"><span class="ph"><img src="xpander.webp" width="604" height="503" loading="lazy" alt="White Mitsubishi Xpander"></span><span class="nm"><span><b>Xpander</b><small>Automatic</small><span class="live num" data-live="xpander"></span></span><span class="q">Quote</span></span></button>
       </div>
     </div>
 
@@ -343,7 +356,7 @@ p{text-wrap:pretty}
       <div class="cars">
         <button class="car wide" type="button" data-pick="ranger"><span class="ph"><img src="ranger.webp" width="930" height="762" loading="lazy" alt="Grey Ford Ranger pickup"></span><span class="nm"><span><b>Ford Ranger</b><small>Automatic, 5 seats</small></span><span class="q">Ask for rate</span></span></button>
         <button class="car" type="button" data-pick="innova"><span class="ph"><img src="innova.webp" width="520" height="445" loading="lazy" alt="Red Toyota Innova"></span><span class="nm"><span><b>Innova</b><small>Automatic</small></span><span class="q">Ask</span></span></button>
-        <button class="car" type="button" data-pick="grandia"><span class="ph"><img src="hiace.webp" width="684" height="570" loading="lazy" alt="White Toyota Hiace van"></span><span class="nm"><span><b>Hiace vans</b><small>11 to 15 seats</small></span><span class="q">Ask</span></span></button>
+        <div class="cell"><button class="car" type="button" data-pick="grandia"><span class="ph"><img src="hiace.webp" width="604" height="562" loading="lazy" data-look="hiace" alt="White Toyota Hiace van"></span><span class="nm"><span><b>Hiace vans</b><small>11 to 15 seats</small></span><span class="q">Ask</span></span></button><span class="tints bare" data-tints="hiace" role="group" aria-label="Van color"></span></div>
       </div>
     </div>
   </div>
@@ -355,7 +368,7 @@ p{text-wrap:pretty}
     <p class="intro">Pick the area, the car and the number of days. The total updates right away.</p>
 
     <div class="desk">
-      <div class="pic"><img id="pic" src="mirage-g4.webp" alt="Silver Mitsubishi Mirage G4"></div>
+      <div class="pic"><img id="pic" src="mirage-g4.webp" alt="Silver Mitsubishi Mirage G4"><span class="tints" id="pic-tints" role="group" aria-label="Color"></span></div>
       <div class="ask">
         <div class="f"><span class="l">Where will you drive?</span><div class="zone" role="group" aria-label="Where will you drive?"><button type="button" data-zone="pampanga" aria-pressed="true">Within Pampanga</button><button type="button" data-zone="luzon" aria-pressed="false">Anywhere in Luzon</button></div></div>
         <div class="f"><label for="car">Car</label><select id="car"></select></div>
@@ -427,8 +440,8 @@ p{text-wrap:pretty}
     </div>
     <div class="sample">
       <strong>Sample only. This is not Ricafort's official website.</strong>
-      <span>A free design preview by Gid, a student web developer. The within-Pampanga rates were given by Ricafort in December 2026. The anywhere-in-Luzon rates are from Ricafort's Facebook post of 4 February 2026. Rates may change. Final price and availability come from Ricafort.</span>
-      <span>Car photos and logo: Ricafort Car Rental Service on Facebook, plates blurred. Mt. Arayat photo: <a href="https://commons.wikimedia.org/wiki/File:JfCambaHiway0001PostArayat,Pampangafvf_11.JPG" target="_blank" rel="noopener">Judgefloro, Wikimedia Commons</a>, public domain.</span>
+      <span>A free design preview by Gid, a student web developer. The sedan and 7-seater rates, within Pampanga and anywhere in Luzon, were confirmed by Ricafort in December 2026. Rates may change. Final price and availability come from Ricafort.</span>
+      <span>Car photos and logo: Ricafort Car Rental Service, sent by the owner or from their Facebook Page, plates blurred. Mt. Arayat photo: <a href="https://commons.wikimedia.org/wiki/File:JfCambaHiway0001PostArayat,Pampangafvf_11.JPG" target="_blank" rel="noopener">Judgefloro, Wikimedia Commons</a>, public domain.</span>
     </div>
   </div>
 </footer>
@@ -437,45 +450,74 @@ p{text-wrap:pretty}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-/* Per-day rates. Pampanga: one flat rate, from the owner, Dec 2026; no weekly or long-term discount was given.
-   Luzon: posted by Ricafort, 4 Feb 2026, as [1-6 days, 7-13 days, 14-31 days]. The post says "/day", "/weekly"
-   and "/2weeks to 1month"; the exact day cut-offs are assumed. */
-const FLAT = { sedan: 1200, seven: 1500 };
-const LUZON = { sedan: [2000, 1700, 1300], seven: [2500, 2000, 1700] };
+/* Per-day rates, confirmed by the owner, Dec 2026. Each tier: [first day, rate per day, name].
+   Pampanga has no 7-seater rate between 1 and 2 weeks, so the daily rate holds until day 14. */
+const RATES = {
+  pampanga: {
+    sedan: [[1, 1200, "Daily rate"], [7, 1000, "1 week to 1 month rate"]],
+    seven: [[1, 1500, "Daily rate"], [14, 1300, "2 weeks to 1 month rate"]],
+  },
+  luzon: {
+    sedan: [[1, 2000, "Daily rate"], [7, 1700, "Weekly rate"], [14, 1300, "2 weeks to 1 month rate"]],
+    seven: [[1, 2500, "Daily rate"], [7, 2000, "Weekly rate"], [14, 1700, "2 weeks to 1 month rate"]],
+  },
+};
 const ZONES = {
-  pampanga: { say: "within Pampanga", area: "Within Pampanga", eg: "Angeles, Clark, San Fernando",
-    h: "One flat day rate within Pampanga", p: "The same rate for any number of days. Tap a car to quote it. All rates are per 24 hours." },
-  luzon: { say: "anywhere in Luzon", area: "Anywhere in Luzon", eg: "Baguio, NAIA, Subic",
-    h: "The longer you rent, the lower the day rate", p: "Tap a rate to see what each car comes to. Tap a car to quote it. All rates are per 24 hours." },
+  pampanga: { say: "within Pampanga", area: "Within Pampanga", eg: "Angeles, Clark, San Fernando" },
+  luzon: { say: "anywhere in Luzon", area: "Anywhere in Luzon", eg: "Baguio, NAIA, Subic" },
 };
 const CARS = {
   mirage:    { n: "Mitsubishi Mirage G4", s: "5 seats", k: "sedan", p: "mirage-g4.webp", a: "Silver Mitsubishi Mirage G4" },
-  vios:      { n: "Toyota Vios", s: "5 seats", k: "sedan", p: "vios.webp", a: "Silver Toyota Vios" },
+  vios:      { n: "Toyota Vios", s: "5 seats", k: "sedan", look: "vios" },
   stargazer: { n: "Hyundai Stargazer", s: "7 seats", k: "seven", p: "stargazer.webp", a: "Silver Hyundai Stargazer" },
   xpander:   { n: "Mitsubishi Xpander", s: "7 seats", k: "seven", p: "xpander.webp", a: "White Mitsubishi Xpander" },
   ranger:    { n: "Ford Ranger", s: "5 seats", p: "ranger.webp", a: "Grey Ford Ranger pickup" },
   innova:    { n: "Toyota Innova", s: "", p: "innova.webp", a: "Red Toyota Innova" },
   super:     { n: "Super Grandia", s: "11 seats", p: "vans-road.webp", a: "White Toyota Hiace vans" },
-  grandia:   { n: "GL Grandia", s: "14 seats", p: "hiace.webp", a: "White Toyota Hiace van" },
-  commuter:  { n: "Commuter", s: "15 seats, manual", p: "hiace.webp", a: "White Toyota Hiace van" },
+  grandia:   { n: "GL Grandia", s: "14 seats", look: "hiace" },
+  commuter:  { n: "Commuter", s: "15 seats, manual", look: "hiace" },
 };
-const TIER = ["Daily rate", "Weekly rate", "2 weeks to 1 month rate"], MAX = 31;
+/* cars photographed in more than one color; c is only the dot */
+const LOOKS = {
+  vios: { n: "Toyota Vios", of: [["Red", "vios-red.webp", "#c8142b"], ["Black", "vios-black.webp", "#15161a"], ["Green", "vios-green.webp", "#5d7466"], ["Maroon", "vios-maroon.webp", "#4a2029"]] },
+  hiace: { n: "Toyota Hiace van", of: [["White", "hiace.webp", "#f1eee5"], ["Silver", "hiace-silver.webp", "#aab2bb"]] },
+};
+const MAX = 31;
 const $ = id => document.getElementById(id);
 const peso = n => "₱" + n.toLocaleString("en-PH");
 const plural = d => d + (d === 1 ? " day" : " days");
-const st = { car: "mirage", days: 3, mode: "self", zone: "pampanga" };
+const st = { car: "mirage", days: 3, mode: "self", zone: "pampanga", tint: { vios: 0, hiace: 0 }, asked: {} };
 let fx = null; // set when Motion loads
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
 const put = (el, t, dir) => { if (el.textContent === t) return; el.textContent = t; if (fx && dir !== undefined) fx.title(el, dir); };
 const SLIDE = { super: "grandia", commuter: "grandia" }; // the three vans share one photo slide
 
-const tierOf = d => d >= 14 ? 2 : d >= 7 ? 1 : 0;
+const tierOf = (k, days) => RATES[st.zone][k].filter(t => days >= t[0]).pop();
 function quote(car, days) {
   const k = CARS[car].k;
   if (!k) return null;
-  const t = st.zone === "luzon" ? tierOf(days) : -1; // -1: flat, no tiers
-  const rate = t < 0 ? FLAT[k] : LUZON[k][t];
-  return { t, rate, total: rate * days };
+  const [from, rate, name] = tierOf(k, days);
+  return { from, rate, name, less: RATES[st.zone][k][0][1] - rate, total: rate * days };
+}
+
+const photo = c => { if (!c.look) return [c.p, c.a]; const L = LOOKS[c.look], [color, src] = L.of[st.tint[c.look]]; return [src, `${color} ${L.n}`]; };
+/* change a photo only once the new one has arrived, so there is never an empty frame */
+async function setPhoto(img, [src, alt], move) {
+  if (img.dataset.want === src || (!img.dataset.want && img.getAttribute("src") === src)) return;
+  img.dataset.want = src;
+  const next = new Image(); next.src = src;
+  try { await next.decode(); } catch {}
+  if (img.dataset.want !== src) return;
+  img.src = src; img.alt = alt; fx?.[move](img);
+}
+function dots(box, look) {
+  if (box.dataset.tints !== look || !box.children.length) {
+    box.dataset.tints = look || "";
+    box.innerHTML = look ? LOOKS[look].of.map(([n, , c], i) => `<button type="button" data-tint="${i}" aria-label="${n}" title="${n}"><i style="--c:${c}"></i></button>`).join("") + "<b aria-hidden=\"true\"></b>" : "";
+  }
+  if (!look) return;
+  box.querySelectorAll("button").forEach((b, i) => b.setAttribute("aria-pressed", i === st.tint[look]));
+  box.querySelector("b").textContent = LOOKS[look].of[st.tint[look]][0];
 }
 
 $("car").innerHTML = Object.entries(CARS).map(([k, c]) => `<option value="${k}">${c.n}${c.s ? ` (${c.s})` : ""}</option>`).join("");
@@ -485,25 +527,29 @@ function show() {
   const c = CARS[st.car], q = quote(st.car, st.days), drv = st.mode === "driver", tot = $("total"), z = ZONES[st.zone];
   document.querySelectorAll("[data-zone]").forEach(b => b.setAttribute("aria-pressed", b.dataset.zone === st.zone));
   document.querySelectorAll("[data-for]").forEach(e => { e.hidden = e.dataset.for !== st.zone; });
-  put($("f-h"), z.h); put($("f-p"), z.p); $("where").placeholder = z.eg;
+  $("where").placeholder = z.eg;
   $("car").value = st.car;
   $("days").textContent = plural(st.days);
   $("less").disabled = st.days === 1; $("more").disabled = st.days === MAX;
   document.querySelectorAll(".chips button").forEach(b => b.setAttribute("aria-pressed", +b.dataset.d === st.days));
-  document.querySelectorAll(".ladder button").forEach(b => b.setAttribute("aria-pressed", tierOf(+b.dataset.d) === tierOf(st.days)));
+  document.querySelectorAll(".ladder button").forEach(b => b.setAttribute("aria-pressed", +b.dataset.d === tierOf(b.parentNode.dataset.k, st.days)[0]));
   const slide = SLIDE[st.car] || st.car;
   document.querySelectorAll("[data-pick]").forEach(b => b.setAttribute("aria-pressed", b.dataset.pick === slide));
   document.querySelectorAll("[data-live]").forEach(e => { e.textContent = `${peso(quote(e.dataset.live, st.days).total)} for ${plural(st.days)}`; });
   hero(c, q, slide);
-  if ($("pic").getAttribute("src") !== c.p) { $("pic").src = c.p; $("pic").alt = c.a; if (fx) fx.swap($("pic")); }
+  setPhoto($("pic"), photo(c), "swap");
+  dots($("pic-tints"), c.look);
+  document.querySelectorAll(".tints:not(#pic-tints)").forEach(b => dots(b, b.dataset.tints));
+  document.querySelectorAll("[data-look]").forEach(i => setPhoto(i, photo({ look: i.dataset.look }), "fade"));
+  document.querySelectorAll(".slide").forEach(s => s.classList.toggle("on", s.dataset.slide === slide));
   tot.classList.toggle("txt", !q);
   if (q) {
-    $("tier").textContent = q.t < 0 ? "Pampanga flat rate" : TIER[q.t];
+    $("tier").textContent = q.name;
     $("calc").textContent = `${peso(q.rate)} × ${plural(st.days)}`;
     $("totl").textContent = drv ? "Total before driver" : "Estimated total";
     if (fx && shown) fx.count(shown, q.total); else { fx?.stop(); tot.textContent = $("h-total").textContent = peso(q.total); }
     shown = q.total;
-    $("hint").textContent = drv ? "The driver's fee is not posted publicly. Ask for it in your message." : (q.t > 0 ? `That is ${peso(LUZON[c.k][0] - q.rate)} less per day than the daily rate. ` : "") + "Estimate only. Ricafort confirms the final price and the date.";
+    $("hint").textContent = drv ? "The driver's fee is not posted publicly. Ask for it in your message." : (q.less ? `That is ${peso(q.less)} less per day than the daily rate. ` : "") + "Estimate only. Ricafort confirms the final price and the date.";
   } else {
     if (fx) fx.stop();
     $("tier").textContent = c.n; $("calc").textContent = plural(st.days);
@@ -526,7 +572,7 @@ function hero(c, q, slide) {
   r.value = st.days;
   r.style.setProperty("--p", `calc(16px + ${p} * (100% - 32px))`);
   r.setAttribute("aria-valuetext", plural(st.days) + (q ? `, ${peso(q.rate)} a day, ${peso(q.total)} total` : ""));
-  [...$("marks").children].forEach((m, i) => m.classList.toggle("on", st.zone === "luzon" && i === tierOf(st.days)));
+  [...$("marks").children].forEach(m => m.classList.toggle("on", !!q && +m.dataset.d === q.from));
   $("run").textContent = q ? `${peso(q.total)}, ${plural(st.days)}` : "Ask for rate";
   if (namesAt !== slide) {
     namesAt = slide;
@@ -541,7 +587,7 @@ function write() {
   const date = d ? new Date(d + "T00:00").toLocaleDateString("en-PH", { month: "long", day: "numeric", year: "numeric" }) : "(date)";
   const L = ["Hi po, magpapa-quote po sana.", "",
     "Name: " + ($("who").value.trim() || "(your name)"),
-    "Car: " + c.n,
+    "Car: " + c.n + (c.look && st.asked[c.look] ? ` (${LOOKS[c.look].of[st.tint[c.look]][0].toLowerCase()} if available)` : ""),
     "Pick-up: " + date + ", " + plural(st.days),
     "Area: " + ZONES[st.zone].area,
     "Going to: " + ($("where").value.trim() || "(destination)"),
@@ -577,9 +623,14 @@ const letGo = () => { clearTimeout(steering); steering = 0; };
 track.addEventListener("scrollend", letGo);
 ["touchstart", "wheel", "keydown"].forEach(e => track.addEventListener(e, letGo, { passive: true }));
 addEventListener("resize", () => steer(false));
-slides.forEach(s => s.addEventListener("click", () => pick(s.dataset.slide, true)));
+slides.forEach(s => s.addEventListener("click", e => { if (!e.target.closest(".tints")) pick(s.dataset.slide, true); }));
 $("names").addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (b) pick(b.dataset.go, true); });
 document.querySelectorAll("[data-zone]").forEach(b => b.addEventListener("click", () => { st.zone = b.dataset.zone; show(); }));
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-tint]"); if (!b) return;
+  const look = b.parentNode.dataset.tints;
+  st.tint[look] = +b.dataset.tint; st.asked[look] = true; show();
+});
 $("range").addEventListener("input", e => setDays(+e.target.value));
 document.querySelectorAll(".ladder button").forEach(b => b.addEventListener("click", () => setDays(+b.dataset.d)));
 $("car").addEventListener("change", e => pick(e.target.value, false));
@@ -622,6 +673,7 @@ if (!calm.matches) try {
     stop() { run?.stop(); run = null; },
     count(a, b) { this.stop(); if (a === b) return say(b); run = animate(a, b, { duration: .28, ease, onUpdate: say, onComplete: () => say(b) }); },
     swap(el) { animate(el, { opacity: [.35, 1], scale: [1.04, 1] }, { duration: .28, ease }); },
+    fade(el) { animate(el, { opacity: [.35, 1] }, { duration: .28, ease }); },
     title(el, dir) { animate(el, { opacity: [0, 1], y: [14 * dir, 0] }, { duration: .2, ease }); },
     mark(el) { animate(el, { backgroundColor: ["#a9d2ef", "#a9d2ef00"] }, { duration: .8, ease: "easeOut" }); },
     pulse(el) { animate(el, { scale: [1, 1.04, 1] }, { duration: .35, ease }); },
