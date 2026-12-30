@@ -263,3 +263,6 @@ footer .small{color:#b9c0c4;max-width:62ch}
 }
 @media (prefers-reduced-motion:reduce) and (max-width:599px){.s-cleo .track{grid-template-columns:1fr 1fr}}
 @media (prefers-contrast:more){:root{--dot:transparent;--soft:#1d2023}}
+
+/* a sideways swipe on the photos must not trigger the browser's back gesture */
+html,body{overscroll-behavior-x:none}

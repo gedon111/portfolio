@@ -366,6 +366,7 @@ function openCut(id,getEl,inWall){
     M.animate([...info.children,xBtn],{opacity:[0,1],y:[22,0]},{...POP,delay:M.stagger(.04,{startDelay:.14})})
   }else{setT('none');lbg.style.opacity=1}
   xBtn.focus({preventScroll:true})
+  try{history.pushState({cut:1},'')}catch{} // so the phone's Back button closes the photo, not the page
 }
 const fromRectSafe=el=>$('.pic',el).getBoundingClientRect()
 const conv=p=>{const f=frameBox();return{x:p.left-f.left,y:p.top-f.top,s:p.width/f.width}}
@@ -381,8 +382,9 @@ function go(d,v){if(!L||L.closing)return
   const n=L.b.cuts.length;let i=L.i+d;const wrap=i<0||i>=n;i=(i+n)%n;L.i=i
   L.gone&&L.gone.classList.remove('gone');const el=L.getEl(L.b.cuts[i].id);if(L.inWall)show(tileOf[L.b.cuts[i].id],true);el.classList.add('gone');L.gone=el
   words();slide(wrap?0:v);if(!RM&&M)M.animate($('.lb-label'),{opacity:[0,1],x:[d*18,0]},{duration:.24,ease:EASE})}
-async function close(){
+async function close(e,fromBack){
   if(!L||L.closing)return;L.closing=true
+  if(!fromBack&&history.state?.cut)history.back()
   const el=L.gone;sliding&&sliding.complete()
   if(!RM&&M){
     const p=fromRectSafe(el),seen=p.bottom>0&&p.top<innerHeight&&p.right>0&&p.left<innerWidth&&p.width>8
@@ -394,6 +396,7 @@ async function close(){
   el.classList.remove('gone');lb.close();setT('none');L=null;open=false;paused=false;back.focus({preventScroll:true});wake()
 }
 lb.addEventListener('cancel',e=>{e.preventDefault();close()})
+addEventListener('popstate',e=>{if(L&&!e.state?.cut)close(null,true)})
 lb.addEventListener('wheel',e=>e.preventDefault(),{passive:false})
 lbg.addEventListener('click',close);xBtn.addEventListener('click',close)
 $('.lb-prev').addEventListener('click',()=>go(-1));$('.lb-next').addEventListener('click',()=>go(1))
@@ -421,7 +424,7 @@ lb.addEventListener('keydown',e=>{
 /* ================= start ================= */
 const fits=()=>{R.l1=ratio('a cut.');R.l2=ratio('Book the barber.');AD.barbers.forEach(b=>{R[b.id]=ratio(b.name);$('#cuts-'+b.id).style.setProperty('--k',(R[b.id]*1.02).toFixed(3))})}
 const fonts=()=>Promise.race([Promise.all(['800 expanded 100px "Mona Sans"','500 17px "Mona Sans"'].map(f=>document.fonts.load(f))).then(()=>document.fonts.ready).catch(()=>{}),new Promise(r=>setTimeout(r,1500))])
-const hashId=()=>{const h=decodeURIComponent(location.hash.slice(1)).replace(/^cuts-/,'');return by[h]?h:''}
+const hashId=()=>{const h=location.hash.slice(1).toLowerCase().replace(/^cuts-/,'');return Object.hasOwn(by,h)?h:''}
 let lw=0,lh=0
 function relayout(){const w=wall.clientWidth,h=wall.clientHeight;if(w===lw&&Math.abs(h-lh)<4)return;lw=w;lh=h;layout()
   const m=mode;if(m===null)return;if(m)toBarber(m);else toAll(false);tiles.forEach(t=>t.delay=0);snapNext(m)}
