@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#1fa6bf">
+<title>Eljana Private Resort: website proposal</title>
+<meta name="description" content="Customize the photo, colour, headline and rates, and see how the website handles guest inquiries.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Onest:wght@400..700&display=swap">
+<link rel="stylesheet" href="studio.css">
+</head>
+<body>
+<header class="top">
+  <p class="who">Eljana Private Resort</p>
+  <a class="skip-to" href="#next">Next steps</a>
+</header>
+
+<main>
+  <section class="studio tiled" aria-labelledby="h1">
+    <div class="intro">
+      <h1 id="h1">Preview your website before you decide</h1>
+      <p>Choose the photo, colour, headline, rates and sections. The preview updates as you go.</p>
+      <p><a href="../../mockups/eljana/tiles/">View the full sample page</a></p>
+    </div>
+
+    <div class="stage">
+      <div class="phone" role="region" aria-label="Preview of your website">
+        <div class="screen" tabindex="0" aria-label="Preview, scrollable">
+          <div class="s-hero"><img class="ph" src="../../mockups/eljana/img/pool-day.webp" width="1267" height="812" alt="The pool by day"><h2 class="s-head"></h2></div>
+          <div class="s-body">
+            <p class="s-lead"></p>
+            <span class="s-btn"></span>
+            <div class="s-sec" data-sec="stays">
+              <h3 data-t="stays"></h3>
+              <div class="s-stay"><b data-t="day"></b><span data-t="dayH"></span><em data-rate="day"></em></div>
+              <div class="s-stay"><b data-t="night"></b><span data-t="nightH"></span><em data-rate="night"></em></div>
+            </div>
+            <div class="s-sec" data-sec="photos">
+              <h3 data-t="photos"></h3>
+              <div class="s-grid">
+                <img src="../../mockups/eljana/img/hall-night.webp" width="1082" height="812" alt="Function hall with blue lights">
+                <img src="../../mockups/eljana/img/kubo-day.webp" width="1082" height="812" alt="Poolside pavilion">
+                <img src="../../mockups/eljana/img/court.webp" width="1082" height="812" alt="Basketball court">
+                <img src="../../mockups/eljana/img/room.webp" width="1016" height="812" alt="Air-conditioned room">
+              </div>
+            </div>
+            <div class="s-sec" data-sec="parties">
+              <h3 data-t="parties"></h3>
+              <img class="s-wide" src="../../mockups/eljana/img/party-tables.webp" width="562" height="612" alt="Tables set for a birthday">
+            </div>
+            <div class="s-sec" data-sec="map">
+              <h3 data-t="map"></h3>
+              <p>Purok 3, Brgy. Dela Paz Sur, San Fernando, Pampanga</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <form class="controls" autocomplete="off">
+      <fieldset><legend>Main photo</legend><div class="photos" id="photos"></div></fieldset>
+      <fieldset><legend>Colour</legend><div class="sw" id="colours"></div></fieldset>
+      <div class="field"><label for="head">Headline</label><input id="head" maxlength="42" enterkeyhint="done"></div>
+      <fieldset><legend>Your rates</legend>
+        <p class="hint">Leave blank to show "Rates on request".</p>
+        <div class="two">
+          <div class="field"><label for="rday">Day stay (8 hours)</label><div class="peso"><span aria-hidden="true">₱</span><input id="rday" inputmode="numeric" maxlength="9" placeholder="Your rate"></div></div>
+          <div class="field"><label for="rnight">Overnight (22 hours)</label><div class="peso"><span aria-hidden="true">₱</span><input id="rnight" inputmode="numeric" maxlength="9" placeholder="Your rate"></div></div>
+        </div>
+      </fieldset>
+      <fieldset><legend>Sections to show</legend><div class="chips" id="secs"></div></fieldset>
+      <fieldset><legend>Language</legend><div class="chips" id="lang"></div></fieldset>
+      <div class="send">
+        <button type="button" class="cta" id="copy">Copy my choices</button>
+        <p class="hint" id="copied" role="status">Then paste them in our Messenger chat.</p>
+        <button type="button" class="plain" id="reset">Start over</button>
+      </div>
+      <textarea id="fallback" readonly hidden aria-label="Your choices"></textarea>
+    </form>
+  </section>
+
+  <section class="does tiled" aria-labelledby="h-does">
+    <h2 id="h-does">How guest inquiries reach you</h2>
+    <ol class="steps">
+      <li>
+        <div class="art cal" aria-hidden="true"><div class="calgrid"></div></div>
+        <h3>The guest selects a date</h3><p>They also choose the type of stay, the occasion and the number of guests.</p>
+      </li>
+      <li>
+        <div class="art msg" aria-hidden="true"><p class="bubble">Magandang araw po, Eljana Private Resort. Itatanong ko lang po kung available ang Sat, Feb 13, 2027, overnight stay (2 PM to 12 noon). Birthday po, mga 40 na tao. Magkano po ang rate? Maraming salamat po.</p></div>
+        <h3>The website prepares the message</h3><p>The details you need are already included when it reaches you.</p>
+      </li>
+      <li>
+        <div class="art reply" aria-hidden="true"><p class="bubble in">Sat, Feb 13, overnight stay. Birthday po, mga 40 na tao.</p><p class="bubble out">Available pa po ang date na iyan.</p></div>
+        <h3>You confirm on Messenger</h3><p>It arrives in the inbox you already use. Nothing is booked without your confirmation.</p>
+      </li>
+    </ol>
+    <p class="hint">The date and group size above are examples only.</p>
+  </section>
+
+  <section class="why" aria-labelledby="h-why">
+    <div class="why-pic"><img src="../../mockups/eljana/img/sign-night.webp" width="1082" height="812" loading="lazy" alt="The ELJANA sign lit up at night"></div>
+    <div class="why-txt">
+      <h2 id="h-why">Why a website helps</h2>
+      <p>On your 2023 promo post, guests asked for the location and the capacity of the function hall. A website can answer both before they message.</p>
+      <p>The rates I found on your page were from the same 2023 poster. A website gives guests one place to find your current rates.</p>
+      <p>Your Facebook page stays as it is. The website sends inquiries to your Messenger.</p>
+    </div>
+  </section>
+
+  <section class="change tiled" aria-labelledby="h-change">
+    <h2 id="h-change">Updates and additions</h2>
+    <div class="cols">
+      <div><h3>Simple updates</h3>
+        <ul><li>Rates and promos</li><li>Photos and headline</li><li>Colours and section order</li><li>House rules and inclusions</li><li>Packages for birthdays and reunions</li><li>English, Taglish or both</li></ul></div>
+      <div><h3>Larger additions</h3>
+        <ul><li>A calendar that shows booked dates</li><li>Online downpayment</li><li>A page for each package or event</li></ul>
+        <p class="hint">These are optional and quoted separately before any work starts.</p></div>
+    </div>
+  </section>
+
+  <section class="ask tiled" aria-labelledby="h-ask">
+    <h2 id="h-ask">Common questions</h2>
+    <details><summary>How much will it cost?</summary><p>The sample is free. I will send a quote once we have agreed on what the website should include.</p></details>
+    <details><summary>Do I need to know how to edit a website?</summary><p>No. Send me the change on Messenger and I will update the website.</p></details>
+    <details><summary>Who owns the website?</summary><p>You do. The web address is registered in your name, and you can get a copy of all the files.</p></details>
+    <details><summary>What if you are no longer available?</summary><p>I am a student developer. The web address and files are yours, so another developer can take over at any time.</p></details>
+    <details><summary>What if we decide not to proceed?</summary><p>That is completely fine. The sample is free and there is no obligation.</p></details>
+  </section>
+
+  <section class="next tiled" id="next" aria-labelledby="h-next">
+    <h2 id="h-next">What I need to complete it</h2>
+    <ul class="need"><li>Your current rates and inclusions</li><li>The capacity of the function hall</li><li>Your preferred photos, or permission to use the ones on your page</li></ul>
+    <p>Reply in our Messenger chat, or text or call Gid at <a href="tel:+639938785779">0993 878 5779</a>.</p>
+    <button type="button" class="cta alt" data-copy>Copy my choices</button>
+  </section>
+</main>
+<footer><p>Made by Gid (Charles Gideon Pasok), web developer in Magalang. <a href="https://gedon111.github.io/portfolio/">See my other work</a></p><p>Photos from the Eljana Private Resort Facebook page. Stay hours are from the 2023 poster and need confirming.</p></footer>
+<script src="../../mockups/eljana/vendor/motion.js" defer></script>
+<script src="studio.js" defer></script>
+</body>
+</html>
